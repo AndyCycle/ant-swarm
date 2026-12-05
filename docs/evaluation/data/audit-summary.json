@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "fresh_grades": 240,
+  "protocols_matched_per_pair": 48,
+  "historical_ant_initial_protocols_matched": 48,
+  "same_candidate_images_per_case": true,
+  "source_files_verified": 21,
+  "max_observed_upstream_concurrency": 3,
+  "provider_response_models": {
+    "deepseek-flash": 3475
+  },
+  "process_metrics": {
+    "ant-checked": {
+      "cases_with_multiple_workers": 0,
+      "cases_with_other_worker_evidence": 0,
+      "requests_with_other_worker_evidence": 0,
+      "total_handoffs": 0,
+      "cases_with_recovered_public_check": 15,
+      "cases_with_registered_checks": 14,
+      "hidden_failures_after_public_pass": 5
+    },
+    "ant-colony": {
+      "cases_with_multiple_workers": 45,
+      "cases_with_other_worker_evidence": 45,
+      "requests_with_other_worker_evidence": 649,
+      "total_handoffs": 207,
+      "cases_with_recovered_public_check": 17,
+      "cases_with_registered_checks": 20,
+      "hidden_failures_after_public_pass": 8
+    }
+  },
+  "limitations": [
+    "One model attempt per task/arm; no repeat-run uncertainty estimate.",
+    "Per-task environment actions are serialized; workers hand off short work segments.",
+    "Public checks verify their declared scope and do not expose hidden correctness."
+  ]
+}

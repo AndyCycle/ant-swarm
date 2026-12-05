@@ -1,0 +1,12 @@
+{
+  "case": "swe-multilingual-fmtlib__fmt-3272",
+  "spent_requests_preserved": 1,
+  "remaining_requests": 35,
+  "terminal_reexecuted": false,
+  "prior_observation_restored_from_evidence_id": 1,
+  "response_reused_without_resampling": true,
+  "resumed_at_utc": "2026-12-05T10:53:35.568352+00:00",
+  "case_wall_seconds": null,
+  "fixture_setup_seconds": null,
+  "missing_timings_reason": "Interrupted controller did not persist its setup timer; active episode seconds are retained and resumed."
+}

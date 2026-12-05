@@ -1,0 +1,29 @@
+# 研究用 benchmark 脚本
+
+这个目录保留 Ant Swarm 的研究接入、环境准备和评分代码。核心库、离线示例及测试均可独立使用；完整 benchmark 还需要第三方环境、公开题库、固定镜像和原评分器。
+
+公开结果和说明位于 [docs/evaluation](../docs/evaluation/README.md)，模型接入与日志用法位于 [docs/usage.md](../docs/usage.md)。本仓库发布了汇总、逐题指标、协议与审计摘要，原始轨迹和数据缓存位于本地被 Git 忽略的 `runs/`。
+
+## 最近一轮的代码入口
+
+| 文件 | 作用 |
+| --- | --- |
+| `run_colony_eval.py` | 48 题、五组配置的调度入口 |
+| `colony_suite.py` | 组合固定题集，连接原始环境与评分 |
+| `colony_executor.py` | 单体检查与同题协作的共同执行实现 |
+| `colony_public_checks.py` | 只根据可见输入和状态执行检查 |
+| `colony_gateway.py` | 复用模型转发协议，按整题约束调用预算 |
+| `summarize_colony_eval.py` | 汇总指标、配对增量与恢复题敏感性结果 |
+| `validate_colony_eval.py` | 核对预算、模型参数、镜像、证据和成绩 |
+
+这些脚本最初在 Windows 研究工作区运行，部分入口沿用该工作区的解释器与缓存路径。第三方依赖位于 `runs/bench-inputs/`，包括固定的 Loopx 源码、mini-SWE-agent 环境、SWE-bench 环境及数据。仅安装主包不会自动下载这些依赖，也不会启动完整评测。
+
+## 复跑前需要准备
+
+1. 参考对应 `prepare_*`、`*_suite.py` 和 `*_research` 脚本获取公开数据，遵守各上游许可证。
+2. 安装固定版本的框架、Docker 镜像及评分环境，检查脚本的解释器路径。
+3. 为新实验设置新的 `ANT_SWARM_EVAL_OUTPUT`，保存协议和镜像标识。
+4. 在模型候选生成前验证评分器；候选执行时只暴露题目和公开反馈。
+5. 使用独立评分器运行最终隐藏检查，再汇总所有成功和失败候选。
+
+完整代码保留了原研究路径约定；跨机器的 benchmark 一键安装器尚未提供。建议先运行主项目中的两个离线示例，检查核心协作接口，再接入自己的任务环境。

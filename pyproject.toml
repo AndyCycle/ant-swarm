@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ant-swarm"
+version = "0.1.0"
+description = "A local experiment in signal-driven LLM worker coordination"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "AndyCycle"}]
+
+[project.urls]
+Repository = "https://github.com/AndyCycle/ant-swarm"
+Documentation = "https://github.com/AndyCycle/ant-swarm/blob/main/docs/usage.md"
+Issues = "https://github.com/AndyCycle/ant-swarm/issues"
+
+[project.scripts]
+ant-swarm = "ant_swarm.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["ant_swarm"]

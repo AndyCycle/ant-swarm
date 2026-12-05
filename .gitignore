@@ -1,0 +1,23 @@
+__pycache__/
+.venv/
+.env
+.env.*
+!.env.example
+runs/
+build/
+dist/
+*.egg-info/
+*.log
+*.sqlite3
+*.sqlite3-journal
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local research reports refer to private run directories. Public results live in docs/evaluation/.
+/benchmark-notes.md
+/benchmarks/*.md
+!/benchmarks/README.md
+/benchmarks/*.png
+/benchmarks/*.svg
+/benchmarks/*.mmd

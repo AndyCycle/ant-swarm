@@ -1,0 +1,15 @@
+{
+  "run": "colony-eval-20261205",
+  "measurements": 240,
+  "omitted": [
+    "machine-specific source_directory column",
+    "raw model requests/responses",
+    "environment databases",
+    "private benchmark reference data",
+    "local process and cleanup details"
+  ],
+  "original_final_artifacts_manifest": {
+    "file_count": 12567,
+    "total_bytes": 406530551
+  }
+}

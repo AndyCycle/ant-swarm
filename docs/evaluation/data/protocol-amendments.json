@@ -1,0 +1,27 @@
+[
+  {
+    "utc": "2026-12-05T09:17:04.325796+00:00",
+    "file": "benchmarks/colony_suite.py",
+    "old_sha256": "832ca9230a12a48d2f893a6a315ebaea6d40fd1860a301500d27cb83dab0fa15",
+    "new_sha256": "898c39665f820edf2c2679bffcc69f26f2f0c366475c73a2c09a83e1bee59db7",
+    "reason": "Normalize missing terminal_timeout to60, matching existing matched executor behavior. Native mini failed before any model request; no candidate resampling.",
+    "archived_setup_failures": [
+      "bird-295",
+      "bird-298",
+      "bird-333"
+    ],
+    "prior_protocol": "protocol.v1.json"
+  },
+  {
+    "utc": "2026-12-05T10:53:30.266146+00:00",
+    "file": "ant_swarm/colony.py",
+    "old_sha256": "a0f7480c397af587872ee77f8dc2edb147cde0d44efb4df4ddd5b1aa3f5fe10e",
+    "new_sha256": "f3450b9a0ddada981875e883eabd4ed81501cb524016a08236f20cfd8684c2b0",
+    "reason": "Validate untrusted tool arguments and resume the first interrupted fmt response, preserving terminal result and spent budget; valid tool dispatch and prompts unchanged.",
+    "affected_case": "ant-colony/swe-multilingual-fmtlib__fmt-3272",
+    "spent_requests": 1,
+    "remaining_budget": 35,
+    "source_before": "source-revisions/colony-before-tool-validation.py",
+    "active_time_accounting": "Prior and resumed active seconds are cumulative; manual recovery pause excluded. Continuous case wall-clock is unavailable for this case."
+  }
+]
