@@ -6,7 +6,9 @@
 
 ## 环境证据与交接实验
 
-见[实验方案](../docs/evaluation/coordination/plan.md)。`replay_coordination.py` 只回放已保存的动作顺序。`coordination_fixtures.py` 准备独立复测题，`run_coordination.py` 冻结配置、调度六组策略并独立评分。`coordination_models.py` 实现仅供实验使用的沟通对照。`audit_coordination.py` 校验本地记录并导出指标，`coordination_stats.py` 只需逐题 CSV 即可重算统计结果。
+见[实验方案](../docs/evaluation/coordination/plan.md)和[六组实测与离线回放结果](../docs/evaluation/coordination/README.md)。`replay_coordination.py` 只回放已保存的动作顺序。`coordination_fixtures.py` 准备独立复测题，`run_coordination.py` 冻结配置、调度六组策略并独立评分。`coordination_models.py` 实现仅供实验使用的沟通对照。`audit_coordination.py` 校验本地记录并导出指标，`coordination_stats.py` 只需逐题 CSV 即可重算统计结果。
+
+`verify_closed_prefix.py` 在新环境中重放截至首次终局的动作，与原评分器核对结果。`replay_packing.py` 在固定动作和历史回读请求下比较证据预览的布局。两者都使用本地原始轨迹，不发起模型请求。
 
 ## 2026-12-05 的代码入口
 

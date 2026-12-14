@@ -163,7 +163,8 @@ class EvidenceWorld:
 
 
 def run_colony(instruction, model, execute, check, output_dir, *, system="", workers=3,
-               max_calls=36, quantum=4, wall_seconds=900, resume=None, coordination="legacy"):
+               max_calls=36, quantum=4, wall_seconds=900, resume=None, coordination="legacy",
+               pack_evidence=False, count_tokens=None):
     """Run serial, leased work segments in one environment with shared evidence.
 
     execute(command) returns {exit, output}; check() returns public check records
@@ -171,14 +172,20 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
     Workers have private histories and consume one common request budget. Environment
     actions are serialized, including for stateful simulators. Checks are included in time.
     "traces" sends measured observations without peer reports. "adaptive" adds one
-    bounded lease renewal. In these modes a trusted check may signal closed=True
+    bounded lease renewal. In every mode a trusted check may signal closed=True
     for an irreversible end state, independent of whether the task was solved.
+    pack_evidence redistributes the existing preview bytes toward complete recent actions.
+    An optional local count_tokens(text) also caps each packed claim at its original token count.
     """
     if not 1 <= workers <= 3 or max_calls < 1 or quantum < 1:
         raise ValueError("workers must be 1..3; budgets must be positive")
     if coordination not in ("legacy", "traces", "adaptive"):
         raise ValueError("coordination must be legacy, traces or adaptive")
     measured = coordination != "legacy"
+    if pack_evidence and not measured:
+        raise ValueError("pack_evidence requires traces or adaptive coordination")
+    if count_tokens is not None and not pack_evidence:
+        raise ValueError("count_tokens requires pack_evidence=True")
     if measured and resume is not None:
         raise ValueError("Saved legacy histories require coordination='legacy'")
     tools = TRACE_TOOLS if measured else TOOLS
@@ -219,7 +226,7 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
         nonlocal tool_seconds, check_runs, last_checks, check_ids, closed
         began = perf_counter()
         records = list(check())
-        closed = measured and any(record.get("closed") is True for record in records)
+        closed = any(record.get("closed") is True for record in records)
         for name, command in (() if closed else custom_checks.items()):
             result = execute(command)
             records.append(dict(name="worker-test:" + name, command=command,
@@ -252,7 +259,8 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
                 job = world.claim(worker)
                 segment_limit = quantum
                 if measured:
-                    snapshot = traces.view(world.measured(check_ids), job, worker, max_calls - world.state()[1])
+                    snapshot = traces.view(world.measured(check_ids), job, worker, max_calls - world.state()[1],
+                                           pack=pack_evidence, count_tokens=count_tokens)
                     traces.present(messages, snapshot)
                 else:
                     messages.append({"role": "user", "content": json.dumps({"claimed_work": job, "shared_world": world.board()}, ensure_ascii=False)})
@@ -361,12 +369,14 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
                 break
             if status == "wall_time_exhausted":
                 break
+            if not measured:
+                world.resolve(job["signal"])
+            if not measured or not checked:
+                public_checks()
+            if closed:
+                status = "environment_closed"
+                break
             if measured:
-                if not checked:
-                    public_checks()
-                if closed:
-                    status = "environment_closed"
-                    break
                 if world.state()[1] >= max_calls:
                     break
                 next_worker, reason = traces.choose_worker(
@@ -376,8 +386,6 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
                 world.event("routing", previous=worker, worker=next_worker, reason=reason,
                             revision=world.state()[0])
             else:
-                world.resolve(job["signal"])
-                public_checks()
                 next_worker = min(participation, key=lambda i: (participation[i], i))
             if next_worker != worker:
                 handoffs += 1
@@ -387,7 +395,8 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
         status = "model_error"
         world.event("model_error", reason=str(exc))
     finally:
-        report = dict(status=status, coordination=coordination, workers=workers, calls=world.state()[1], calls_by_worker=participation,
+        report = dict(status=status, coordination=coordination, pack_evidence=pack_evidence,
+                      workers=workers, calls=world.state()[1], calls_by_worker=participation,
                       handoffs=handoffs, evidence_count=world.db.execute("SELECT count(*) FROM evidence").fetchone()[0],
                       public_check_runs=check_runs, final_public_checks=last_checks,
                       terminal_calls=terminal_calls, model_client_seconds=round(model_seconds, 4),

@@ -12,11 +12,12 @@ from .coordination_fixtures import read
 from .usable_agents import ROOT, write_json
 
 
-def replay(directory):
+def replay(directory, *, stop_at_end=False):
     events = [json.loads(line) for line in (directory / "events.jsonl").read_text(encoding="utf-8").splitlines()]
     replies = deque(e for e in events if e["event"] == "model_replied")
     outputs = deque(e for e in events if e["event"] == "evidence" and e["kind"] in ("observation", "public_check"))
     count, differences = len(replies), []
+    old = read(directory / "episode.json")
 
     class RecordedModel:
         def generate(self, messages, *, tools, tool_choice):
@@ -36,14 +37,21 @@ def replay(directory):
     def check():
         event = outputs.popleft()
         assert event["kind"] == "public_check" and not event["payload"]["name"].startswith("worker-test:")
-        return [event["payload"]]
+        record = event["payload"]
+        if (stop_at_end and record["name"] == "public-task-state"
+                and json.loads(record["output"])["observation"]["done"]):
+            record = dict(record, closed=True)
+        return [record]
 
     system, instruction = read(directory / "request-01.json")["messages"][:2]
     with TemporaryDirectory() as output:
         report = run_colony(instruction["content"], RecordedModel(), execute, check, output,
-                            system=system["content"].removesuffix("\n\n" + PROTOCOL), coordination="legacy")
+                            system=system["content"].removesuffix("\n\n" + PROTOCOL), coordination="legacy",
+                            workers=old["workers"])
+    if stop_at_end:
+        assert count - len(replies) == report["calls"]
+        return dict(calls=report["calls"], status=report["status"], different_request_indices=differences)
     assert not replies and not outputs
-    old = read(directory / "episode.json")
     keys = ("status", "calls", "handoffs", "terminal_calls", "public_check_runs", "evidence_count", "final_public_checks")
     return dict(requests=count, different_request_indices=differences,
                 summary_match=all(report[k] == old[k] for k in keys))

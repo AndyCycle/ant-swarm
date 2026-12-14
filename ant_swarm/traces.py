@@ -2,6 +2,9 @@
 
 import json
 
+COMMAND_LIMIT = 280
+OUTPUT_LIMIT = 720
+
 
 def _excerpt(text, limit):
     if len(text) <= limit:
@@ -17,7 +20,7 @@ def _receipt(row):
     for key in ("name", "status", "exit"):
         if key in data:
             item[key] = data[key]
-    for key, size in (("command", 280), ("output", 720)):
+    for key, size in (("command", COMMAND_LIMIT), ("output", OUTPUT_LIMIT)):
         if key in data:
             item[key] = _excerpt(data[key], size)
             if len(data[key]) > size:
@@ -25,7 +28,55 @@ def _receipt(row):
     return item
 
 
-def view(rows, job, worker, remaining):
+def _encode(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def wire_size(value):
+    return len(_encode(value).encode("utf-8"))
+
+
+def pack_receipts(items, rows, pinned, *, restore=True):
+    """Spend only the existing UTF-8 preview budget, favoring recent complete actions.
+
+    Only fields already cut short can lend bytes. Public checks, the active
+    signal's evidence and all complete fields remain intact. Lists keep their
+    original order, so references work identically in both layouts.
+    """
+    data = {r["id"]: r["payload"] for r in rows}
+    packed = list(items)
+    choices = []
+    available = 0
+    for i, item in enumerate(items):
+        if not item.get("truncated") or not item["worker"] or item["id"] == pinned:
+            continue
+        raw = data[item["id"]]
+        small = item.copy()
+        if len(raw["command"]) > COMMAND_LIMIT:
+            small["command"] = _excerpt(raw["command"], 110)
+        if len(raw["output"]) > OUTPUT_LIMIT:
+            small["output"] = _excerpt(raw["output"], 180)
+        whole = dict(item, command=raw["command"], output=raw["output"])
+        del whole["truncated"]
+        packed[i] = small
+        saved = wire_size(item) - wire_size(small)
+        available += saved
+        choices.append((i, whole, wire_size(whole) - wire_size(small), saved))
+    for i, whole, cost, _ in reversed(choices):
+        if cost <= available:
+            packed[i] = whole
+            available -= cost
+    if not restore:
+        return packed
+    # Restore the longer previews whenever the remaining bytes permit it.
+    for i, _, _, saved in reversed(choices):
+        if packed[i].get("truncated") and saved <= available:
+            packed[i] = items[i]
+            available -= saved
+    return packed
+
+
+def view(rows, job, worker, remaining, *, pack=False, count_tokens=None):
     """Show the current checks and eight recent distinct external observations.
 
     The outstanding signal's evidence is pinned even if it is older or local.
@@ -44,14 +95,28 @@ def view(rows, job, worker, remaining):
     selected = actions + list(checks.values())
     if job["evidence"] is not None and all(r["id"] != job["evidence"] for r in selected):
         selected.append(next(r for r in rows if r["id"] == job["evidence"]))
-    return {
+    items = [_receipt(r) for r in sorted(selected, key=lambda r: r["id"])]
+    snapshot = {
         "claimed_work": job,
         "calls_left": remaining,
         "shared_world": {
-            "evidence": [_receipt(r) for r in sorted(selected, key=lambda r: r["id"])],
+            "evidence": items,
             "through_id": rows[-1]["id"] if rows else 0,
         },
     }
+    if pack:
+        packed = pack_receipts(items, selected, job["evidence"])
+        if count_tokens is None or packed == items:
+            snapshot["shared_world"]["evidence"] = packed
+        else:
+            limit = count_tokens(_encode(snapshot))
+            snapshot["shared_world"]["evidence"] = packed
+            if count_tokens(_encode(snapshot)) > limit:
+                # Retry the same complete actions without spending spare bytes on previews.
+                snapshot["shared_world"]["evidence"] = pack_receipts(items, selected, job["evidence"], restore=False)
+                if count_tokens(_encode(snapshot)) > limit:
+                    snapshot["shared_world"]["evidence"] = items
+    return snapshot
 
 
 def present(messages, snapshot):
@@ -59,8 +124,7 @@ def present(messages, snapshot):
     messages[2:] = [m for m in messages[2:] if not (
         m["role"] == "user" and m["content"].startswith('{"claimed_work":')
     )]
-    messages.append({"role": "user", "content": json.dumps(
-        snapshot, ensure_ascii=False, separators=(",", ":"))})
+    messages.append({"role": "user", "content": _encode(snapshot)})
 
 
 def choose_worker(participation, worker, *, adaptive, renewed, blocked, observations, previous_checks, checks):

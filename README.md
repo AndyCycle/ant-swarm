@@ -63,7 +63,7 @@ flowchart LR
 | `traces` | 当前检查、近期外部操作、所领信号的证据 | 固定工作段结束或交付受阻 |
 | `adaptive` | 与 `traces` 相同 | 最后动作成功且未检测到停滞时，允许原 worker 续做一段 |
 
-三种模式都保留各自的私有模型对话。后两种模式移除了专门发布文字报告的工具。命令和环境输出仍可包含文本。详见[架构说明](docs/architecture.md)与[六组对照方案](docs/evaluation/coordination/plan.md)。
+三种模式都保留各自的私有模型对话。后两种模式移除了专门发布文字报告的工具。命令和环境输出仍可包含文本。详见[架构说明](docs/architecture.md)和[六组对照结果](docs/evaluation/coordination/README.md)。
 
 ## 接入自己的 LLM
 
@@ -105,6 +105,14 @@ python -m ant_swarm logs runs/colony-demo --event handoff
 同题日志包括 `events.jsonl`、`colony.sqlite3` 和 `colony-summary.json`。模型返回 usage 时，每次回复的 token 用量记入事件。JSON 原型另外生成 `world.sqlite3`、`summary.json`；两种日志格式由同一命令读取。
 
 ## 实测与限制
+
+### 2026-12-14 · 交接方式实验
+
+在 ScienceWorld 与 AppWorld 六组均完整运行的 9 道题上，旧版和允许续做的 `adaptive` 都通过 5 题。后者平均耗时从 39.21 秒降至 23.75 秒，总 token 减少 62.5%，估算费用减少 44.5%。固定轮换的 `traces` 通过 5 题，额外附带文字的对照通过 6 题。这批数据支持降低开销，尚未证明去掉文字能提高通过率。模型服务在开发组中途返回 HTTP 402，计划中的独立复测尚未运行。
+
+另一项实验用新容器重放了 35 条到达终局后仍有调用的轨迹。只保留到首次确认终局的操作，35 条的最终公开状态及独立评分都与原始记录一致。所有模式现均接受可信检查给出的 `closed=True`。采用 `traces` 或 `adaptive` 时还可开启 `pack_evidence=True`，优先向接手者提供完整的近期操作。见[逐题指标、对照区间与复现命令](docs/evaluation/coordination/README.md)。
+
+### 2026-12-05 · 五种架构对照
 
 2026-12-05 的固定子集包括 8 个领域、48 道题；五组各运行一次，共 240 份新评分。配置为 DeepSeek Flash、非思考模式、每题最多 36 次请求，单次输出上限 3072 token。
 

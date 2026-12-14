@@ -109,13 +109,39 @@ print(report)
 | `output_dir` | 保存 SQLite 和事件的新目录 |
 | `workers` | 1 至 3；每个 worker 保留独立历史 |
 | `coordination` | `legacy` 保持旧接口行为，`traces` 共享行动记录，`adaptive` 额外允许一次续做 |
+| `pack_evidence` | 默认关闭。开启后在 traces 和 adaptive 的原预览字节数内优先补全近期操作 |
+| `count_tokens` | 可选的本地函数，输入为一次领取的 JSON 字符串，输出为 token 数。与 `pack_evidence=True` 配合使用 |
 | `max_calls` | 整题全部 worker 的共享请求上限，默认 36 |
 | `quantum` | 单个工作段最多请求数，默认 4 |
 | `wall_seconds` | 请求前检查的主动运行时间上限，默认 900 |
 
 检查记录还可包含字符串 `command`、整数 `exit`、字符串 `output`，帮助后续 worker 定位问题。隐藏答案留在独立验收端。只有旧版允许模型发布 `finding`，原有的 `resume` 参数也只适用于旧版历史。
 
-对一次性环境，若公开状态表明后续操作已经无法改变结果，调用方可返回类似 `{"name": "episode", "status": "unknown", "closed": true}` 的检查记录。使用 Python 字典时布尔值写作 `True`。在 `traces` 和 `adaptive` 中，框架在下一次执行该检查时停止，不再分配调用。请仅由可信检查设置这个字段。一次普通的命令失败或测试通过都不足以表明环境已关闭。
+对一次性环境，若公开状态表明后续操作已经无法改变结果，调用方可返回类似 `{"name": "episode", "status": "unknown", "closed": true}` 的检查记录。使用 Python 字典时布尔值写作 `True`。三种策略都会在下一次执行该检查时停止，不再分配调用。请仅由可信检查设置这个字段。一次普通的命令失败或测试通过都不足以表明环境已关闭。
+
+### 让接手者直接看到更多完整结果
+
+命令行示例可在 `--coordination traces` 或 `--coordination adaptive` 后加 `--pack-evidence`。默认按 UTF-8 字节计算空间，优先把已经截断的近期操作补全，保留当前信号的证据和所有原本完整的字段。旧记录的部分预览会缩短。完整入库内容仍可按 ID 回读。
+
+若还要限制每条领取消息的 token 数，可向 Python 接口传入本地分词函数。以下例子使用 [DeepSeek 官方离线分词器](https://api-docs.deepseek.com/zh-cn/quick_start/token_usage/)。把压缩包中的 `tokenizer.json` 放在 `runs/tokenizer.json`，在当前 Python 环境安装可选包 `tokenizers`。代码只加载分词器数据。
+
+```python
+from tokenizers import Tokenizer
+from ant_swarm import run_colony
+from examples.colony_demo import LeaderboardEnvironment, MockColonyModel
+
+tokenizer = Tokenizer.from_file("runs/tokenizer.json")
+env = LeaderboardEnvironment()
+report = run_colony(
+    "Migrate the leaderboard to points.", MockColonyModel(), env.execute, env.check,
+    "runs/token-limited-demo", workers=3, quantum=1, coordination="traces",
+    pack_evidence=True,
+    count_tokens=lambda text: len(tokenizer.encode(text, add_special_tokens=False).ids),
+)
+print(report["status"], report["calls"])
+```
+
+这个上限只比较本次领取的两个视图，模型的私有历史、工具定义和输出仍计入请求。模型账单以服务端 usage 和计费记录为准。
 
 ## 日志与结果状态
 

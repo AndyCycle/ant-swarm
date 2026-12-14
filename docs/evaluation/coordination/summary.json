@@ -1,0 +1,2478 @@
+{
+  "method": "Each contrast is left minus right, per episode. Resolution differences in percentage points. Two-sided exact paired sign flips on task totals. Percentile bootstrap, stratified by benchmark, sampling task IDs with all their repeats together. Seed 20261214. Secondary contrasts are exploratory, with no multiplicity correction.",
+  "bootstrap_samples": 10000,
+  "panels": {
+    "development": {
+      "arms": {
+        "adaptive": {
+          "resolved": 7,
+          "calls": 270,
+          "terminal_calls": 267,
+          "check_runs": 68,
+          "check_records": 68,
+          "same_revision_checks": 0,
+          "handoffs": 24,
+          "renewals": 32,
+          "public_done_tail": 0,
+          "cross_requests": 175,
+          "notes_sent": 0,
+          "notes_received": 0,
+          "note_bytes": 0,
+          "board_bytes": 1606462,
+          "note_schema_calls": 0,
+          "note_reminders": 0,
+          "repeat_commands": 11,
+          "findings": 0,
+          "full_reads": 7,
+          "external_reads": 6,
+          "all_public_pass": 9,
+          "hidden_failure_after_pass": 2,
+          "prompt_tokens": 2327195,
+          "completion_tokens": 21193,
+          "total_tokens": 2348388,
+          "cache_hit": 1785984,
+          "cache_miss": 541211,
+          "missing_usage": 0,
+          "peak_calls": 0,
+          "episodes": 12,
+          "cases": 12,
+          "multi_worker": 10,
+          "statuses": {
+            "environment_closed": 10,
+            "call_budget_exhausted": 2
+          },
+          "mean_seconds": 24.4028,
+          "median_seconds": 22.7114,
+          "estimated_yuan": 0.66170268,
+          "max_calls": 36,
+          "pass_rate": 0.5833333333333334
+        },
+        "checks": {
+          "resolved": 5,
+          "calls": 249,
+          "terminal_calls": 259,
+          "check_runs": 62,
+          "check_records": 62,
+          "same_revision_checks": 0,
+          "handoffs": 51,
+          "renewals": 0,
+          "public_done_tail": 0,
+          "cross_requests": 0,
+          "notes_sent": 0,
+          "notes_received": 0,
+          "note_bytes": 0,
+          "board_bytes": 227580,
+          "note_schema_calls": 0,
+          "note_reminders": 0,
+          "repeat_commands": 10,
+          "findings": 0,
+          "full_reads": 0,
+          "external_reads": 0,
+          "all_public_pass": 5,
+          "hidden_failure_after_pass": 0,
+          "prompt_tokens": 1527527,
+          "completion_tokens": 18253,
+          "total_tokens": 1545780,
+          "cache_hit": 1136384,
+          "cache_miss": 391143,
+          "missing_usage": 1,
+          "peak_calls": 0,
+          "episodes": 12,
+          "cases": 12,
+          "multi_worker": 12,
+          "statuses": {
+            "call_budget_exhausted": 3,
+            "environment_closed": 8,
+            "model_error": 1
+          },
+          "mean_seconds": 22.7184,
+          "median_seconds": 17.846,
+          "estimated_yuan": 0.48688268,
+          "max_calls": 36,
+          "pass_rate": 0.4166666666666667
+        },
+        "legacy": {
+          "resolved": 7,
+          "calls": 316,
+          "terminal_calls": 285,
+          "check_runs": 85,
+          "check_records": 85,
+          "same_revision_checks": 5,
+          "handoffs": 71,
+          "renewals": 0,
+          "public_done_tail": 44,
+          "cross_requests": 268,
+          "notes_sent": 0,
+          "notes_received": 0,
+          "note_bytes": 0,
+          "board_bytes": 9650054,
+          "note_schema_calls": 0,
+          "note_reminders": 0,
+          "repeat_commands": 5,
+          "findings": 7,
+          "full_reads": 16,
+          "external_reads": 14,
+          "all_public_pass": 8,
+          "hidden_failure_after_pass": 1,
+          "prompt_tokens": 4863381,
+          "completion_tokens": 28139,
+          "total_tokens": 4891520,
+          "cache_hit": 4044288,
+          "cache_miss": 819093,
+          "missing_usage": 0,
+          "peak_calls": 0,
+          "episodes": 12,
+          "cases": 12,
+          "multi_worker": 12,
+          "statuses": {
+            "call_budget_exhausted": 5,
+            "candidate_delivered": 7
+          },
+          "mean_seconds": 35.964,
+          "median_seconds": 26.451,
+          "estimated_yuan": 1.01253476,
+          "max_calls": 36,
+          "pass_rate": 0.5833333333333334
+        },
+        "notes": {
+          "resolved": 8,
+          "calls": 211,
+          "terminal_calls": 208,
+          "check_runs": 54,
+          "check_records": 54,
+          "same_revision_checks": 0,
+          "handoffs": 43,
+          "renewals": 0,
+          "public_done_tail": 0,
+          "cross_requests": 166,
+          "notes_sent": 47,
+          "notes_received": 41,
+          "note_bytes": 28816,
+          "board_bytes": 1431891,
+          "note_schema_calls": 50,
+          "note_reminders": 47,
+          "repeat_commands": 8,
+          "findings": 0,
+          "full_reads": 3,
+          "external_reads": 3,
+          "all_public_pass": 8,
+          "hidden_failure_after_pass": 0,
+          "prompt_tokens": 1459041,
+          "completion_tokens": 23691,
+          "total_tokens": 1482732,
+          "cache_hit": 756352,
+          "cache_miss": 702689,
+          "missing_usage": 1,
+          "peak_calls": 0,
+          "episodes": 12,
+          "cases": 12,
+          "multi_worker": 11,
+          "statuses": {
+            "call_budget_exhausted": 2,
+            "environment_closed": 9,
+            "model_error": 1
+          },
+          "mean_seconds": 22.6059,
+          "median_seconds": 15.4849,
+          "estimated_yuan": 0.81258004,
+          "max_calls": 36,
+          "pass_rate": 0.6666666666666666
+        },
+        "solo": {
+          "resolved": 5,
+          "calls": 246,
+          "terminal_calls": 242,
+          "check_runs": 63,
+          "check_records": 63,
+          "same_revision_checks": 0,
+          "handoffs": 0,
+          "renewals": 0,
+          "public_done_tail": 0,
+          "cross_requests": 0,
+          "notes_sent": 0,
+          "notes_received": 0,
+          "note_bytes": 0,
+          "board_bytes": 221500,
+          "note_schema_calls": 0,
+          "note_reminders": 0,
+          "repeat_commands": 3,
+          "findings": 0,
+          "full_reads": 3,
+          "external_reads": 0,
+          "all_public_pass": 7,
+          "hidden_failure_after_pass": 2,
+          "prompt_tokens": 3536457,
+          "completion_tokens": 20218,
+          "total_tokens": 3556675,
+          "cache_hit": 3104768,
+          "cache_miss": 431689,
+          "missing_usage": 0,
+          "peak_calls": 0,
+          "episodes": 12,
+          "cases": 12,
+          "multi_worker": 0,
+          "statuses": {
+            "environment_closed": 9,
+            "call_budget_exhausted": 3
+          },
+          "mean_seconds": 24.6983,
+          "median_seconds": 19.771,
+          "estimated_yuan": 0.57465636,
+          "max_calls": 36,
+          "pass_rate": 0.4166666666666667
+        },
+        "traces": {
+          "resolved": 6,
+          "calls": 252,
+          "terminal_calls": 246,
+          "check_runs": 64,
+          "check_records": 64,
+          "same_revision_checks": 0,
+          "handoffs": 53,
+          "renewals": 0,
+          "public_done_tail": 0,
+          "cross_requests": 207,
+          "notes_sent": 0,
+          "notes_received": 0,
+          "note_bytes": 0,
+          "board_bytes": 1723956,
+          "note_schema_calls": 0,
+          "note_reminders": 0,
+          "repeat_commands": 6,
+          "findings": 0,
+          "full_reads": 9,
+          "external_reads": 9,
+          "all_public_pass": 8,
+          "hidden_failure_after_pass": 2,
+          "prompt_tokens": 1992834,
+          "completion_tokens": 19683,
+          "total_tokens": 2012517,
+          "cache_hit": 1491584,
+          "cache_miss": 501250,
+          "missing_usage": 1,
+          "peak_calls": 0,
+          "episodes": 12,
+          "cases": 12,
+          "multi_worker": 11,
+          "statuses": {
+            "environment_closed": 9,
+            "model_error": 1,
+            "call_budget_exhausted": 2
+          },
+          "mean_seconds": 25.3647,
+          "median_seconds": 18.6449,
+          "estimated_yuan": 0.60981368,
+          "max_calls": 36,
+          "pass_rate": 0.5
+        }
+      },
+      "contrasts": {
+        "traces-legacy": {
+          "tasks": 12,
+          "repeats": 1,
+          "pairs": 12,
+          "wins": 1,
+          "losses": 2,
+          "ties": 9,
+          "better_tasks": 1,
+          "worse_tasks": 2,
+          "exact_two_sided_p": 1.0,
+          "paired_differences": {
+            "resolved": {
+              "mean_delta": -8.33333333,
+              "interval95": [
+                -33.33333333,
+                16.66666667
+              ]
+            },
+            "total_tokens": {
+              "mean_delta": -239916.91666667,
+              "interval95": [
+                -390315.08333333,
+                -104296.0
+              ]
+            },
+            "estimated_yuan": {
+              "mean_delta": -0.03356009,
+              "interval95": [
+                -0.06453046,
+                -0.00812288
+              ]
+            },
+            "seconds": {
+              "mean_delta": -10.59931667,
+              "interval95": [
+                -22.46255833,
+                -0.94033333
+              ]
+            },
+            "board_bytes": {
+              "mean_delta": -660508.16666667,
+              "interval95": [
+                -960209.08333333,
+                -364654.33333333
+              ]
+            },
+            "calls": {
+              "mean_delta": -5.33333333,
+              "interval95": [
+                -13.0,
+                0.83333333
+              ]
+            }
+          }
+        },
+        "traces-notes": {
+          "tasks": 12,
+          "repeats": 1,
+          "pairs": 12,
+          "wins": 1,
+          "losses": 3,
+          "ties": 8,
+          "better_tasks": 1,
+          "worse_tasks": 3,
+          "exact_two_sided_p": 0.625,
+          "paired_differences": {
+            "resolved": {
+              "mean_delta": -16.66666667,
+              "interval95": [
+                -50.0,
+                16.66666667
+              ]
+            },
+            "total_tokens": {
+              "mean_delta": 44148.75,
+              "interval95": [
+                -21495.58333333,
+                120205.66666667
+              ]
+            },
+            "estimated_yuan": {
+              "mean_delta": -0.0168972,
+              "interval95": [
+                -0.04431327,
+                0.01262931
+              ]
+            },
+            "seconds": {
+              "mean_delta": 2.75875833,
+              "interval95": [
+                -7.01805833,
+                14.94105833
+              ]
+            },
+            "board_bytes": {
+              "mean_delta": 24338.75,
+              "interval95": [
+                -25333.58333333,
+                82044.08333333
+              ]
+            },
+            "calls": {
+              "mean_delta": 3.41666667,
+              "interval95": [
+                -2.41666667,
+                10.33333333
+              ]
+            }
+          }
+        },
+        "traces-checks": {
+          "tasks": 12,
+          "repeats": 1,
+          "pairs": 12,
+          "wins": 3,
+          "losses": 2,
+          "ties": 7,
+          "better_tasks": 3,
+          "worse_tasks": 2,
+          "exact_two_sided_p": 1.0,
+          "paired_differences": {
+            "resolved": {
+              "mean_delta": 8.33333333,
+              "interval95": [
+                -25.0,
+                41.66666667
+              ]
+            },
+            "total_tokens": {
+              "mean_delta": 38894.75,
+              "interval95": [
+                -7037.66666667,
+                91096.83333333
+              ]
+            },
+            "estimated_yuan": {
+              "mean_delta": 0.01024425,
+              "interval95": [
+                -0.00353712,
+                0.02548705
+              ]
+            },
+            "seconds": {
+              "mean_delta": 2.6463,
+              "interval95": [
+                -3.50436667,
+                9.25054167
+              ]
+            },
+            "board_bytes": {
+              "mean_delta": 124698.0,
+              "interval95": [
+                76520.75,
+                170662.91666667
+              ]
+            },
+            "calls": {
+              "mean_delta": 0.25,
+              "interval95": [
+                -3.91666667,
+                5.66666667
+              ]
+            }
+          }
+        },
+        "traces-solo": {
+          "tasks": 12,
+          "repeats": 1,
+          "pairs": 12,
+          "wins": 2,
+          "losses": 1,
+          "ties": 9,
+          "better_tasks": 2,
+          "worse_tasks": 1,
+          "exact_two_sided_p": 1.0,
+          "paired_differences": {
+            "resolved": {
+              "mean_delta": 8.33333333,
+              "interval95": [
+                -16.66666667,
+                33.33333333
+              ]
+            },
+            "total_tokens": {
+              "mean_delta": -128679.83333333,
+              "interval95": [
+                -277359.75,
+                -112.25
+              ]
+            },
+            "estimated_yuan": {
+              "mean_delta": 0.00292978,
+              "interval95": [
+                -0.01983102,
+                0.02274014
+              ]
+            },
+            "seconds": {
+              "mean_delta": 0.666425,
+              "interval95": [
+                -9.438,
+                11.29264167
+              ]
+            },
+            "board_bytes": {
+              "mean_delta": 125204.66666667,
+              "interval95": [
+                75690.08333333,
+                172566.0
+              ]
+            },
+            "calls": {
+              "mean_delta": 0.5,
+              "interval95": [
+                -5.5,
+                5.91666667
+              ]
+            }
+          }
+        },
+        "adaptive-traces": {
+          "tasks": 12,
+          "repeats": 1,
+          "pairs": 12,
+          "wins": 3,
+          "losses": 2,
+          "ties": 7,
+          "better_tasks": 3,
+          "worse_tasks": 2,
+          "exact_two_sided_p": 1.0,
+          "paired_differences": {
+            "resolved": {
+              "mean_delta": 8.33333333,
+              "interval95": [
+                -25.0,
+                41.66666667
+              ]
+            },
+            "total_tokens": {
+              "mean_delta": 27989.25,
+              "interval95": [
+                -27882.58333333,
+                79424.08333333
+              ]
+            },
+            "estimated_yuan": {
+              "mean_delta": 0.00432408,
+              "interval95": [
+                -0.00970337,
+                0.01709188
+              ]
+            },
+            "seconds": {
+              "mean_delta": -0.96194167,
+              "interval95": [
+                -9.32901667,
+                5.34510833
+              ]
+            },
+            "board_bytes": {
+              "mean_delta": -9791.16666667,
+              "interval95": [
+                -43883.16666667,
+                19339.33333333
+              ]
+            },
+            "calls": {
+              "mean_delta": 1.5,
+              "interval95": [
+                -2.66666667,
+                5.0
+              ]
+            }
+          }
+        },
+        "adaptive-legacy": {
+          "tasks": 12,
+          "repeats": 1,
+          "pairs": 12,
+          "wins": 1,
+          "losses": 1,
+          "ties": 10,
+          "better_tasks": 1,
+          "worse_tasks": 1,
+          "exact_two_sided_p": 1.0,
+          "paired_differences": {
+            "resolved": {
+              "mean_delta": 0.0,
+              "interval95": [
+                -25.0,
+                25.0
+              ]
+            },
+            "total_tokens": {
+              "mean_delta": -211927.66666667,
+              "interval95": [
+                -372303.16666667,
+                -58944.5
+              ]
+            },
+            "estimated_yuan": {
+              "mean_delta": -0.02923601,
+              "interval95": [
+                -0.05695155,
+                -0.00324164
+              ]
+            },
+            "seconds": {
+              "mean_delta": -11.56125833,
+              "interval95": [
+                -22.13206667,
+                -1.76774167
+              ]
+            },
+            "board_bytes": {
+              "mean_delta": -670299.33333333,
+              "interval95": [
+                -970430.58333333,
+                -376901.08333333
+              ]
+            },
+            "calls": {
+              "mean_delta": -3.83333333,
+              "interval95": [
+                -10.08333333,
+                1.83333333
+              ]
+            }
+          }
+        },
+        "adaptive-solo": {
+          "tasks": 12,
+          "repeats": 1,
+          "pairs": 12,
+          "wins": 3,
+          "losses": 1,
+          "ties": 8,
+          "better_tasks": 3,
+          "worse_tasks": 1,
+          "exact_two_sided_p": 0.625,
+          "paired_differences": {
+            "resolved": {
+              "mean_delta": 16.66666667,
+              "interval95": [
+                -16.66666667,
+                50.0
+              ]
+            },
+            "total_tokens": {
+              "mean_delta": -100690.58333333,
+              "interval95": [
+                -226354.0,
+                8617.0
+              ]
+            },
+            "estimated_yuan": {
+              "mean_delta": 0.00725386,
+              "interval95": [
+                -0.00875021,
+                0.02283049
+              ]
+            },
+            "seconds": {
+              "mean_delta": -0.29551667,
+              "interval95": [
+                -6.35150833,
+                5.69266667
+              ]
+            },
+            "board_bytes": {
+              "mean_delta": 115413.5,
+              "interval95": [
+                67609.25,
+                162611.0
+              ]
+            },
+            "calls": {
+              "mean_delta": 2.0,
+              "interval95": [
+                -2.25,
+                6.08333333
+              ]
+            }
+          }
+        }
+      },
+      "without_initial_note_case": {
+        "excluded_cases": [
+          "scienceworld-mendelian-genetics-known-plant-60"
+        ],
+        "arms": {
+          "adaptive": {
+            "resolved": 6,
+            "calls": 254,
+            "terminal_calls": 255,
+            "check_runs": 64,
+            "check_records": 64,
+            "same_revision_checks": 0,
+            "handoffs": 23,
+            "renewals": 30,
+            "public_done_tail": 0,
+            "cross_requests": 167,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 1538686,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 11,
+            "findings": 0,
+            "full_reads": 5,
+            "external_reads": 5,
+            "all_public_pass": 8,
+            "hidden_failure_after_pass": 2,
+            "prompt_tokens": 2245251,
+            "completion_tokens": 20297,
+            "total_tokens": 2265548,
+            "cache_hit": 1726464,
+            "cache_miss": 518787,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 11,
+            "cases": 11,
+            "multi_worker": 9,
+            "statuses": {
+              "environment_closed": 9,
+              "call_budget_exhausted": 2
+            },
+            "mean_seconds": 24.2967,
+            "median_seconds": 19.8532,
+            "estimated_yuan": 0.63450428,
+            "max_calls": 36,
+            "pass_rate": 0.5454545454545454
+          },
+          "checks": {
+            "resolved": 5,
+            "calls": 214,
+            "terminal_calls": 225,
+            "check_runs": 53,
+            "check_records": 53,
+            "same_revision_checks": 0,
+            "handoffs": 43,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 0,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 193835,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 7,
+            "findings": 0,
+            "full_reads": 0,
+            "external_reads": 0,
+            "all_public_pass": 5,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 1364521,
+            "completion_tokens": 16382,
+            "total_tokens": 1380903,
+            "cache_hit": 1014784,
+            "cache_miss": 349737,
+            "missing_usage": 1,
+            "peak_calls": 0,
+            "episodes": 11,
+            "cases": 11,
+            "multi_worker": 11,
+            "statuses": {
+              "call_budget_exhausted": 3,
+              "environment_closed": 7,
+              "model_error": 1
+            },
+            "mean_seconds": 20.177,
+            "median_seconds": 17.3355,
+            "estimated_yuan": 0.43556068,
+            "max_calls": 36,
+            "pass_rate": 0.45454545454545453
+          },
+          "legacy": {
+            "resolved": 7,
+            "calls": 280,
+            "terminal_calls": 250,
+            "check_runs": 76,
+            "check_records": 76,
+            "same_revision_checks": 5,
+            "handoffs": 63,
+            "renewals": 0,
+            "public_done_tail": 44,
+            "cross_requests": 236,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 8364350,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 5,
+            "findings": 7,
+            "full_reads": 15,
+            "external_reads": 13,
+            "all_public_pass": 8,
+            "hidden_failure_after_pass": 1,
+            "prompt_tokens": 4265212,
+            "completion_tokens": 25364,
+            "total_tokens": 4290576,
+            "cache_hit": 3532160,
+            "cache_miss": 733052,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 11,
+            "cases": 11,
+            "multi_worker": 11,
+            "statuses": {
+              "call_budget_exhausted": 4,
+              "candidate_delivered": 7
+            },
+            "mean_seconds": 32.3726,
+            "median_seconds": 20.2091,
+            "estimated_yuan": 0.9051512,
+            "max_calls": 36,
+            "pass_rate": 0.6363636363636364
+          },
+          "notes": {
+            "resolved": 8,
+            "calls": 199,
+            "terminal_calls": 196,
+            "check_runs": 51,
+            "check_records": 51,
+            "same_revision_checks": 0,
+            "handoffs": 41,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 158,
+            "notes_sent": 47,
+            "notes_received": 41,
+            "note_bytes": 28816,
+            "board_bytes": 1376235,
+            "note_schema_calls": 47,
+            "note_reminders": 47,
+            "repeat_commands": 8,
+            "findings": 0,
+            "full_reads": 2,
+            "external_reads": 2,
+            "all_public_pass": 8,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 1413073,
+            "completion_tokens": 23007,
+            "total_tokens": 1436080,
+            "cache_hit": 735616,
+            "cache_miss": 677457,
+            "missing_usage": 1,
+            "peak_calls": 0,
+            "episodes": 11,
+            "cases": 11,
+            "multi_worker": 10,
+            "statuses": {
+              "call_budget_exhausted": 2,
+              "environment_closed": 8,
+              "model_error": 1
+            },
+            "mean_seconds": 23.3862,
+            "median_seconds": 16.9464,
+            "estimated_yuan": 0.78419732,
+            "max_calls": 36,
+            "pass_rate": 0.7272727272727273
+          },
+          "solo": {
+            "resolved": 5,
+            "calls": 230,
+            "terminal_calls": 226,
+            "check_runs": 59,
+            "check_records": 59,
+            "same_revision_checks": 0,
+            "handoffs": 0,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 0,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 208100,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 3,
+            "findings": 0,
+            "full_reads": 3,
+            "external_reads": 0,
+            "all_public_pass": 7,
+            "hidden_failure_after_pass": 2,
+            "prompt_tokens": 3442946,
+            "completion_tokens": 19320,
+            "total_tokens": 3462266,
+            "cache_hit": 3028608,
+            "cache_miss": 414338,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 11,
+            "cases": 11,
+            "multi_worker": 0,
+            "statuses": {
+              "environment_closed": 8,
+              "call_budget_exhausted": 3
+            },
+            "mean_seconds": 24.8756,
+            "median_seconds": 17.3811,
+            "estimated_yuan": 0.55219016,
+            "max_calls": 36,
+            "pass_rate": 0.45454545454545453
+          },
+          "traces": {
+            "resolved": 6,
+            "calls": 216,
+            "terminal_calls": 214,
+            "check_runs": 55,
+            "check_records": 55,
+            "same_revision_checks": 0,
+            "handoffs": 45,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 175,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 1472464,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 6,
+            "findings": 0,
+            "full_reads": 5,
+            "external_reads": 5,
+            "all_public_pass": 8,
+            "hidden_failure_after_pass": 2,
+            "prompt_tokens": 1664216,
+            "completion_tokens": 17347,
+            "total_tokens": 1681563,
+            "cache_hit": 1238784,
+            "cache_miss": 425432,
+            "missing_usage": 1,
+            "peak_calls": 0,
+            "episodes": 11,
+            "cases": 11,
+            "multi_worker": 10,
+            "statuses": {
+              "environment_closed": 9,
+              "model_error": 1,
+              "call_budget_exhausted": 1
+            },
+            "mean_seconds": 21.2318,
+            "median_seconds": 17.2915,
+            "estimated_yuan": 0.51959568,
+            "max_calls": 36,
+            "pass_rate": 0.5454545454545454
+          }
+        },
+        "traces-notes": {
+          "tasks": 11,
+          "repeats": 1,
+          "pairs": 11,
+          "wins": 1,
+          "losses": 3,
+          "ties": 7,
+          "better_tasks": 1,
+          "worse_tasks": 3,
+          "exact_two_sided_p": 0.625,
+          "paired_differences": {
+            "resolved": {
+              "mean_delta": -18.18181818,
+              "interval95": [
+                -54.54545455,
+                18.18181818
+              ]
+            },
+            "total_tokens": {
+              "mean_delta": 22316.63636364,
+              "interval95": [
+                -36448.09090909,
+                93129.90909091
+              ]
+            },
+            "estimated_yuan": {
+              "mean_delta": -0.02405469,
+              "interval95": [
+                -0.05227723,
+                0.00564753
+              ]
+            },
+            "seconds": {
+              "mean_delta": -2.15437273,
+              "interval95": [
+                -8.60247273,
+                5.94502727
+              ]
+            },
+            "board_bytes": {
+              "mean_delta": 8748.09090909,
+              "interval95": [
+                -37403.90909091,
+                65148.27272727
+              ]
+            },
+            "calls": {
+              "mean_delta": 1.54545455,
+              "interval95": [
+                -3.90909091,
+                8.36363636
+              ]
+            }
+          }
+        }
+      },
+      "without_provider_interruptions": {
+        "excluded_cases": [
+          "appworld-37a8675_1",
+          "appworld-383cbac_1",
+          "appworld-3ab5b8b_1"
+        ],
+        "arms": {
+          "adaptive": {
+            "resolved": 5,
+            "calls": 187,
+            "terminal_calls": 178,
+            "check_runs": 47,
+            "check_records": 47,
+            "same_revision_checks": 0,
+            "handoffs": 16,
+            "renewals": 22,
+            "public_done_tail": 0,
+            "cross_requests": 116,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 1017009,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 7,
+            "findings": 0,
+            "full_reads": 5,
+            "external_reads": 4,
+            "all_public_pass": 6,
+            "hidden_failure_after_pass": 1,
+            "prompt_tokens": 1297176,
+            "completion_tokens": 13169,
+            "total_tokens": 1310345,
+            "cache_hit": 979968,
+            "cache_miss": 317208,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 9,
+            "cases": 9,
+            "multi_worker": 7,
+            "statuses": {
+              "environment_closed": 7,
+              "call_budget_exhausted": 2
+            },
+            "mean_seconds": 23.7515,
+            "median_seconds": 19.8532,
+            "estimated_yuan": 0.38948336,
+            "max_calls": 36,
+            "pass_rate": 0.5555555555555556
+          },
+          "checks": {
+            "resolved": 4,
+            "calls": 190,
+            "terminal_calls": 196,
+            "check_runs": 48,
+            "check_records": 48,
+            "same_revision_checks": 0,
+            "handoffs": 39,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 0,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 173476,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 8,
+            "findings": 0,
+            "full_reads": 0,
+            "external_reads": 0,
+            "all_public_pass": 4,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 1087391,
+            "completion_tokens": 13559,
+            "total_tokens": 1100950,
+            "cache_hit": 803968,
+            "cache_miss": 283423,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 9,
+            "cases": 9,
+            "multi_worker": 9,
+            "statuses": {
+              "call_budget_exhausted": 2,
+              "environment_closed": 7
+            },
+            "mean_seconds": 25.2141,
+            "median_seconds": 18.3566,
+            "estimated_yuan": 0.35373836,
+            "max_calls": 36,
+            "pass_rate": 0.4444444444444444
+          },
+          "legacy": {
+            "resolved": 5,
+            "calls": 236,
+            "terminal_calls": 220,
+            "check_runs": 63,
+            "check_records": 63,
+            "same_revision_checks": 3,
+            "handoffs": 52,
+            "renewals": 0,
+            "public_done_tail": 34,
+            "cross_requests": 200,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 7253845,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 2,
+            "findings": 4,
+            "full_reads": 8,
+            "external_reads": 7,
+            "all_public_pass": 5,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 3471002,
+            "completion_tokens": 19808,
+            "total_tokens": 3490810,
+            "cache_hit": 2906496,
+            "cache_miss": 564506,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 9,
+            "cases": 9,
+            "multi_worker": 9,
+            "statuses": {
+              "call_budget_exhausted": 5,
+              "candidate_delivered": 4
+            },
+            "mean_seconds": 39.2074,
+            "median_seconds": 32.6929,
+            "estimated_yuan": 0.70186792,
+            "max_calls": 36,
+            "pass_rate": 0.5555555555555556
+          },
+          "notes": {
+            "resolved": 6,
+            "calls": 178,
+            "terminal_calls": 176,
+            "check_runs": 46,
+            "check_records": 46,
+            "same_revision_checks": 0,
+            "handoffs": 37,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 142,
+            "notes_sent": 39,
+            "notes_received": 35,
+            "note_bytes": 24246,
+            "board_bytes": 1216742,
+            "note_schema_calls": 42,
+            "note_reminders": 39,
+            "repeat_commands": 8,
+            "findings": 0,
+            "full_reads": 3,
+            "external_reads": 3,
+            "all_public_pass": 6,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 1248349,
+            "completion_tokens": 19431,
+            "total_tokens": 1267780,
+            "cache_hit": 659840,
+            "cache_miss": 588509,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 9,
+            "cases": 9,
+            "multi_worker": 9,
+            "statuses": {
+              "call_budget_exhausted": 2,
+              "environment_closed": 7
+            },
+            "mean_seconds": 26.1495,
+            "median_seconds": 16.9464,
+            "estimated_yuan": 0.6794298,
+            "max_calls": 36,
+            "pass_rate": 0.6666666666666666
+          },
+          "solo": {
+            "resolved": 5,
+            "calls": 158,
+            "terminal_calls": 155,
+            "check_runs": 41,
+            "check_records": 41,
+            "same_revision_checks": 0,
+            "handoffs": 0,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 0,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 135560,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 2,
+            "findings": 0,
+            "full_reads": 3,
+            "external_reads": 0,
+            "all_public_pass": 5,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 1964794,
+            "completion_tokens": 12570,
+            "total_tokens": 1977364,
+            "cache_hit": 1700736,
+            "cache_miss": 264058,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 9,
+            "cases": 9,
+            "multi_worker": 0,
+            "statuses": {
+              "environment_closed": 7,
+              "call_budget_exhausted": 2
+            },
+            "mean_seconds": 24.6037,
+            "median_seconds": 15.0733,
+            "estimated_yuan": 0.34835272,
+            "max_calls": 36,
+            "pass_rate": 0.5555555555555556
+          },
+          "traces": {
+            "resolved": 5,
+            "calls": 199,
+            "terminal_calls": 195,
+            "check_runs": 51,
+            "check_records": 51,
+            "same_revision_checks": 0,
+            "handoffs": 42,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 163,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 1326979,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 6,
+            "findings": 0,
+            "full_reads": 8,
+            "external_reads": 8,
+            "all_public_pass": 6,
+            "hidden_failure_after_pass": 1,
+            "prompt_tokens": 1517810,
+            "completion_tokens": 14166,
+            "total_tokens": 1531976,
+            "cache_hit": 1134592,
+            "cache_miss": 383218,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 9,
+            "cases": 9,
+            "multi_worker": 9,
+            "statuses": {
+              "environment_closed": 7,
+              "call_budget_exhausted": 2
+            },
+            "mean_seconds": 28.1272,
+            "median_seconds": 17.2915,
+            "estimated_yuan": 0.46257384,
+            "max_calls": 36,
+            "pass_rate": 0.5555555555555556
+          }
+        },
+        "contrasts": {
+          "traces-legacy": {
+            "tasks": 9,
+            "repeats": 1,
+            "pairs": 9,
+            "wins": 1,
+            "losses": 1,
+            "ties": 7,
+            "better_tasks": 1,
+            "worse_tasks": 1,
+            "exact_two_sided_p": 1.0,
+            "paired_differences": {
+              "resolved": {
+                "mean_delta": 0.0,
+                "interval95": [
+                  -33.33333333,
+                  33.33333333
+                ]
+              },
+              "total_tokens": {
+                "mean_delta": -217648.22222222,
+                "interval95": [
+                  -350154.55555556,
+                  -97699.55555556
+                ]
+              },
+              "estimated_yuan": {
+                "mean_delta": -0.02658823,
+                "interval95": [
+                  -0.0504939,
+                  -0.00733221
+                ]
+              },
+              "seconds": {
+                "mean_delta": -11.08021111,
+                "interval95": [
+                  -24.27492222,
+                  -1.91841111
+                ]
+              },
+              "board_bytes": {
+                "mean_delta": -658540.66666667,
+                "interval95": [
+                  -997814.11111111,
+                  -316371.22222222
+                ]
+              },
+              "calls": {
+                "mean_delta": -4.11111111,
+                "interval95": [
+                  -10.66666667,
+                  0.33333333
+                ]
+              }
+            }
+          },
+          "traces-notes": {
+            "tasks": 9,
+            "repeats": 1,
+            "pairs": 9,
+            "wins": 1,
+            "losses": 2,
+            "ties": 6,
+            "better_tasks": 1,
+            "worse_tasks": 2,
+            "exact_two_sided_p": 1.0,
+            "paired_differences": {
+              "resolved": {
+                "mean_delta": -11.11111111,
+                "interval95": [
+                  -44.44444444,
+                  22.22222222
+                ]
+              },
+              "total_tokens": {
+                "mean_delta": 29355.11111111,
+                "interval95": [
+                  -34290.44444444,
+                  101838.11111111
+                ]
+              },
+              "estimated_yuan": {
+                "mean_delta": -0.02409511,
+                "interval95": [
+                  -0.05063082,
+                  0.00142979
+                ]
+              },
+              "seconds": {
+                "mean_delta": 1.97771111,
+                "interval95": [
+                  -8.37056667,
+                  16.14001111
+                ]
+              },
+              "board_bytes": {
+                "mean_delta": 12248.55555556,
+                "interval95": [
+                  -34402.66666667,
+                  63494.0
+                ]
+              },
+              "calls": {
+                "mean_delta": 2.33333333,
+                "interval95": [
+                  -2.77777778,
+                  8.33333333
+                ]
+              }
+            }
+          },
+          "traces-checks": {
+            "tasks": 9,
+            "repeats": 1,
+            "pairs": 9,
+            "wins": 2,
+            "losses": 1,
+            "ties": 6,
+            "better_tasks": 2,
+            "worse_tasks": 1,
+            "exact_two_sided_p": 1.0,
+            "paired_differences": {
+              "resolved": {
+                "mean_delta": 11.11111111,
+                "interval95": [
+                  -22.22222222,
+                  44.44444444
+                ]
+              },
+              "total_tokens": {
+                "mean_delta": 47891.77777778,
+                "interval95": [
+                  5982.77777778,
+                  92226.0
+                ]
+              },
+              "estimated_yuan": {
+                "mean_delta": 0.01209283,
+                "interval95": [
+                  0.00046522,
+                  0.02443461
+                ]
+              },
+              "seconds": {
+                "mean_delta": 2.91307778,
+                "interval95": [
+                  -3.55792222,
+                  9.66792222
+                ]
+              },
+              "board_bytes": {
+                "mean_delta": 128167.0,
+                "interval95": [
+                  74010.66666667,
+                  180763.77777778
+                ]
+              },
+              "calls": {
+                "mean_delta": 1.0,
+                "interval95": [
+                  -1.88888889,
+                  4.66666667
+                ]
+              }
+            }
+          },
+          "traces-solo": {
+            "tasks": 9,
+            "repeats": 1,
+            "pairs": 9,
+            "wins": 1,
+            "losses": 1,
+            "ties": 7,
+            "better_tasks": 1,
+            "worse_tasks": 1,
+            "exact_two_sided_p": 1.0,
+            "paired_differences": {
+              "resolved": {
+                "mean_delta": 0.0,
+                "interval95": [
+                  -22.22222222,
+                  22.22222222
+                ]
+              },
+              "total_tokens": {
+                "mean_delta": -49487.55555556,
+                "interval95": [
+                  -189811.55555556,
+                  62511.88888889
+                ]
+              },
+              "estimated_yuan": {
+                "mean_delta": 0.01269124,
+                "interval95": [
+                  -0.00317077,
+                  0.03035094
+                ]
+              },
+              "seconds": {
+                "mean_delta": 3.52352222,
+                "interval95": [
+                  -7.97032222,
+                  17.05626667
+                ]
+              },
+              "board_bytes": {
+                "mean_delta": 132379.88888889,
+                "interval95": [
+                  77493.55555556,
+                  186018.66666667
+                ]
+              },
+              "calls": {
+                "mean_delta": 4.55555556,
+                "interval95": [
+                  1.0,
+                  9.0
+                ]
+              }
+            }
+          },
+          "adaptive-traces": {
+            "tasks": 9,
+            "repeats": 1,
+            "pairs": 9,
+            "wins": 2,
+            "losses": 2,
+            "ties": 5,
+            "better_tasks": 2,
+            "worse_tasks": 2,
+            "exact_two_sided_p": 1.0,
+            "paired_differences": {
+              "resolved": {
+                "mean_delta": 0.0,
+                "interval95": [
+                  -44.44444444,
+                  44.44444444
+                ]
+              },
+              "total_tokens": {
+                "mean_delta": -24625.66666667,
+                "interval95": [
+                  -83637.55555556,
+                  20023.88888889
+                ]
+              },
+              "estimated_yuan": {
+                "mean_delta": -0.00812116,
+                "interval95": [
+                  -0.02312616,
+                  0.0032731
+                ]
+              },
+              "seconds": {
+                "mean_delta": -4.3757,
+                "interval95": [
+                  -15.4039,
+                  3.30077778
+                ]
+              },
+              "board_bytes": {
+                "mean_delta": -34441.11111111,
+                "interval95": [
+                  -75561.77777778,
+                  -598.66666667
+                ]
+              },
+              "calls": {
+                "mean_delta": -1.33333333,
+                "interval95": [
+                  -6.22222222,
+                  2.44444444
+                ]
+              }
+            }
+          },
+          "adaptive-legacy": {
+            "tasks": 9,
+            "repeats": 1,
+            "pairs": 9,
+            "wins": 1,
+            "losses": 1,
+            "ties": 7,
+            "better_tasks": 1,
+            "worse_tasks": 1,
+            "exact_two_sided_p": 1.0,
+            "paired_differences": {
+              "resolved": {
+                "mean_delta": 0.0,
+                "interval95": [
+                  -33.33333333,
+                  33.33333333
+                ]
+              },
+              "total_tokens": {
+                "mean_delta": -242273.88888889,
+                "interval95": [
+                  -388847.66666667,
+                  -104152.22222222
+                ]
+              },
+              "estimated_yuan": {
+                "mean_delta": -0.0347094,
+                "interval95": [
+                  -0.05858375,
+                  -0.01261812
+                ]
+              },
+              "seconds": {
+                "mean_delta": -15.45591111,
+                "interval95": [
+                  -26.99318889,
+                  -4.65481111
+                ]
+              },
+              "board_bytes": {
+                "mean_delta": -692981.77777778,
+                "interval95": [
+                  -1031404.11111111,
+                  -350047.55555556
+                ]
+              },
+              "calls": {
+                "mean_delta": -5.44444444,
+                "interval95": [
+                  -11.11111111,
+                  -0.33333333
+                ]
+              }
+            }
+          },
+          "adaptive-solo": {
+            "tasks": 9,
+            "repeats": 1,
+            "pairs": 9,
+            "wins": 1,
+            "losses": 1,
+            "ties": 7,
+            "better_tasks": 1,
+            "worse_tasks": 1,
+            "exact_two_sided_p": 1.0,
+            "paired_differences": {
+              "resolved": {
+                "mean_delta": 0.0,
+                "interval95": [
+                  -22.22222222,
+                  22.22222222
+                ]
+              },
+              "total_tokens": {
+                "mean_delta": -74113.22222222,
+                "interval95": [
+                  -186650.11111111,
+                  14428.0
+                ]
+              },
+              "estimated_yuan": {
+                "mean_delta": 0.00457007,
+                "interval95": [
+                  -0.00549668,
+                  0.0140357
+                ]
+              },
+              "seconds": {
+                "mean_delta": -0.85217778,
+                "interval95": [
+                  -7.74246667,
+                  5.89085556
+                ]
+              },
+              "board_bytes": {
+                "mean_delta": 97938.77777778,
+                "interval95": [
+                  45892.11111111,
+                  150058.22222222
+                ]
+              },
+              "calls": {
+                "mean_delta": 3.22222222,
+                "interval95": [
+                  -0.11111111,
+                  6.44444444
+                ]
+              }
+            }
+          }
+        },
+        "without_initial_note_case": {
+          "tasks": 8,
+          "repeats": 1,
+          "pairs": 8,
+          "wins": 1,
+          "losses": 2,
+          "ties": 5,
+          "better_tasks": 1,
+          "worse_tasks": 2,
+          "exact_two_sided_p": 1.0,
+          "paired_differences": {
+            "resolved": {
+              "mean_delta": -12.5,
+              "interval95": [
+                -50.0,
+                25.0
+              ]
+            },
+            "total_tokens": {
+              "mean_delta": -2513.25,
+              "interval95": [
+                -49152.125,
+                53580.875
+              ]
+            },
+            "estimated_yuan": {
+              "mean_delta": -0.03483641,
+              "interval95": [
+                -0.06014887,
+                -0.01169051
+              ]
+            },
+            "seconds": {
+              "mean_delta": -4.875475,
+              "interval95": [
+                -9.8841,
+                0.4236625
+              ]
+            },
+            "board_bytes": {
+              "mean_delta": -10699.875,
+              "interval95": [
+                -45034.5,
+                28306.125
+              ]
+            },
+            "calls": {
+              "mean_delta": -0.375,
+              "interval95": [
+                -3.75,
+                3.875
+              ]
+            }
+          }
+        }
+      },
+      "benchmark": {
+        "appworld": {
+          "adaptive": {
+            "resolved": 4,
+            "calls": 147,
+            "terminal_calls": 152,
+            "check_runs": 37,
+            "check_records": 37,
+            "same_revision_checks": 0,
+            "handoffs": 13,
+            "renewals": 18,
+            "public_done_tail": 0,
+            "cross_requests": 99,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 988521,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 9,
+            "findings": 0,
+            "full_reads": 3,
+            "external_reads": 3,
+            "all_public_pass": 6,
+            "hidden_failure_after_pass": 2,
+            "prompt_tokens": 1623233,
+            "completion_tokens": 13181,
+            "total_tokens": 1636414,
+            "cache_hit": 1251328,
+            "cache_miss": 371905,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 5,
+            "statuses": {
+              "environment_closed": 6
+            },
+            "mean_seconds": 21.7976,
+            "median_seconds": 22.8695,
+            "estimated_yuan": 0.44965556,
+            "max_calls": 36,
+            "pass_rate": 0.6666666666666666
+          },
+          "checks": {
+            "resolved": 3,
+            "calls": 139,
+            "terminal_calls": 151,
+            "check_runs": 34,
+            "check_records": 34,
+            "same_revision_checks": 0,
+            "handoffs": 29,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 0,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 132528,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 3,
+            "findings": 0,
+            "full_reads": 0,
+            "external_reads": 0,
+            "all_public_pass": 3,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 1151731,
+            "completion_tokens": 11980,
+            "total_tokens": 1163711,
+            "cache_hit": 854272,
+            "cache_miss": 297459,
+            "missing_usage": 1,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 6,
+            "statuses": {
+              "call_budget_exhausted": 2,
+              "environment_closed": 3,
+              "model_error": 1
+            },
+            "mean_seconds": 21.1709,
+            "median_seconds": 18.7797,
+            "estimated_yuan": 0.36246444,
+            "max_calls": 36,
+            "pass_rate": 0.5
+          },
+          "legacy": {
+            "resolved": 4,
+            "calls": 143,
+            "terminal_calls": 127,
+            "check_runs": 38,
+            "check_records": 38,
+            "same_revision_checks": 2,
+            "handoffs": 32,
+            "renewals": 0,
+            "public_done_tail": 10,
+            "cross_requests": 119,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 4287938,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 3,
+            "findings": 3,
+            "full_reads": 9,
+            "external_reads": 8,
+            "all_public_pass": 5,
+            "hidden_failure_after_pass": 1,
+            "prompt_tokens": 2479422,
+            "completion_tokens": 14878,
+            "total_tokens": 2494300,
+            "cache_hit": 2035968,
+            "cache_miss": 443454,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 6,
+            "statuses": {
+              "call_budget_exhausted": 1,
+              "candidate_delivered": 5
+            },
+            "mean_seconds": 22.8853,
+            "median_seconds": 19.9425,
+            "estimated_yuan": 0.54368536,
+            "max_calls": 36,
+            "pass_rate": 0.6666666666666666
+          },
+          "notes": {
+            "resolved": 4,
+            "calls": 103,
+            "terminal_calls": 103,
+            "check_runs": 26,
+            "check_records": 26,
+            "same_revision_checks": 0,
+            "handoffs": 21,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 82,
+            "notes_sent": 25,
+            "notes_received": 21,
+            "note_bytes": 16092,
+            "board_bytes": 777305,
+            "note_schema_calls": 25,
+            "note_reminders": 25,
+            "repeat_commands": 2,
+            "findings": 0,
+            "full_reads": 1,
+            "external_reads": 1,
+            "all_public_pass": 4,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 899806,
+            "completion_tokens": 14536,
+            "total_tokens": 914342,
+            "cache_hit": 456320,
+            "cache_miss": 443486,
+            "missing_usage": 1,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 5,
+            "statuses": {
+              "call_budget_exhausted": 1,
+              "environment_closed": 4,
+              "model_error": 1
+            },
+            "mean_seconds": 18.1879,
+            "median_seconds": 15.3393,
+            "estimated_yuan": 0.5107564,
+            "max_calls": 36,
+            "pass_rate": 0.6666666666666666
+          },
+          "solo": {
+            "resolved": 3,
+            "calls": 130,
+            "terminal_calls": 131,
+            "check_runs": 33,
+            "check_records": 33,
+            "same_revision_checks": 0,
+            "handoffs": 0,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 0,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 120196,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 1,
+            "findings": 0,
+            "full_reads": 0,
+            "external_reads": 0,
+            "all_public_pass": 5,
+            "hidden_failure_after_pass": 2,
+            "prompt_tokens": 2124070,
+            "completion_tokens": 11194,
+            "total_tokens": 2135264,
+            "cache_hit": 1856000,
+            "cache_miss": 268070,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 0,
+            "statuses": {
+              "environment_closed": 5,
+              "call_budget_exhausted": 1
+            },
+            "mean_seconds": 18.3906,
+            "median_seconds": 19.771,
+            "estimated_yuan": 0.349966,
+            "max_calls": 36,
+            "pass_rate": 0.5
+          },
+          "traces": {
+            "resolved": 3,
+            "calls": 111,
+            "terminal_calls": 111,
+            "check_runs": 28,
+            "check_records": 28,
+            "same_revision_checks": 0,
+            "handoffs": 23,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 90,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 811961,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 2,
+            "findings": 0,
+            "full_reads": 3,
+            "external_reads": 3,
+            "all_public_pass": 5,
+            "hidden_failure_after_pass": 2,
+            "prompt_tokens": 1023597,
+            "completion_tokens": 11089,
+            "total_tokens": 1034686,
+            "cache_hit": 752512,
+            "cache_miss": 271085,
+            "missing_usage": 1,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 5,
+            "statuses": {
+              "environment_closed": 5,
+              "model_error": 1
+            },
+            "mean_seconds": 17.2471,
+            "median_seconds": 17.8145,
+            "estimated_yuan": 0.33049124,
+            "max_calls": 28,
+            "pass_rate": 0.5
+          }
+        },
+        "scienceworld": {
+          "adaptive": {
+            "resolved": 3,
+            "calls": 123,
+            "terminal_calls": 115,
+            "check_runs": 31,
+            "check_records": 31,
+            "same_revision_checks": 0,
+            "handoffs": 11,
+            "renewals": 14,
+            "public_done_tail": 0,
+            "cross_requests": 76,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 617941,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 2,
+            "findings": 0,
+            "full_reads": 4,
+            "external_reads": 3,
+            "all_public_pass": 3,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 703962,
+            "completion_tokens": 8012,
+            "total_tokens": 711974,
+            "cache_hit": 534656,
+            "cache_miss": 169306,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 5,
+            "statuses": {
+              "environment_closed": 4,
+              "call_budget_exhausted": 2
+            },
+            "mean_seconds": 27.0079,
+            "median_seconds": 22.7114,
+            "estimated_yuan": 0.21204712,
+            "max_calls": 36,
+            "pass_rate": 0.5
+          },
+          "checks": {
+            "resolved": 2,
+            "calls": 110,
+            "terminal_calls": 108,
+            "check_runs": 28,
+            "check_records": 28,
+            "same_revision_checks": 0,
+            "handoffs": 22,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 0,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 95052,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 7,
+            "findings": 0,
+            "full_reads": 0,
+            "external_reads": 0,
+            "all_public_pass": 2,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 375796,
+            "completion_tokens": 6273,
+            "total_tokens": 382069,
+            "cache_hit": 282112,
+            "cache_miss": 93684,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 6,
+            "statuses": {
+              "environment_closed": 5,
+              "call_budget_exhausted": 1
+            },
+            "mean_seconds": 24.2659,
+            "median_seconds": 13.8235,
+            "estimated_yuan": 0.12441824,
+            "max_calls": 36,
+            "pass_rate": 0.3333333333333333
+          },
+          "legacy": {
+            "resolved": 3,
+            "calls": 173,
+            "terminal_calls": 158,
+            "check_runs": 47,
+            "check_records": 47,
+            "same_revision_checks": 3,
+            "handoffs": 39,
+            "renewals": 0,
+            "public_done_tail": 34,
+            "cross_requests": 149,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 5362116,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 2,
+            "findings": 4,
+            "full_reads": 7,
+            "external_reads": 6,
+            "all_public_pass": 3,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 2383959,
+            "completion_tokens": 13261,
+            "total_tokens": 2397220,
+            "cache_hit": 2008320,
+            "cache_miss": 375639,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 6,
+            "statuses": {
+              "candidate_delivered": 2,
+              "call_budget_exhausted": 4
+            },
+            "mean_seconds": 49.0427,
+            "median_seconds": 57.9389,
+            "estimated_yuan": 0.4688494,
+            "max_calls": 36,
+            "pass_rate": 0.5
+          },
+          "notes": {
+            "resolved": 4,
+            "calls": 108,
+            "terminal_calls": 105,
+            "check_runs": 28,
+            "check_records": 28,
+            "same_revision_checks": 0,
+            "handoffs": 22,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 84,
+            "notes_sent": 22,
+            "notes_received": 20,
+            "note_bytes": 12724,
+            "board_bytes": 654586,
+            "note_schema_calls": 25,
+            "note_reminders": 22,
+            "repeat_commands": 6,
+            "findings": 0,
+            "full_reads": 2,
+            "external_reads": 2,
+            "all_public_pass": 4,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 559235,
+            "completion_tokens": 9155,
+            "total_tokens": 568390,
+            "cache_hit": 300032,
+            "cache_miss": 259203,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 6,
+            "statuses": {
+              "environment_closed": 5,
+              "call_budget_exhausted": 1
+            },
+            "mean_seconds": 27.024,
+            "median_seconds": 20.0498,
+            "estimated_yuan": 0.30182364,
+            "max_calls": 36,
+            "pass_rate": 0.6666666666666666
+          },
+          "solo": {
+            "resolved": 2,
+            "calls": 116,
+            "terminal_calls": 111,
+            "check_runs": 30,
+            "check_records": 30,
+            "same_revision_checks": 0,
+            "handoffs": 0,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 0,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 101304,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 2,
+            "findings": 0,
+            "full_reads": 3,
+            "external_reads": 0,
+            "all_public_pass": 2,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 1412387,
+            "completion_tokens": 9024,
+            "total_tokens": 1421411,
+            "cache_hit": 1248768,
+            "cache_miss": 163619,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 0,
+            "statuses": {
+              "environment_closed": 4,
+              "call_budget_exhausted": 2
+            },
+            "mean_seconds": 31.006,
+            "median_seconds": 18.9104,
+            "estimated_yuan": 0.22469036,
+            "max_calls": 36,
+            "pass_rate": 0.3333333333333333
+          },
+          "traces": {
+            "resolved": 3,
+            "calls": 141,
+            "terminal_calls": 135,
+            "check_runs": 36,
+            "check_records": 36,
+            "same_revision_checks": 0,
+            "handoffs": 30,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 117,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 911995,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 4,
+            "findings": 0,
+            "full_reads": 6,
+            "external_reads": 6,
+            "all_public_pass": 3,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 969237,
+            "completion_tokens": 8594,
+            "total_tokens": 977831,
+            "cache_hit": 739072,
+            "cache_miss": 230165,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 6,
+            "cases": 6,
+            "multi_worker": 6,
+            "statuses": {
+              "environment_closed": 4,
+              "call_budget_exhausted": 2
+            },
+            "mean_seconds": 33.4823,
+            "median_seconds": 31.2845,
+            "estimated_yuan": 0.27932244,
+            "max_calls": 36,
+            "pass_rate": 0.5
+          }
+        }
+      },
+      "repeat": {
+        "1": {
+          "adaptive": {
+            "resolved": 7,
+            "calls": 270,
+            "terminal_calls": 267,
+            "check_runs": 68,
+            "check_records": 68,
+            "same_revision_checks": 0,
+            "handoffs": 24,
+            "renewals": 32,
+            "public_done_tail": 0,
+            "cross_requests": 175,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 1606462,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 11,
+            "findings": 0,
+            "full_reads": 7,
+            "external_reads": 6,
+            "all_public_pass": 9,
+            "hidden_failure_after_pass": 2,
+            "prompt_tokens": 2327195,
+            "completion_tokens": 21193,
+            "total_tokens": 2348388,
+            "cache_hit": 1785984,
+            "cache_miss": 541211,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 12,
+            "cases": 12,
+            "multi_worker": 10,
+            "statuses": {
+              "environment_closed": 10,
+              "call_budget_exhausted": 2
+            },
+            "mean_seconds": 24.4028,
+            "median_seconds": 22.7114,
+            "estimated_yuan": 0.66170268,
+            "max_calls": 36,
+            "pass_rate": 0.5833333333333334
+          },
+          "checks": {
+            "resolved": 5,
+            "calls": 249,
+            "terminal_calls": 259,
+            "check_runs": 62,
+            "check_records": 62,
+            "same_revision_checks": 0,
+            "handoffs": 51,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 0,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 227580,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 10,
+            "findings": 0,
+            "full_reads": 0,
+            "external_reads": 0,
+            "all_public_pass": 5,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 1527527,
+            "completion_tokens": 18253,
+            "total_tokens": 1545780,
+            "cache_hit": 1136384,
+            "cache_miss": 391143,
+            "missing_usage": 1,
+            "peak_calls": 0,
+            "episodes": 12,
+            "cases": 12,
+            "multi_worker": 12,
+            "statuses": {
+              "call_budget_exhausted": 3,
+              "environment_closed": 8,
+              "model_error": 1
+            },
+            "mean_seconds": 22.7184,
+            "median_seconds": 17.846,
+            "estimated_yuan": 0.48688268,
+            "max_calls": 36,
+            "pass_rate": 0.4166666666666667
+          },
+          "legacy": {
+            "resolved": 7,
+            "calls": 316,
+            "terminal_calls": 285,
+            "check_runs": 85,
+            "check_records": 85,
+            "same_revision_checks": 5,
+            "handoffs": 71,
+            "renewals": 0,
+            "public_done_tail": 44,
+            "cross_requests": 268,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 9650054,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 5,
+            "findings": 7,
+            "full_reads": 16,
+            "external_reads": 14,
+            "all_public_pass": 8,
+            "hidden_failure_after_pass": 1,
+            "prompt_tokens": 4863381,
+            "completion_tokens": 28139,
+            "total_tokens": 4891520,
+            "cache_hit": 4044288,
+            "cache_miss": 819093,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 12,
+            "cases": 12,
+            "multi_worker": 12,
+            "statuses": {
+              "call_budget_exhausted": 5,
+              "candidate_delivered": 7
+            },
+            "mean_seconds": 35.964,
+            "median_seconds": 26.451,
+            "estimated_yuan": 1.01253476,
+            "max_calls": 36,
+            "pass_rate": 0.5833333333333334
+          },
+          "notes": {
+            "resolved": 8,
+            "calls": 211,
+            "terminal_calls": 208,
+            "check_runs": 54,
+            "check_records": 54,
+            "same_revision_checks": 0,
+            "handoffs": 43,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 166,
+            "notes_sent": 47,
+            "notes_received": 41,
+            "note_bytes": 28816,
+            "board_bytes": 1431891,
+            "note_schema_calls": 50,
+            "note_reminders": 47,
+            "repeat_commands": 8,
+            "findings": 0,
+            "full_reads": 3,
+            "external_reads": 3,
+            "all_public_pass": 8,
+            "hidden_failure_after_pass": 0,
+            "prompt_tokens": 1459041,
+            "completion_tokens": 23691,
+            "total_tokens": 1482732,
+            "cache_hit": 756352,
+            "cache_miss": 702689,
+            "missing_usage": 1,
+            "peak_calls": 0,
+            "episodes": 12,
+            "cases": 12,
+            "multi_worker": 11,
+            "statuses": {
+              "call_budget_exhausted": 2,
+              "environment_closed": 9,
+              "model_error": 1
+            },
+            "mean_seconds": 22.6059,
+            "median_seconds": 15.4849,
+            "estimated_yuan": 0.81258004,
+            "max_calls": 36,
+            "pass_rate": 0.6666666666666666
+          },
+          "solo": {
+            "resolved": 5,
+            "calls": 246,
+            "terminal_calls": 242,
+            "check_runs": 63,
+            "check_records": 63,
+            "same_revision_checks": 0,
+            "handoffs": 0,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 0,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 221500,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 3,
+            "findings": 0,
+            "full_reads": 3,
+            "external_reads": 0,
+            "all_public_pass": 7,
+            "hidden_failure_after_pass": 2,
+            "prompt_tokens": 3536457,
+            "completion_tokens": 20218,
+            "total_tokens": 3556675,
+            "cache_hit": 3104768,
+            "cache_miss": 431689,
+            "missing_usage": 0,
+            "peak_calls": 0,
+            "episodes": 12,
+            "cases": 12,
+            "multi_worker": 0,
+            "statuses": {
+              "environment_closed": 9,
+              "call_budget_exhausted": 3
+            },
+            "mean_seconds": 24.6983,
+            "median_seconds": 19.771,
+            "estimated_yuan": 0.57465636,
+            "max_calls": 36,
+            "pass_rate": 0.4166666666666667
+          },
+          "traces": {
+            "resolved": 6,
+            "calls": 252,
+            "terminal_calls": 246,
+            "check_runs": 64,
+            "check_records": 64,
+            "same_revision_checks": 0,
+            "handoffs": 53,
+            "renewals": 0,
+            "public_done_tail": 0,
+            "cross_requests": 207,
+            "notes_sent": 0,
+            "notes_received": 0,
+            "note_bytes": 0,
+            "board_bytes": 1723956,
+            "note_schema_calls": 0,
+            "note_reminders": 0,
+            "repeat_commands": 6,
+            "findings": 0,
+            "full_reads": 9,
+            "external_reads": 9,
+            "all_public_pass": 8,
+            "hidden_failure_after_pass": 2,
+            "prompt_tokens": 1992834,
+            "completion_tokens": 19683,
+            "total_tokens": 2012517,
+            "cache_hit": 1491584,
+            "cache_miss": 501250,
+            "missing_usage": 1,
+            "peak_calls": 0,
+            "episodes": 12,
+            "cases": 12,
+            "multi_worker": 11,
+            "statuses": {
+              "environment_closed": 9,
+              "model_error": 1,
+              "call_budget_exhausted": 2
+            },
+            "mean_seconds": 25.3647,
+            "median_seconds": 18.6449,
+            "estimated_yuan": 0.60981368,
+            "max_calls": 36,
+            "pass_rate": 0.5
+          }
+        }
+      }
+    }
+  }
+}

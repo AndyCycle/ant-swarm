@@ -16,6 +16,8 @@ CONTRASTS = (
 FIELDS = ("resolved", "calls", "terminal_calls", "check_runs", "check_records",
           "same_revision_checks", "handoffs", "renewals", "public_done_tail",
           "cross_requests", "notes_sent", "notes_received", "note_bytes", "board_bytes",
+          "note_schema_calls", "note_reminders",
+          "repeat_commands", "findings", "full_reads", "external_reads", "all_public_pass", "hidden_failure_after_pass",
           "prompt_tokens", "completion_tokens", "total_tokens", "cache_hit", "cache_miss",
           "missing_usage", "peak_calls")
 METRICS = ("resolved", "total_tokens", "estimated_yuan", "seconds", "board_bytes", "calls")
@@ -101,6 +103,27 @@ def summarize(rows, *, samples=10000):
         for x, y in CONTRASTS:
             if x in by_arm and y in by_arm:
                 summary["contrasts"][x + "-" + y] = paired(by_arm[x], by_arm[y], samples=samples)
+        amended = {r["case"] for r in subset if r["arm"] == "notes" and int(r["initial_wave"])}
+        if amended:
+            reduced = {arm: [r for r in group if r["case"] not in amended] for arm, group in by_arm.items()}
+            summary["without_initial_note_case"] = {
+                "excluded_cases": sorted(amended),
+                "arms": {arm: aggregate(group) for arm, group in reduced.items()},
+                "traces-notes": paired(reduced["traces"], reduced["notes"], samples=samples),
+            }
+        interrupted = {r["case"] for r in subset if r["status"] == "model_error"}
+        if interrupted:
+            # Exclude a whole task across every arm and repeat, never just the failed call.
+            complete = {arm: [r for r in group if r["case"] not in interrupted] for arm, group in by_arm.items()}
+            clean = {"excluded_cases": sorted(interrupted),
+                     "arms": {arm: aggregate(group) for arm, group in complete.items()},
+                     "contrasts": {x + "-" + y: paired(complete[x], complete[y], samples=samples)
+                                   for x, y in CONTRASTS if x in complete and y in complete}}
+            if amended:
+                clean["without_initial_note_case"] = paired(
+                    [r for r in complete["traces"] if r["case"] not in amended],
+                    [r for r in complete["notes"] if r["case"] not in amended], samples=samples)
+            summary["without_provider_interruptions"] = clean
         for key in ("benchmark", "repeat"):
             summary[key] = {
                 label: {arm: aggregate([r for r in values if r[key] == label]) for arm, values in by_arm.items()}

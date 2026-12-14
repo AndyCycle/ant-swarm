@@ -1,5 +1,7 @@
 # 固定 48 题的评测结果
 
+2026-12-14 另做了[环境证据与文字交接的六组对照](coordination/README.md)，使用新执行器，样本和统计口径单独列出。
+
 2026-12-05，五组各运行相同的 48 道任务一次，共 240 份新评分，未复用旧对照。题集为 BIRD、DAbench、BigCodeBench Hard、ALFWorld、ScienceWorld、AppWorld、InterCode-CTF、SWE-bench Multilingual 各六题。该结果是本仓库指定接入方式下的小子集实测。
 
 ## 配置与指标

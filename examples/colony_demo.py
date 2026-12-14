@@ -74,13 +74,16 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--coordination", choices=("legacy", "traces", "adaptive"), default="traces")
+    parser.add_argument("--pack-evidence", action="store_true", help="Prioritize complete recent observations")
     args = parser.parse_args()
+    if args.pack_evidence and args.coordination == "legacy":
+        parser.error("--pack-evidence requires --coordination traces or adaptive")
     output = args.out or Path("runs") / ("colony-demo-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ"))
     environment = LeaderboardEnvironment()
     result = run_colony("Migrate the score field to points and update the API, documentation and leaderboard.",
                         MockColonyModel(), environment.execute, environment.check, output,
                         workers=args.workers, max_calls=36, quantum=4 if args.coordination == "legacy" else 1,
-                        coordination=args.coordination)
+                        coordination=args.coordination, pack_evidence=args.pack_evidence)
     print(json.dumps({"result": result, "artifacts": environment.artifacts, "logs": str(output.resolve())}, indent=2))
     correct = (environment.artifacts["schema"]["score_field"] == "points"
                and all(c["status"] == "pass" for c in environment.check()))

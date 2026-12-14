@@ -131,15 +131,49 @@ class ColonyTests(unittest.TestCase):
                 self.assertEqual(boards[0]["calls_left"], 4 - i)
 
     def test_closed_world_ends_work_even_when_the_goal_failed(self):
-        model = SequenceModel([reply("terminal", command="act")])
-        with tempfile.TemporaryDirectory() as temporary:
-            result = run_colony("Task", model, lambda cmd: {"exit": 0, "output": "done"},
-                                lambda: [dict(name="world", status="fail", closed=True)],
-                                temporary, quantum=1, coordination="adaptive")
-            self.assertEqual(result["status"], "environment_closed")
-            self.assertEqual(result["calls"], 1)
-            self.assertEqual(result["handoffs"], 0)
-            self.assertEqual(result["final_public_checks"][0]["status"], "fail")
+        for mode in ("legacy", "traces", "adaptive"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:
+                model = SequenceModel([reply("terminal", command="act")])
+                result = run_colony("Task", model, lambda cmd: {"exit": 0, "output": "done"},
+                                    lambda: [dict(name="world", status="fail", closed=True)],
+                                    temporary, quantum=1, coordination=mode)
+                self.assertEqual(result["status"], "environment_closed")
+                self.assertEqual(result["calls"], 1)
+                self.assertEqual(result["handoffs"], 0)
+                self.assertEqual(result["final_public_checks"][0]["status"], "fail")
+
+    def test_current_check_can_close_before_worker_tests_or_further_batch_actions(self):
+        commands = []
+        batch = reply("add_check", command="probe")
+        batch.tool_calls.append(reply("terminal", command="extra").tool_calls[0] | {"id": "call-2"})
+        model = SequenceModel([batch])
+        with tempfile.TemporaryDirectory() as tmp:
+            result = run_colony("Task", model, commands.append,
+                                lambda: [{"name": "one-shot", "status": "unknown", "closed": True}],
+                                tmp, coordination="traces")
+        self.assertFalse(commands)
+        self.assertEqual(result["status"], "environment_closed")
+
+    def test_packing_protects_current_failure_and_completes_recent_results(self):
+        outputs = {"large": "甲" * 2400, "recent": "乙" * 950, "error": "丙" * 1500}
+        def claim(packed, counter=None):
+            model = SequenceModel([reply("terminal", command=cmd) for cmd in outputs] + [reply("finish")])
+            with tempfile.TemporaryDirectory() as tmp:
+                run_colony("Task", model, lambda c: {"exit": int(c == "error"), "output": outputs[c]},
+                           lambda: [], tmp, quantum=3, coordination="traces", pack_evidence=packed,
+                           count_tokens=counter)
+                return model.inputs[3][-1]["content"]
+        fixed, packed = claim(False), claim(True)
+        before, after = [json.loads(s)["shared_world"]["evidence"] for s in (fixed, packed)]
+        self.assertLessEqual(len(packed.encode()), len(fixed.encode()))
+        self.assertEqual(before[-1], after[-1])
+        self.assertTrue(before[1]["truncated"])
+        self.assertNotIn("truncated", after[1])
+        self.assertEqual(after[1]["output"], outputs["recent"])
+        self.assertEqual([r["command"] for r in after], list(outputs))
+        # Model that charges more for the newly exposed middle of the second observation.
+        guarded = claim(True, lambda text: 1 + int(outputs["recent"] in text))
+        self.assertEqual(guarded, fixed)
 
     def test_failed_delivery_uses_one_checkpoint_and_a_new_worker(self):
         state = {"fixed": False}

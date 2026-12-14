@@ -21,4 +21,9 @@ jobs:
       - run: python -m ant_swarm compare --out runs/ci-leaderboard
       - run: python -m examples.colony_demo --out runs/ci-colony
       - run: python -m examples.colony_demo --coordination legacy --out runs/ci-legacy
-      - run: python -m examples.colony_demo --coordination adaptive --out runs/ci-adaptive
+      - run: python -m examples.colony_demo --coordination adaptive --pack-evidence --out runs/ci-adaptive
+      - name: Recompute paired results from public metrics
+        if: matrix.python == '3.12'
+        run: |
+          python -m benchmarks.coordination_stats docs/evaluation/coordination/case-metrics.csv --out runs/ci-summary.json
+          diff -u docs/evaluation/coordination/summary.json runs/ci-summary.json

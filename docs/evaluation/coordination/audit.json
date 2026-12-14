@@ -1,0 +1,21 @@
+{
+  "coverage": {
+    "development-1": {
+      "planned_tasks": 42,
+      "audited_tasks": 12
+    }
+  },
+  "episodes": 72,
+  "requests": 1544,
+  "max_in_flight": 3,
+  "peak_calls": 0,
+  "missing_usage": 3,
+  "total_tokens": 15837612,
+  "estimated_yuan": 4.1581702,
+  "source_and_image_checks": true,
+  "source_commit": "26104bb95071c95a7f99056ca8a54e99d43688d6",
+  "original_wave_episodes": 6,
+  "protocol_sha256": {
+    "development-1": "56e4392138f4c960b2e6e8c27a64bb09b5142927a1b0f0fa8d82556a70230a77"
+  }
+}
