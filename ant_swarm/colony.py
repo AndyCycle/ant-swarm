@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from functools import partial
 from pathlib import Path
 from time import perf_counter
 
@@ -164,7 +165,7 @@ class EvidenceWorld:
 
 def run_colony(instruction, model, execute, check, output_dir, *, system="", workers=3,
                max_calls=36, quantum=4, wall_seconds=900, resume=None, coordination="legacy",
-               pack_evidence=False, count_tokens=None):
+               pack_evidence=False, count_tokens=None, evidence_format="json"):
     """Run serial, leased work segments in one environment with shared evidence.
 
     execute(command) returns {exit, output}; check() returns public check records
@@ -176,12 +177,15 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
     for an irreversible end state, independent of whether the task was solved.
     pack_evidence redistributes the existing preview bytes toward complete recent actions.
     An optional local count_tokens(text) also caps each packed claim at its original token count.
+    evidence_format="records" uses action rows and references during a single renewal.
     """
     if not 1 <= workers <= 3 or max_calls < 1 or quantum < 1:
         raise ValueError("workers must be 1..3; budgets must be positive")
     if coordination not in ("legacy", "traces", "adaptive"):
         raise ValueError("coordination must be legacy, traces or adaptive")
     measured = coordination != "legacy"
+    if evidence_format not in ("json", "records") or (not measured and evidence_format != "json"):
+        raise ValueError("evidence_format must be json, or records with traces or adaptive")
     if pack_evidence and not measured:
         raise ValueError("pack_evidence requires traces or adaptive coordination")
     if count_tokens is not None and not pack_evidence:
@@ -191,6 +195,9 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
     tools = TRACE_TOOLS if measured else TOOLS
     protocol = (TRACE_PROTOCOL.format(max_calls=max_calls) if measured else
                 PROTOCOL.replace("36 model requests", f"{max_calls} model requests"))
+    records_format = evidence_format == "records"
+    if records_format:
+        protocol += traces.RECORD_PROTOCOL
     directory = Path(output_dir)
     directory.mkdir(parents=True, exist_ok=True)
     world = EvidenceWorld(directory, resume=resume is not None)
@@ -206,6 +213,7 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
     last_checks = []
     check_ids = []
     closed = renewed = False
+    base = None
     prior_seconds = 0.0
     resumed_job = None
     segment_limit = quantum
@@ -259,9 +267,15 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
                 job = world.claim(worker)
                 segment_limit = quantum
                 if measured:
+                    encode = partial(traces.encode_records, previous=base) if records_format else traces.encode_json
                     snapshot = traces.view(world.measured(check_ids), job, worker, max_calls - world.state()[1],
-                                           pack=pack_evidence, count_tokens=count_tokens)
-                    traces.present(messages, snapshot)
+                                           pack=pack_evidence, count_tokens=count_tokens, encode=encode)
+                    traces.present(messages, snapshot, encode=encode, retain_base=base is not None)
+                    if records_format:
+                        text = messages[-1]["content"]
+                        header = json.loads(text.partition("\n")[0])
+                        world.event("evidence_view", worker=worker, through_id=header["through_id"],
+                                    keep=header.get("keep", []), bytes=len(text.encode("utf-8")))
                 else:
                     messages.append({"role": "user", "content": json.dumps({"claimed_work": job, "shared_world": world.board()}, ensure_ascii=False)})
             finished = False
@@ -383,6 +397,7 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
                     participation, worker, adaptive=coordination == "adaptive", renewed=renewed,
                     blocked=blocked, observations=observations, previous_checks=previous_checks, checks=last_checks)
                 renewed = next_worker == worker
+                base = snapshot if records_format and reason == "fresh_action" else None
                 world.event("routing", previous=worker, worker=next_worker, reason=reason,
                             revision=world.state()[0])
             else:
@@ -395,7 +410,7 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
         status = "model_error"
         world.event("model_error", reason=str(exc))
     finally:
-        report = dict(status=status, coordination=coordination, pack_evidence=pack_evidence,
+        report = dict(status=status, coordination=coordination, pack_evidence=pack_evidence, evidence_format=evidence_format,
                       workers=workers, calls=world.state()[1], calls_by_worker=participation,
                       handoffs=handoffs, evidence_count=world.db.execute("SELECT count(*) FROM evidence").fetchone()[0],
                       public_check_runs=check_runs, final_public_checks=last_checks,

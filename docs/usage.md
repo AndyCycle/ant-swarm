@@ -109,8 +109,9 @@ print(report)
 | `output_dir` | 保存 SQLite 和事件的新目录 |
 | `workers` | 1 至 3；每个 worker 保留独立历史 |
 | `coordination` | `legacy` 保持旧接口行为，`traces` 共享行动记录，`adaptive` 额外允许一次续做 |
+| `evidence_format` | 默认为 `json`。在 traces 和 adaptive 中可选 `records`，用固定字段表示操作，同一 worker 续做时引用未变的记录 |
 | `pack_evidence` | 默认关闭。开启后在 traces 和 adaptive 的原预览字节数内优先补全近期操作 |
-| `count_tokens` | 可选的本地函数，输入为一次领取的 JSON 字符串，输出为 token 数。与 `pack_evidence=True` 配合使用 |
+| `count_tokens` | 可选的本地函数，输入为一次领取的完整正文字符串，输出为 token 数。与 `pack_evidence=True` 配合使用 |
 | `max_calls` | 整题全部 worker 的共享请求上限，默认 36 |
 | `quantum` | 单个工作段最多请求数，默认 4 |
 | `wall_seconds` | 请求前检查的主动运行时间上限，默认 900 |
@@ -118,6 +119,18 @@ print(report)
 检查记录还可包含字符串 `command`、整数 `exit`、字符串 `output`，帮助后续 worker 定位问题。隐藏答案留在独立验收端。只有旧版允许模型发布 `finding`，原有的 `resume` 参数也只适用于旧版历史。
 
 对一次性环境，若公开状态表明后续操作已经无法改变结果，调用方可返回类似 `{"name": "episode", "status": "unknown", "closed": true}` 的检查记录。使用 Python 字典时布尔值写作 `True`。三种策略都会在下一次执行该检查时停止，不再分配调用。请仅由可信检查设置这个字段。一次普通的命令失败或测试通过都不足以表明环境已关闭。
+
+### 观察同一个 worker 如何复用操作
+
+在仓库根目录运行以下命令，无需 API 密钥。
+
+```bash
+python -m examples.colony_demo --coordination adaptive --evidence-format records --out runs/records-demo
+python -m ant_swarm logs runs/records-demo --event routing
+python -m ant_swarm logs runs/records-demo --event evidence_view
+```
+
+最后一次续做的 `keep` 包含 `[1, 5, 9]`，表示沿用上一段的三条操作。当前检查会重新发送。`bytes` 只计算这一次新领取的正文。保留的上一段仍计入模型上下文。[回放数据](evaluation/coordination/README.md)分别列出新领取与累计输入。JSON 默认格式仍适合直接解析整条消息的旧适配器。
 
 ### 让接手者直接看到更多完整结果
 

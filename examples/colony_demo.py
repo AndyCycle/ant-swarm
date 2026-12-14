@@ -53,9 +53,9 @@ class MockColonyModel:
                            if artifacts[k]["field"] != artifacts["schema"]["score_field"]), None)
             name, args = ("terminal", {"command": "repair_" + target}) if target else ("finish", {})
         else:
-            request = json.loads(last["content"])
+            request = json.loads(last["content"].partition("\n")[0])
             signal = request["claimed_work"]["signal"]
-            if not request["shared_world"]["evidence"]:
+            if not request["claimed_work"]["revision"]:
                 name, args = "terminal", {"command": "migrate"}
             elif signal.startswith("check:"):
                 target = signal.removeprefix("check:").removesuffix("-field")
@@ -75,15 +75,16 @@ def main():
     parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--coordination", choices=("legacy", "traces", "adaptive"), default="traces")
     parser.add_argument("--pack-evidence", action="store_true", help="Prioritize complete recent observations")
+    parser.add_argument("--evidence-format", choices=("json", "records"), default="json")
     args = parser.parse_args()
-    if args.pack_evidence and args.coordination == "legacy":
-        parser.error("--pack-evidence requires --coordination traces or adaptive")
+    if args.coordination == "legacy" and (args.pack_evidence or args.evidence_format == "records"):
+        parser.error("Evidence layout options require --coordination traces or adaptive")
     output = args.out or Path("runs") / ("colony-demo-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ"))
     environment = LeaderboardEnvironment()
     result = run_colony("Migrate the score field to points and update the API, documentation and leaderboard.",
                         MockColonyModel(), environment.execute, environment.check, output,
                         workers=args.workers, max_calls=36, quantum=4 if args.coordination == "legacy" else 1,
-                        coordination=args.coordination, pack_evidence=args.pack_evidence)
+                        coordination=args.coordination, pack_evidence=args.pack_evidence, evidence_format=args.evidence_format)
     print(json.dumps({"result": result, "artifacts": environment.artifacts, "logs": str(output.resolve())}, indent=2))
     correct = (environment.artifacts["schema"]["score_field"] == "points"
                and all(c["status"] == "pass" for c in environment.check()))

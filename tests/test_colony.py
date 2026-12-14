@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from ant_swarm import Reply, run_colony
+from ant_swarm import traces
 
 
 def reply(name, **arguments):
@@ -24,6 +25,53 @@ class SequenceModel:
 
 
 class ColonyTests(unittest.TestCase):
+    def test_record_format_handles_multiline_data_and_pins_active_evidence(self):
+        rows = [dict(id=i, worker=1, revision=i, kind="observation",
+                     payload=dict(command='printf "A"\nctl', exit=1, output=output))
+                for i, output in enumerate(("", "中\r\n|a\n[2,0,1,0]\n\n", "😀" * 900), 1)]
+        rows.append(dict(id=4, worker=0, revision=3, kind="public_check",
+                         payload=dict(name="x", status="fail", output="one\ntwo")))
+        job = dict(signal="terminal-error", evidence=1, revision=3)
+        initial = traces.view(rows, job, 2, 20)
+        self.assertEqual(traces.decode_records(traces.encode_records(initial)), initial)
+        next_view = traces.view(rows, job, 2, 16)
+        text = traces.encode_records(next_view, initial)
+        header = json.loads(text.partition("\n")[0])
+        self.assertEqual(header["keep"], [2, 3])
+        self.assertEqual(header["checks"][0]["id"], 4)
+        self.assertEqual(traces.decode_records(text, initial), next_view)
+        next_view["shared_world"]["evidence"][1]["output"] = "different preview"
+        text = traces.encode_records(next_view, initial)
+        self.assertEqual(json.loads(text.partition("\n")[0])["keep"], [3])
+        self.assertEqual(traces.decode_records(text, initial), next_view)
+
+    def test_only_consecutive_renewal_keeps_a_base_claim(self):
+        def collect(fmt):
+            model = SequenceModel([reply("terminal", command=str(i)) for i in range(6)] + [reply("finish")])
+            with tempfile.TemporaryDirectory() as tmp:
+                result = run_colony("Task", model, lambda c: dict(exit=0, output=c * 10),
+                                    lambda: [dict(name="test", status="pass")], tmp,
+                                    workers=2, quantum=1, coordination="adaptive", evidence_format=fmt)
+                self.assertEqual(result["status"], "candidate_delivered")
+                return [[m["content"] for m in messages[2:] if m["role"] == "user"] for messages in model.inputs]
+
+        original, compact = collect("json"), collect("records")
+        self.assertEqual([len(frames) for frames in compact], [1, 2, 1, 2, 1, 2, 1])
+        for current, frames in zip(original, compact):
+            base = None
+            for text in frames:
+                base = traces.decode_records(text, base)
+            self.assertEqual(base, json.loads(current[0]))
+        self.assertTrue(json.loads(compact[3][-1].partition("\n")[0])["keep"])
+
+    def test_single_worker_has_no_unbounded_renewals(self):
+        model = SequenceModel([reply("terminal", command="look")] * 5)
+        with tempfile.TemporaryDirectory() as tmp:
+            run_colony("Task", model, lambda c: dict(exit=0, output="ok"), lambda: [], tmp, workers=1,
+                       max_calls=5, quantum=1, coordination="adaptive", evidence_format="records")
+        for messages in model.inputs:
+            self.assertEqual(sum(m["role"] == "user" for m in messages[2:]), 1)
+
     def test_resume_preserves_spent_budget_and_does_not_repeat_terminal(self):
         commands = []
 

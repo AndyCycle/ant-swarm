@@ -65,6 +65,13 @@ flowchart LR
 
 三种模式都保留各自的私有模型对话。后两种模式移除了专门发布文字报告的工具。命令和环境输出仍可包含文本。详见[架构说明](docs/architecture.md)和[六组对照结果](docs/evaluation/coordination/README.md)。
 
+要观察同一 worker 如何沿用原操作编号，同时获得新检查结果，可以用下面的离线示例。日志中的 `keep` 对应本次沿用的证据编号。Python 接口使用 `coordination="adaptive", evidence_format="records"`。
+
+```bash
+python -m examples.colony_demo --coordination adaptive --evidence-format records --out runs/records-demo
+python -m ant_swarm logs runs/records-demo --event evidence_view
+```
+
 ## 接入自己的 LLM
 
 `CompatibleModel` 支持 Chat Completions 兼容接口。同题模型需要支持工具调用；自定义适配器实现 `generate(messages, tools=..., tool_choice=...)`，返回 `Reply`。

@@ -22,10 +22,11 @@ def main():
     parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--coordination", choices=("legacy", "traces", "adaptive"), default="legacy")
     parser.add_argument("--pack-evidence", action="store_true", help="Prioritize complete recent observations in traces or adaptive mode")
+    parser.add_argument("--evidence-format", choices=("json", "records"), default="json")
     parser.add_argument("--max-calls", type=int, default=36)
     args = parser.parse_args()
-    if args.pack_evidence and args.coordination == "legacy":
-        parser.error("--pack-evidence requires --coordination traces or adaptive")
+    if args.coordination == "legacy" and (args.pack_evidence or args.evidence_format == "records"):
+        parser.error("Evidence layout options require --coordination traces or adaptive")
     key = os.environ.get(args.key_env)
     if not key:
         parser.error(f"Set {args.key_env} in the current process environment")
@@ -49,7 +50,7 @@ def main():
                             timeout=100, no_thinking=args.no_thinking)
     result = run_colony(args.instruction.read_text(encoding="utf-8"), model, execute, check,
                         args.out, workers=args.workers, max_calls=args.max_calls, coordination=args.coordination,
-                        pack_evidence=args.pack_evidence)
+                        pack_evidence=args.pack_evidence, evidence_format=args.evidence_format)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["status"] == "candidate_delivered" else 1
 

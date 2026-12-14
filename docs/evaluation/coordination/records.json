@@ -1,0 +1,1267 @@
+{
+  "tokenizer": {
+    "version": "0.23.3",
+    "sha256": "89085f12ef79460ac5f66d1119325ddfc694b4ab209d80bbd81d35f081dc9614"
+  },
+  "method": "Frozen model actions. Count content strings, tool names and argument strings separately, excluding message wrappers and tool schemas. Suffix starts at the first changed message relative to the preceding request in the same worker. This does not measure a provider cache.",
+  "traces": {
+    "totals": {
+      "json": {
+        "claims": 65,
+        "published": 137148,
+        "return_claims": 32,
+        "retained_prefix": 0,
+        "requests": 252,
+        "boards_in_history": 533985,
+        "input_bodies": 1840506,
+        "suffix_bodies": 502009,
+        "cases_larger": 0,
+        "cases_shorter_suffix": 0
+      },
+      "records_only": {
+        "kept_ids": 0,
+        "claims": 65,
+        "published": 122335,
+        "return_claims": 32,
+        "retained_prefix": 0,
+        "requests": 252,
+        "boards_in_history": 476180,
+        "input_bodies": 1793285,
+        "suffix_bodies": 488582,
+        "cases_larger": 1,
+        "cases_shorter_suffix": 11
+      },
+      "records": {
+        "kept_ids": 0,
+        "claims": 65,
+        "published": 122335,
+        "return_claims": 32,
+        "retained_prefix": 0,
+        "requests": 252,
+        "boards_in_history": 476180,
+        "input_bodies": 1793285,
+        "suffix_bodies": 488582,
+        "cases_larger": 1,
+        "cases_shorter_suffix": 11
+      }
+    },
+    "cases": {
+      "scienceworld-use-thermometer-270": {
+        "json": {
+          "claims": 2,
+          "published": 1424,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 8,
+          "boards_in_history": 5696,
+          "input_bodies": 15677,
+          "suffix_bodies": 5077
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 2,
+          "published": 1334,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 8,
+          "boards_in_history": 5336,
+          "input_bodies": 15653,
+          "suffix_bodies": 5071
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 2,
+          "published": 1334,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 8,
+          "boards_in_history": 5336,
+          "input_bodies": 15653,
+          "suffix_bodies": 5071
+        }
+      },
+      "scienceworld-power-component-10": {
+        "json": {
+          "claims": 9,
+          "published": 19136,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 34,
+          "boards_in_history": 71346,
+          "input_bodies": 251199,
+          "suffix_bodies": 65333
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 9,
+          "published": 17636,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 34,
+          "boards_in_history": 65742,
+          "input_bodies": 247023,
+          "suffix_bodies": 63959
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 9,
+          "published": 17636,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 34,
+          "boards_in_history": 65742,
+          "input_bodies": 247023,
+          "suffix_bodies": 63959
+        }
+      },
+      "scienceworld-test-conductivity-450": {
+        "json": {
+          "claims": 3,
+          "published": 3840,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 11,
+          "boards_in_history": 12988,
+          "input_bodies": 25268,
+          "suffix_bodies": 9934
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 3,
+          "published": 3523,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 11,
+          "boards_in_history": 11925,
+          "input_bodies": 24667,
+          "suffix_bodies": 9743
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 3,
+          "published": 3523,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 11,
+          "boards_in_history": 11925,
+          "input_bodies": 24667,
+          "suffix_bodies": 9743
+        }
+      },
+      "scienceworld-chemistry-mix-paint-secondary-color-18": {
+        "json": {
+          "claims": 4,
+          "published": 6375,
+          "return_claims": 1,
+          "retained_prefix": 0,
+          "requests": 16,
+          "boards_in_history": 25500,
+          "input_bodies": 57428,
+          "suffix_bodies": 17746
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 4,
+          "published": 5887,
+          "return_claims": 1,
+          "retained_prefix": 0,
+          "requests": 16,
+          "boards_in_history": 23548,
+          "input_bodies": 56148,
+          "suffix_bodies": 17384
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 4,
+          "published": 5887,
+          "return_claims": 1,
+          "retained_prefix": 0,
+          "requests": 16,
+          "boards_in_history": 23548,
+          "input_bodies": 56148,
+          "suffix_bodies": 17384
+        }
+      },
+      "scienceworld-grow-plant-62": {
+        "json": {
+          "claims": 9,
+          "published": 19202,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 76808,
+          "input_bodies": 226750,
+          "suffix_bodies": 53610
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 9,
+          "published": 17645,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 70580,
+          "input_bodies": 222034,
+          "suffix_bodies": 52179
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 9,
+          "published": 17645,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 70580,
+          "input_bodies": 222034,
+          "suffix_bodies": 52179
+        }
+      },
+      "scienceworld-mendelian-genetics-known-plant-60": {
+        "json": {
+          "claims": 9,
+          "published": 18895,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 75580,
+          "input_bodies": 304329,
+          "suffix_bodies": 73408
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 9,
+          "published": 17514,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 70056,
+          "input_bodies": 300317,
+          "suffix_bodies": 72153
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 9,
+          "published": 17514,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 70056,
+          "input_bodies": 300317,
+          "suffix_bodies": 72153
+        }
+      },
+      "appworld-0d8a4ee_1": {
+        "json": {
+          "claims": 7,
+          "published": 18031,
+          "return_claims": 4,
+          "retained_prefix": 0,
+          "requests": 28,
+          "boards_in_history": 72124,
+          "input_bodies": 271103,
+          "suffix_bodies": 74126
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 7,
+          "published": 15662,
+          "return_claims": 4,
+          "retained_prefix": 0,
+          "requests": 28,
+          "boards_in_history": 62648,
+          "input_bodies": 262803,
+          "suffix_bodies": 71883
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 7,
+          "published": 15662,
+          "return_claims": 4,
+          "retained_prefix": 0,
+          "requests": 28,
+          "boards_in_history": 62648,
+          "input_bodies": 262803,
+          "suffix_bodies": 71883
+        }
+      },
+      "appworld-23cf851_1": {
+        "json": {
+          "claims": 3,
+          "published": 5031,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 12,
+          "boards_in_history": 20124,
+          "input_bodies": 52927,
+          "suffix_bodies": 18292
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 3,
+          "published": 4316,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 12,
+          "boards_in_history": 17264,
+          "input_bodies": 50571,
+          "suffix_bodies": 17703
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 3,
+          "published": 4316,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 12,
+          "boards_in_history": 17264,
+          "input_bodies": 50571,
+          "suffix_bodies": 17703
+        }
+      },
+      "appworld-37a8675_1": {
+        "json": {
+          "claims": 6,
+          "published": 14623,
+          "return_claims": 3,
+          "retained_prefix": 0,
+          "requests": 24,
+          "boards_in_history": 58492,
+          "input_bodies": 182469,
+          "suffix_bodies": 55240
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 6,
+          "published": 12533,
+          "return_claims": 3,
+          "retained_prefix": 0,
+          "requests": 24,
+          "boards_in_history": 50132,
+          "input_bodies": 175117,
+          "suffix_bodies": 53276
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 6,
+          "published": 12533,
+          "return_claims": 3,
+          "retained_prefix": 0,
+          "requests": 24,
+          "boards_in_history": 50132,
+          "input_bodies": 175117,
+          "suffix_bodies": 53276
+        }
+      },
+      "appworld-383cbac_1": {
+        "json": {
+          "claims": 1,
+          "published": 41,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 1,
+          "boards_in_history": 41,
+          "input_bodies": 805,
+          "suffix_bodies": 805
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 1,
+          "published": 37,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 1,
+          "boards_in_history": 37,
+          "input_bodies": 843,
+          "suffix_bodies": 843
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 1,
+          "published": 37,
+          "return_claims": 0,
+          "retained_prefix": 0,
+          "requests": 1,
+          "boards_in_history": 37,
+          "input_bodies": 843,
+          "suffix_bodies": 843
+        }
+      },
+      "appworld-396c5a2_1": {
+        "json": {
+          "claims": 5,
+          "published": 12720,
+          "return_claims": 2,
+          "retained_prefix": 0,
+          "requests": 18,
+          "boards_in_history": 43966,
+          "input_bodies": 191266,
+          "suffix_bodies": 64746
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 5,
+          "published": 10784,
+          "return_claims": 2,
+          "retained_prefix": 0,
+          "requests": 18,
+          "boards_in_history": 37056,
+          "input_bodies": 185112,
+          "suffix_bodies": 62936
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 5,
+          "published": 10784,
+          "return_claims": 2,
+          "retained_prefix": 0,
+          "requests": 18,
+          "boards_in_history": 37056,
+          "input_bodies": 185112,
+          "suffix_bodies": 62936
+        }
+      },
+      "appworld-3ab5b8b_1": {
+        "json": {
+          "claims": 7,
+          "published": 17830,
+          "return_claims": 4,
+          "retained_prefix": 0,
+          "requests": 28,
+          "boards_in_history": 71320,
+          "input_bodies": 261285,
+          "suffix_bodies": 63692
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 7,
+          "published": 15464,
+          "return_claims": 4,
+          "retained_prefix": 0,
+          "requests": 28,
+          "boards_in_history": 61856,
+          "input_bodies": 252997,
+          "suffix_bodies": 61452
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 7,
+          "published": 15464,
+          "return_claims": 4,
+          "retained_prefix": 0,
+          "requests": 28,
+          "boards_in_history": 61856,
+          "input_bodies": 252997,
+          "suffix_bodies": 61452
+        }
+      }
+    }
+  },
+  "adaptive": {
+    "totals": {
+      "json": {
+        "claims": 68,
+        "published": 126380,
+        "return_claims": 40,
+        "retained_prefix": 0,
+        "requests": 270,
+        "boards_in_history": 502262,
+        "input_bodies": 2154211,
+        "suffix_bodies": 546903,
+        "cases_larger": 0,
+        "cases_shorter_suffix": 0
+      },
+      "records_only": {
+        "kept_ids": 0,
+        "claims": 68,
+        "published": 112079,
+        "return_claims": 40,
+        "retained_prefix": 0,
+        "requests": 270,
+        "boards_in_history": 445444,
+        "input_bodies": 2108733,
+        "suffix_bodies": 533778,
+        "cases_larger": 2,
+        "cases_shorter_suffix": 10
+      },
+      "records": {
+        "kept_ids": 160,
+        "claims": 68,
+        "published": 69522,
+        "return_claims": 40,
+        "retained_prefix": 32,
+        "requests": 270,
+        "boards_in_history": 473035,
+        "input_bodies": 2136324,
+        "suffix_bodies": 406880,
+        "cases_larger": 5,
+        "cases_shorter_suffix": 12
+      }
+    },
+    "cases": {
+      "scienceworld-use-thermometer-270": {
+        "json": {
+          "claims": 3,
+          "published": 2625,
+          "return_claims": 1,
+          "retained_prefix": 0,
+          "requests": 12,
+          "boards_in_history": 10500,
+          "input_bodies": 39222,
+          "suffix_bodies": 14089
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 3,
+          "published": 2429,
+          "return_claims": 1,
+          "retained_prefix": 0,
+          "requests": 12,
+          "boards_in_history": 9716,
+          "input_bodies": 38942,
+          "suffix_bodies": 13977
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 3,
+          "published": 2429,
+          "return_claims": 1,
+          "retained_prefix": 1,
+          "requests": 12,
+          "boards_in_history": 9864,
+          "input_bodies": 39090,
+          "suffix_bodies": 12860
+        }
+      },
+      "scienceworld-power-component-10": {
+        "json": {
+          "claims": 9,
+          "published": 17597,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 70388,
+          "input_bodies": 290369,
+          "suffix_bodies": 71419
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 9,
+          "published": 16163,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 64652,
+          "input_bodies": 286145,
+          "suffix_bodies": 70111
+        },
+        "records": {
+          "kept_ids": 24,
+          "claims": 9,
+          "published": 10346,
+          "return_claims": 6,
+          "retained_prefix": 4,
+          "requests": 36,
+          "boards_in_history": 68436,
+          "input_bodies": 289929,
+          "suffix_bodies": 58034
+        }
+      },
+      "scienceworld-test-conductivity-450": {
+        "json": {
+          "claims": 2,
+          "published": 338,
+          "return_claims": 1,
+          "retained_prefix": 0,
+          "requests": 7,
+          "boards_in_history": 1055,
+          "input_bodies": 16526,
+          "suffix_bodies": 6263
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 2,
+          "published": 330,
+          "return_claims": 1,
+          "retained_prefix": 0,
+          "requests": 7,
+          "boards_in_history": 1027,
+          "input_bodies": 16792,
+          "suffix_bodies": 6297
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 2,
+          "published": 330,
+          "return_claims": 1,
+          "retained_prefix": 1,
+          "requests": 7,
+          "boards_in_history": 1138,
+          "input_bodies": 16903,
+          "suffix_bodies": 4042
+        }
+      },
+      "scienceworld-chemistry-mix-paint-secondary-color-18": {
+        "json": {
+          "claims": 4,
+          "published": 5525,
+          "return_claims": 2,
+          "retained_prefix": 0,
+          "requests": 16,
+          "boards_in_history": 22100,
+          "input_bodies": 67916,
+          "suffix_bodies": 19987
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 4,
+          "published": 5045,
+          "return_claims": 2,
+          "retained_prefix": 0,
+          "requests": 16,
+          "boards_in_history": 20180,
+          "input_bodies": 66668,
+          "suffix_bodies": 19591
+        },
+        "records": {
+          "kept_ids": 8,
+          "claims": 4,
+          "published": 2988,
+          "return_claims": 2,
+          "retained_prefix": 2,
+          "requests": 16,
+          "boards_in_history": 21536,
+          "input_bodies": 68024,
+          "suffix_bodies": 13538
+        }
+      },
+      "scienceworld-grow-plant-62": {
+        "json": {
+          "claims": 9,
+          "published": 14115,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 56460,
+          "input_bodies": 139593,
+          "suffix_bodies": 31309
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 9,
+          "published": 13107,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 52428,
+          "input_bodies": 137073,
+          "suffix_bodies": 30427
+        },
+        "records": {
+          "kept_ids": 24,
+          "claims": 9,
+          "published": 8628,
+          "return_claims": 6,
+          "retained_prefix": 4,
+          "requests": 36,
+          "boards_in_history": 56320,
+          "input_bodies": 140965,
+          "suffix_bodies": 24004
+        }
+      },
+      "scienceworld-mendelian-genetics-known-plant-60": {
+        "json": {
+          "claims": 4,
+          "published": 4973,
+          "return_claims": 2,
+          "retained_prefix": 0,
+          "requests": 16,
+          "boards_in_history": 19892,
+          "input_bodies": 72607,
+          "suffix_bodies": 21988
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 4,
+          "published": 4609,
+          "return_claims": 2,
+          "retained_prefix": 0,
+          "requests": 16,
+          "boards_in_history": 18436,
+          "input_bodies": 71823,
+          "suffix_bodies": 21708
+        },
+        "records": {
+          "kept_ids": 8,
+          "claims": 4,
+          "published": 2793,
+          "return_claims": 2,
+          "retained_prefix": 2,
+          "requests": 16,
+          "boards_in_history": 19860,
+          "input_bodies": 73247,
+          "suffix_bodies": 13190
+        }
+      },
+      "appworld-0d8a4ee_1": {
+        "json": {
+          "claims": 8,
+          "published": 18334,
+          "return_claims": 5,
+          "retained_prefix": 0,
+          "requests": 32,
+          "boards_in_history": 73336,
+          "input_bodies": 272921,
+          "suffix_bodies": 70754
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 8,
+          "published": 15906,
+          "return_claims": 5,
+          "retained_prefix": 0,
+          "requests": 32,
+          "boards_in_history": 63624,
+          "input_bodies": 264553,
+          "suffix_bodies": 68452
+        },
+        "records": {
+          "kept_ids": 24,
+          "claims": 8,
+          "published": 9120,
+          "return_claims": 5,
+          "retained_prefix": 4,
+          "requests": 32,
+          "boards_in_history": 67820,
+          "input_bodies": 268749,
+          "suffix_bodies": 51811
+        }
+      },
+      "appworld-23cf851_1": {
+        "json": {
+          "claims": 2,
+          "published": 443,
+          "return_claims": 1,
+          "retained_prefix": 0,
+          "requests": 8,
+          "boards_in_history": 1772,
+          "input_bodies": 53338,
+          "suffix_bodies": 16288
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 2,
+          "published": 435,
+          "return_claims": 1,
+          "retained_prefix": 0,
+          "requests": 8,
+          "boards_in_history": 1740,
+          "input_bodies": 53642,
+          "suffix_bodies": 16322
+        },
+        "records": {
+          "kept_ids": 0,
+          "claims": 2,
+          "published": 435,
+          "return_claims": 1,
+          "retained_prefix": 1,
+          "requests": 8,
+          "boards_in_history": 1888,
+          "input_bodies": 53790,
+          "suffix_bodies": 10425
+        }
+      },
+      "appworld-37a8675_1": {
+        "json": {
+          "claims": 8,
+          "published": 20168,
+          "return_claims": 5,
+          "retained_prefix": 0,
+          "requests": 32,
+          "boards_in_history": 80672,
+          "input_bodies": 381985,
+          "suffix_bodies": 83170
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 8,
+          "published": 17260,
+          "return_claims": 5,
+          "retained_prefix": 0,
+          "requests": 32,
+          "boards_in_history": 69040,
+          "input_bodies": 371697,
+          "suffix_bodies": 80388
+        },
+        "records": {
+          "kept_ids": 24,
+          "claims": 8,
+          "published": 9906,
+          "return_claims": 5,
+          "retained_prefix": 4,
+          "requests": 32,
+          "boards_in_history": 73336,
+          "input_bodies": 375993,
+          "suffix_bodies": 63429
+        }
+      },
+      "appworld-383cbac_1": {
+        "json": {
+          "claims": 4,
+          "published": 6433,
+          "return_claims": 2,
+          "retained_prefix": 0,
+          "requests": 15,
+          "boards_in_history": 22771,
+          "input_bodies": 122241,
+          "suffix_bodies": 42412
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 4,
+          "published": 5661,
+          "return_claims": 2,
+          "retained_prefix": 0,
+          "requests": 15,
+          "boards_in_history": 20065,
+          "input_bodies": 120165,
+          "suffix_bodies": 41724
+        },
+        "records": {
+          "kept_ids": 8,
+          "claims": 4,
+          "published": 3378,
+          "return_claims": 2,
+          "retained_prefix": 2,
+          "requests": 15,
+          "boards_in_history": 21305,
+          "input_bodies": 121405,
+          "suffix_bodies": 27770
+        }
+      },
+      "appworld-396c5a2_1": {
+        "json": {
+          "claims": 6,
+          "published": 13831,
+          "return_claims": 3,
+          "retained_prefix": 0,
+          "requests": 24,
+          "boards_in_history": 55324,
+          "input_bodies": 227751,
+          "suffix_bodies": 68043
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 6,
+          "published": 11675,
+          "return_claims": 3,
+          "retained_prefix": 0,
+          "requests": 24,
+          "boards_in_history": 46700,
+          "input_bodies": 220135,
+          "suffix_bodies": 66013
+        },
+        "records": {
+          "kept_ids": 16,
+          "claims": 6,
+          "published": 6818,
+          "return_claims": 3,
+          "retained_prefix": 3,
+          "requests": 24,
+          "boards_in_history": 49980,
+          "input_bodies": 223415,
+          "suffix_bodies": 44195
+        }
+      },
+      "appworld-3ab5b8b_1": {
+        "json": {
+          "claims": 9,
+          "published": 21998,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 87992,
+          "input_bodies": 469742,
+          "suffix_bodies": 101181
+        },
+        "records_only": {
+          "kept_ids": 0,
+          "claims": 9,
+          "published": 19459,
+          "return_claims": 6,
+          "retained_prefix": 0,
+          "requests": 36,
+          "boards_in_history": 77836,
+          "input_bodies": 461098,
+          "suffix_bodies": 98768
+        },
+        "records": {
+          "kept_ids": 24,
+          "claims": 9,
+          "published": 12351,
+          "return_claims": 6,
+          "retained_prefix": 4,
+          "requests": 36,
+          "boards_in_history": 81552,
+          "input_bodies": 464814,
+          "suffix_bodies": 83582
+        }
+      }
+    }
+  },
+  "archived_claims_only": {
+    "totals": {
+      "infiagent-dabench": {
+        "claims": 14,
+        "json_tokens": 12984,
+        "record_tokens": 12516,
+        "increased": 0,
+        "packed_tokens": 11807
+      },
+      "all": {
+        "claims": 241,
+        "json_tokens": 412016,
+        "record_tokens": 381331,
+        "increased": 0,
+        "packed_tokens": 363596
+      },
+      "bigcodebench-hard": {
+        "claims": 23,
+        "json_tokens": 20119,
+        "record_tokens": 18801,
+        "increased": 0,
+        "packed_tokens": 18136
+      },
+      "bird-sql-mini-dev": {
+        "claims": 19,
+        "json_tokens": 21597,
+        "record_tokens": 20621,
+        "increased": 0,
+        "packed_tokens": 19454
+      },
+      "alfworld": {
+        "claims": 23,
+        "json_tokens": 28127,
+        "record_tokens": 26219,
+        "increased": 0,
+        "packed_tokens": 25559
+      },
+      "scienceworld": {
+        "claims": 74,
+        "json_tokens": 147005,
+        "record_tokens": 138008,
+        "increased": 0,
+        "packed_tokens": 132726
+      },
+      "appworld": {
+        "claims": 36,
+        "json_tokens": 86264,
+        "record_tokens": 75792,
+        "increased": 0,
+        "packed_tokens": 71205
+      },
+      "swe-bench-multilingual": {
+        "claims": 52,
+        "json_tokens": 95920,
+        "record_tokens": 89374,
+        "increased": 0,
+        "packed_tokens": 84709
+      }
+    },
+    "cases": {
+      "expanded-dabench-70": {
+        "claims": 1,
+        "json_tokens": 41,
+        "record_tokens": 37,
+        "increased": 0,
+        "packed_tokens": 37
+      },
+      "expanded-dabench-77": {
+        "claims": 3,
+        "json_tokens": 3173,
+        "record_tokens": 3068,
+        "increased": 0,
+        "packed_tokens": 2619
+      },
+      "expanded-dabench-109": {
+        "claims": 2,
+        "json_tokens": 1329,
+        "record_tokens": 1272,
+        "increased": 0,
+        "packed_tokens": 1204
+      },
+      "expanded-dabench-118": {
+        "claims": 2,
+        "json_tokens": 1124,
+        "record_tokens": 1077,
+        "increased": 0,
+        "packed_tokens": 1077
+      },
+      "expanded-dabench-142": {
+        "claims": 4,
+        "json_tokens": 6423,
+        "record_tokens": 6220,
+        "increased": 0,
+        "packed_tokens": 6101
+      },
+      "expanded-dabench-177": {
+        "claims": 2,
+        "json_tokens": 894,
+        "record_tokens": 842,
+        "increased": 0,
+        "packed_tokens": 769
+      },
+      "expanded-bigcode-108": {
+        "claims": 3,
+        "json_tokens": 2211,
+        "record_tokens": 2045,
+        "increased": 0,
+        "packed_tokens": 1824
+      },
+      "expanded-bigcode-302": {
+        "claims": 5,
+        "json_tokens": 6460,
+        "record_tokens": 6082,
+        "increased": 0,
+        "packed_tokens": 5991
+      },
+      "expanded-bigcode-486": {
+        "claims": 4,
+        "json_tokens": 2676,
+        "record_tokens": 2474,
+        "increased": 0,
+        "packed_tokens": 2474
+      },
+      "expanded-bigcode-618": {
+        "claims": 5,
+        "json_tokens": 4450,
+        "record_tokens": 4168,
+        "increased": 0,
+        "packed_tokens": 3994
+      },
+      "expanded-bigcode-897": {
+        "claims": 3,
+        "json_tokens": 2361,
+        "record_tokens": 2188,
+        "increased": 0,
+        "packed_tokens": 2145
+      },
+      "expanded-bigcode-1013": {
+        "claims": 3,
+        "json_tokens": 1961,
+        "record_tokens": 1844,
+        "increased": 0,
+        "packed_tokens": 1708
+      },
+      "bird-333": {
+        "claims": 3,
+        "json_tokens": 3794,
+        "record_tokens": 3589,
+        "increased": 0,
+        "packed_tokens": 3448
+      },
+      "bird-334": {
+        "claims": 3,
+        "json_tokens": 2899,
+        "record_tokens": 2782,
+        "increased": 0,
+        "packed_tokens": 2633
+      },
+      "bird-295": {
+        "claims": 4,
+        "json_tokens": 6491,
+        "record_tokens": 6232,
+        "increased": 0,
+        "packed_tokens": 5785
+      },
+      "bird-298": {
+        "claims": 3,
+        "json_tokens": 3357,
+        "record_tokens": 3210,
+        "increased": 0,
+        "packed_tokens": 3087
+      },
+      "bird-469": {
+        "claims": 3,
+        "json_tokens": 2221,
+        "record_tokens": 2113,
+        "increased": 0,
+        "packed_tokens": 1917
+      },
+      "bird-470": {
+        "claims": 3,
+        "json_tokens": 2835,
+        "record_tokens": 2695,
+        "increased": 0,
+        "packed_tokens": 2584
+      },
+      "expanded-alfworld-1": {
+        "claims": 3,
+        "json_tokens": 2967,
+        "record_tokens": 2760,
+        "increased": 0,
+        "packed_tokens": 2760
+      },
+      "expanded-alfworld-2": {
+        "claims": 4,
+        "json_tokens": 4864,
+        "record_tokens": 4522,
+        "increased": 0,
+        "packed_tokens": 4284
+      },
+      "expanded-alfworld-3": {
+        "claims": 3,
+        "json_tokens": 3121,
+        "record_tokens": 2926,
+        "increased": 0,
+        "packed_tokens": 2926
+      },
+      "expanded-alfworld-4": {
+        "claims": 3,
+        "json_tokens": 3022,
+        "record_tokens": 2837,
+        "increased": 0,
+        "packed_tokens": 2837
+      },
+      "expanded-alfworld-5": {
+        "claims": 4,
+        "json_tokens": 5854,
+        "record_tokens": 5497,
+        "increased": 0,
+        "packed_tokens": 5351
+      },
+      "expanded-alfworld-6": {
+        "claims": 6,
+        "json_tokens": 8299,
+        "record_tokens": 7677,
+        "increased": 0,
+        "packed_tokens": 7401
+      },
+      "scienceworld-use-thermometer-270": {
+        "claims": 10,
+        "json_tokens": 19799,
+        "record_tokens": 18455,
+        "increased": 0,
+        "packed_tokens": 17710
+      },
+      "scienceworld-power-component-10": {
+        "claims": 10,
+        "json_tokens": 20294,
+        "record_tokens": 19396,
+        "increased": 0,
+        "packed_tokens": 19122
+      },
+      "scienceworld-test-conductivity-450": {
+        "claims": 20,
+        "json_tokens": 39156,
+        "record_tokens": 36676,
+        "increased": 0,
+        "packed_tokens": 34319
+      },
+      "scienceworld-chemistry-mix-paint-secondary-color-18": {
+        "claims": 15,
+        "json_tokens": 32012,
+        "record_tokens": 30125,
+        "increased": 0,
+        "packed_tokens": 29146
+      },
+      "scienceworld-grow-plant-62": {
+        "claims": 9,
+        "json_tokens": 14963,
+        "record_tokens": 14101,
+        "increased": 0,
+        "packed_tokens": 13814
+      },
+      "scienceworld-mendelian-genetics-known-plant-60": {
+        "claims": 10,
+        "json_tokens": 20781,
+        "record_tokens": 19255,
+        "increased": 0,
+        "packed_tokens": 18615
+      },
+      "appworld-0d8a4ee_1": {
+        "claims": 7,
+        "json_tokens": 17923,
+        "record_tokens": 15822,
+        "increased": 0,
+        "packed_tokens": 14534
+      },
+      "appworld-23cf851_1": {
+        "claims": 4,
+        "json_tokens": 8588,
+        "record_tokens": 7439,
+        "increased": 0,
+        "packed_tokens": 6812
+      },
+      "appworld-37a8675_1": {
+        "claims": 5,
+        "json_tokens": 12247,
+        "record_tokens": 10444,
+        "increased": 0,
+        "packed_tokens": 10121
+      },
+      "appworld-383cbac_1": {
+        "claims": 7,
+        "json_tokens": 16132,
+        "record_tokens": 14671,
+        "increased": 0,
+        "packed_tokens": 14276
+      },
+      "appworld-396c5a2_1": {
+        "claims": 7,
+        "json_tokens": 17911,
+        "record_tokens": 15656,
+        "increased": 0,
+        "packed_tokens": 14759
+      },
+      "appworld-3ab5b8b_1": {
+        "claims": 6,
+        "json_tokens": 13463,
+        "record_tokens": 11760,
+        "increased": 0,
+        "packed_tokens": 10703
+      },
+      "swe-multilingual-jqlang__jq-2839": {
+        "claims": 9,
+        "json_tokens": 17415,
+        "record_tokens": 16686,
+        "increased": 0,
+        "packed_tokens": 15658
+      },
+      "swe-multilingual-fmtlib__fmt-3272": {
+        "claims": 9,
+        "json_tokens": 15317,
+        "record_tokens": 14030,
+        "increased": 0,
+        "packed_tokens": 13735
+      },
+      "swe-multilingual-caddyserver__caddy-5870": {
+        "claims": 9,
+        "json_tokens": 18658,
+        "record_tokens": 17022,
+        "increased": 0,
+        "packed_tokens": 16383
+      },
+      "swe-multilingual-javaparser__javaparser-4561": {
+        "claims": 8,
+        "json_tokens": 12966,
+        "record_tokens": 12226,
+        "increased": 0,
+        "packed_tokens": 11402
+      },
+      "swe-multilingual-burntsushi__ripgrep-2209": {
+        "claims": 9,
+        "json_tokens": 15350,
+        "record_tokens": 14359,
+        "increased": 0,
+        "packed_tokens": 13546
+      },
+      "swe-multilingual-laravel__framework-52684": {
+        "claims": 8,
+        "json_tokens": 16214,
+        "record_tokens": 15051,
+        "increased": 0,
+        "packed_tokens": 13985
+      }
+    }
+  }
+}

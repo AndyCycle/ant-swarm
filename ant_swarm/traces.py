@@ -4,6 +4,10 @@ import json
 
 COMMAND_LIMIT = 280
 OUTPUT_LIMIT = 720
+RECORD_PROTOCOL = (
+    " Only the latest claim is current. keep lists unchanged action IDs from the preceding claim. "
+    "Actions are [id,revision,worker,exit,command,optional truncated]. Lines starting with | are output data."
+)
 
 
 def _excerpt(text, limit):
@@ -28,12 +32,59 @@ def _receipt(row):
     return item
 
 
-def _encode(value):
+def encode_json(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
 def wire_size(value):
-    return len(_encode(value).encode("utf-8"))
+    return len(encode_json(value).encode("utf-8"))
+
+
+def encode_records(snapshot, previous=None):
+    """Describe one current claim. Only a consecutive renewal may refer to its base."""
+    job = snapshot["claimed_work"]
+    shared = snapshot["shared_world"]
+    prior = {r["id"]: r for r in previous["shared_world"]["evidence"]} if previous else {}
+    header = dict(claimed_work=job, calls_left=snapshot["calls_left"], through_id=shared["through_id"], checks=[])
+    lines = []
+    for r in shared["evidence"]:
+        if not r["worker"]:
+            header["checks"].append(r)
+        elif r["id"] != job["evidence"] and prior.get(r["id"]) == r:
+            header.setdefault("keep", []).append(r["id"])
+        else:
+            fields = [r[k] for k in ("id", "revision", "worker", "exit", "command")]
+            if r.get("truncated"):
+                fields.append(True)
+            lines.append(encode_json(fields))
+            lines.append("|" + r["output"].replace("\n", "\n|"))
+    return "\n".join([encode_json(header), *lines])
+
+
+def decode_records(text, previous=None):
+    """Recover the exact current view for a programmatic worker or a replay."""
+    first, *lines = text.split("\n")
+    header = json.loads(first)
+    items = header.pop("checks")
+    if "keep" in header:
+        prior = {r["id"]: r for r in previous["shared_world"]["evidence"]}
+        items.extend(prior[i] for i in header.pop("keep"))
+    i = 0
+    while i < len(lines):
+        identifier, revision, worker, exit_code, command, *cut = json.loads(lines[i])
+        i += 1
+        output = []
+        while i < len(lines) and lines[i].startswith("|"):
+            output.append(lines[i][1:])
+            i += 1
+        item = dict(id=identifier, revision=revision, worker=worker, exit=exit_code,
+                    command=command, output="\n".join(output))
+        if cut:
+            item["truncated"] = True
+        items.append(item)
+    items.sort(key=lambda r: r["id"])
+    header["shared_world"] = dict(evidence=items, through_id=header.pop("through_id"))
+    return header
 
 
 def pack_receipts(items, rows, pinned, *, restore=True):
@@ -76,7 +127,7 @@ def pack_receipts(items, rows, pinned, *, restore=True):
     return packed
 
 
-def view(rows, job, worker, remaining, *, pack=False, count_tokens=None):
+def view(rows, job, worker, remaining, *, pack=False, count_tokens=None, encode=encode_json):
     """Show the current checks and eight recent distinct external observations.
 
     The outstanding signal's evidence is pinned even if it is older or local.
@@ -104,27 +155,31 @@ def view(rows, job, worker, remaining, *, pack=False, count_tokens=None):
             "through_id": rows[-1]["id"] if rows else 0,
         },
     }
-    if pack:
-        packed = pack_receipts(items, selected, job["evidence"])
-        if count_tokens is None or packed == items:
-            snapshot["shared_world"]["evidence"] = packed
-        else:
-            limit = count_tokens(_encode(snapshot))
-            snapshot["shared_world"]["evidence"] = packed
-            if count_tokens(_encode(snapshot)) > limit:
-                # Retry the same complete actions without spending spare bytes on previews.
-                snapshot["shared_world"]["evidence"] = pack_receipts(items, selected, job["evidence"], restore=False)
-                if count_tokens(_encode(snapshot)) > limit:
-                    snapshot["shared_world"]["evidence"] = items
+    if not pack:
+        return snapshot
+    original = encode(snapshot)
+    byte_limit = len(original.encode("utf-8"))
+    token_limit = count_tokens(original) if count_tokens is not None else None
+    for restore in (True, False):
+        packed = pack_receipts(items, selected, job["evidence"], restore=restore)
+        snapshot["shared_world"]["evidence"] = packed
+        if packed == items:
+            return snapshot
+        text = encode(snapshot)
+        if (len(text.encode("utf-8")) <= byte_limit
+                and (count_tokens is None or count_tokens(text) <= token_limit)):
+            return snapshot
+    snapshot["shared_world"]["evidence"] = items
     return snapshot
 
 
-def present(messages, snapshot):
-    """Replace only previous board frames. Never split a tool call/result pair."""
-    messages[2:] = [m for m in messages[2:] if not (
-        m["role"] == "user" and m["content"].startswith('{"claimed_work":')
-    )]
-    messages.append({"role": "user", "content": _encode(snapshot)})
+def present(messages, snapshot, *, encode=encode_json, retain_base=False):
+    """Keep only this lease's board frames. Never split a tool call/result pair."""
+    if not retain_base:
+        messages[2:] = [m for m in messages[2:] if not (
+            m["role"] == "user" and m["content"].startswith('{"claimed_work":')
+        )]
+    messages.append({"role": "user", "content": encode(snapshot)})
 
 
 def choose_worker(participation, worker, *, adaptive, renewed, blocked, observations, previous_checks, checks):
