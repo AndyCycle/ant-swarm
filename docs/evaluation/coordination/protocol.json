@@ -18,7 +18,7 @@
     "ant_swarm/colony.py": "12b84ba6ea99f5177af93698f317bed1451f3ec098a920329d5ed5b7cdd75964",
     "ant_swarm/models.py": "fb0d00bc03c2e7de640c9796e3a7a4630485af8ff6c1b981da77a0f9d23387da",
     "ant_swarm/traces.py": "9cdaec18a31ded03b8344c70ea732d3da938d4929e78df6d1b88be53c49617dd",
-    "benchmarks/coordination_models.py": "030a9a2bec9732e8b961f8f967c2671b6fb1e61a0b390be64ce456778f334315",
+    "benchmarks/coordination_models.py": "7f0ebba0f94c45952625d39a727f45752490da9cf873ae20d0ab5fe6b9e588a4",
     "benchmarks/coordination_fixtures.py": "77bb102462ef784cfdd5936bcd6d0bf0e927da640106a06005bc752823936899",
     "benchmarks/coordination_science.py": "1d83e870bc5132447e671a838d791f7bb30e71ea3d7f3a27258d21182ab9620e",
     "benchmarks/coordination_terminal.py": "19363ad23133e881bf3e4dcd9127213a69f1dc0eabe303f063f6a1ca4360f773",
@@ -4092,8 +4092,8 @@
     "science": []
   },
   "local_protocol_sha256": {
-    "development-1": "c96731032aa9101379d8e090aa2fa1914213a72d723475538107654c93f1ad64",
-    "holdout-1": "f06188e999d074e9f007bf6233b70164e90dfbc56e33a72715c569947994f622",
-    "holdout-2": "ffbc2ca403fa46880ab51e1d2f6dcda404efc15cba3375d4c61dd53c2e46b88b"
+    "development-1": "56e4392138f4c960b2e6e8c27a64bb09b5142927a1b0f0fa8d82556a70230a77",
+    "holdout-1": "3ccbae7c38b881ac285846c0d7e8d722e6636d283e1266308fee278dd45bfd92",
+    "holdout-2": "d2e73a509b025d41566b887ea32f71fdae8f0d41d5c1a88aa8daca22f356df72"
   }
 }

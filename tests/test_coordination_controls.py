@@ -5,7 +5,7 @@ from copy import deepcopy
 
 from ant_swarm import Reply, run_colony
 from ant_swarm.colony import TRACE_TOOLS
-from benchmarks.coordination_models import Channel
+from benchmarks.coordination_models import Channel, frames
 from benchmarks.coordination_stats import paired
 from benchmarks.run_coordination import ARMS, plan
 
@@ -15,12 +15,13 @@ class ControlModel:
         self.channel = Channel(arm, 2)
         self.boards = []
         self.tools = []
+        self.prompts = []
 
     def generate(self, messages, *, tools, **kwargs):
         prompt, schemas = self.channel.prepare(messages, tools)
         self.tools.append({t["function"]["name"]: t["function"]["parameters"] for t in schemas})
-        boards = [json.loads(m["content"]) for m in prompt[2:] if m["role"] == "user"]
-        self.boards.append(boards[-1])
+        self.boards.append(json.loads(frames(prompt)[-1]["content"]))
+        self.prompts.append(prompt[-1]["content"])
         step = len(self.boards)
         name, args = ("terminal", {"command": f"action-{step}"}) if step <= 2 else ("finish", {})
         if step == 2 and self.channel.arm == "notes":
@@ -46,6 +47,8 @@ class ExperimentalControls(unittest.TestCase):
         self.assertEqual(TRACE_TOOLS, before)
         self.assertNotIn("handoff_note", models["notes"].tools[0]["terminal"]["required"])
         self.assertIn("handoff_note", models["notes"].tools[1]["terminal"]["required"])
+        self.assertIn("handoff_note", models["notes"].prompts[1])
+        self.assertNotIn("handoff_note", models["traces"].prompts[1])
         note = models["notes"].boards[-1].pop("handoff_note")
         self.assertEqual(note, "unverified report")
         self.assertEqual(models["notes"].boards[-1], models["traces"].boards[-1])

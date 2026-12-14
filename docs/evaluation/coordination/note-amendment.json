@@ -1,0 +1,181 @@
+{
+  "recorded_at": "2026-12-14T10:10:30.734108+00:00",
+  "before_commit": "2eda91154104c39a1489f6684e4edf3f0bc86923",
+  "first_wave": [
+    [
+      "legacy",
+      "scienceworld-use-thermometer-270"
+    ],
+    [
+      "solo",
+      "scienceworld-power-component-10"
+    ],
+    [
+      "checks",
+      "scienceworld-grow-plant-62"
+    ],
+    [
+      "notes",
+      "scienceworld-mendelian-genetics-known-plant-60"
+    ],
+    [
+      "traces",
+      "scienceworld-chemistry-mix-paint-secondary-color-18"
+    ],
+    [
+      "adaptive",
+      "scienceworld-test-conductivity-450"
+    ]
+  ],
+  "affected_arm": "notes",
+  "affected_case": "scienceworld-mendelian-genetics-known-plant-60",
+  "prior_protocol_sha256": {
+    "development-1-protocol": "c96731032aa9101379d8e090aa2fa1914213a72d723475538107654c93f1ad64",
+    "holdout-1-protocol": "f06188e999d074e9f007bf6233b70164e90dfbc56e33a72715c569947994f622",
+    "holdout-2-protocol": "ffbc2ca403fa46880ab51e1d2f6dcda404efc15cba3375d4c61dd53c2e46b88b"
+  },
+  "updated_protocol_sha256": {
+    "development-1-protocol": "56e4392138f4c960b2e6e8c27a64bb09b5142927a1b0f0fa8d82556a70230a77",
+    "holdout-1-protocol": "3ccbae7c38b881ac285846c0d7e8d722e6636d283e1266308fee278dd45bfd92",
+    "holdout-2-protocol": "d2e73a509b025d41566b887ea32f71fdae8f0d41d5c1a88aa8daca22f356df72"
+  },
+  "change": "Added an explicit reminder to the fourth model request in notes after zero written handoffs. All first-wave grades retained. The holdout always uses the reminder.",
+  "calibration": [
+    {
+      "variant": "original",
+      "trial": 0,
+      "model": "deepseek-flash",
+      "tools": [
+        "terminal"
+      ],
+      "note_bytes": 0,
+      "usage": {
+        "prompt_tokens": 1035,
+        "completion_tokens": 57,
+        "total_tokens": 1092,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1035
+      },
+      "yuan": 0.001263
+    },
+    {
+      "variant": "explicit",
+      "trial": 0,
+      "model": "deepseek-flash",
+      "tools": [
+        "terminal"
+      ],
+      "note_bytes": 338,
+      "usage": {
+        "prompt_tokens": 1100,
+        "completion_tokens": 151,
+        "total_tokens": 1251,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 204
+      },
+      "yuan": 0.00082592
+    },
+    {
+      "variant": "explicit",
+      "trial": 1,
+      "model": "deepseek-flash",
+      "tools": [
+        "terminal"
+      ],
+      "note_bytes": 262,
+      "usage": {
+        "prompt_tokens": 1100,
+        "completion_tokens": 120,
+        "total_tokens": 1220,
+        "prompt_cache_hit_tokens": 640,
+        "prompt_cache_miss_tokens": 460
+      },
+      "yuan": 0.0009528
+    },
+    {
+      "variant": "original",
+      "trial": 1,
+      "model": "deepseek-flash",
+      "tools": [
+        "terminal"
+      ],
+      "note_bytes": 0,
+      "usage": {
+        "prompt_tokens": 1035,
+        "completion_tokens": 33,
+        "total_tokens": 1068,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 139
+      },
+      "yuan": 0.00028892
+    },
+    {
+      "variant": "original",
+      "trial": 2,
+      "model": "deepseek-flash",
+      "tools": [
+        "terminal"
+      ],
+      "note_bytes": 0,
+      "usage": {
+        "prompt_tokens": 1035,
+        "completion_tokens": 40,
+        "total_tokens": 1075,
+        "prompt_cache_hit_tokens": 640,
+        "prompt_cache_miss_tokens": 395
+      },
+      "yuan": 0.0005678
+    },
+    {
+      "variant": "explicit",
+      "trial": 2,
+      "model": "deepseek-flash",
+      "tools": [
+        "terminal"
+      ],
+      "note_bytes": 405,
+      "usage": {
+        "prompt_tokens": 1100,
+        "completion_tokens": 200,
+        "total_tokens": 1300,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 204
+      },
+      "yuan": 0.00102192
+    },
+    {
+      "variant": "explicit",
+      "trial": 3,
+      "model": "deepseek-flash",
+      "tools": [
+        "terminal"
+      ],
+      "note_bytes": 354,
+      "usage": {
+        "prompt_tokens": 1100,
+        "completion_tokens": 148,
+        "total_tokens": 1248,
+        "prompt_cache_hit_tokens": 640,
+        "prompt_cache_miss_tokens": 460
+      },
+      "yuan": 0.0010648
+    },
+    {
+      "variant": "original",
+      "trial": 3,
+      "model": "deepseek-flash",
+      "tools": [
+        "terminal"
+      ],
+      "note_bytes": 0,
+      "usage": {
+        "prompt_tokens": 1035,
+        "completion_tokens": 43,
+        "total_tokens": 1078,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 139
+      },
+      "yuan": 0.00032892
+    }
+  ]
+}

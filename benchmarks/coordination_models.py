@@ -63,6 +63,14 @@ class Channel:
             if self.incoming:
                 snapshot["handoff_note"] = self.incoming
             if self.segment_calls == self.quantum:
+                messages.append({
+                    "role": "user",
+                    "content": ("This is the last action before another worker takes over. Include a nonempty "
+                                "handoff_note string in the same tool call as your action. Give the next worker "
+                                "concise findings and next steps. The result of this action will be shared "
+                                "automatically. Do not speculate about that result. If the task is complete, "
+                                "finish directly."),
+                })
                 tools = deepcopy(tools)
                 for tool in tools:
                     if tool["function"]["name"] == "finish":
