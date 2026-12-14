@@ -15,9 +15,11 @@ class SequenceModel:
     def __init__(self, replies):
         self.replies = iter(replies)
         self.inputs = []
+        self.tools = []
 
     def generate(self, messages, **kwargs):
         self.inputs.append(json.loads(json.dumps(messages)))
+        self.tools.append({t["function"]["name"] for t in kwargs["tools"]})
         return next(self.replies)
 
 
@@ -106,6 +108,87 @@ class ColonyTests(unittest.TestCase):
             result = run_colony("Task", model, lambda c: {"exit": 0, "output": "changed"},
                                 lambda: [], Path(temporary), max_calls=1)
             self.assertEqual(result["status"], "call_budget_exhausted")
+
+    def test_traces_expose_only_measured_state_and_keep_private_history(self):
+        first = Reply("private plan", tool_calls=reply("terminal", command="read").tool_calls)
+        model = SequenceModel([first, reply("terminal", command="write"),
+                               reply("publish_evidence", summary="invented", evidence_ids=[1]), reply("finish")])
+        with tempfile.TemporaryDirectory() as temporary:
+            result = run_colony("Task", model, lambda cmd: {"exit": 0, "output": cmd + " result"},
+                                lambda: [], temporary, workers=2, quantum=1, max_calls=4, coordination="traces")
+            self.assertEqual(result["status"], "candidate_delivered")
+            self.assertEqual(result["calls_by_worker"], {1: 2, 2: 2})
+            self.assertNotIn("publish_evidence", model.tools[0])
+            self.assertNotIn("private plan", json.dumps(model.inputs[1]))
+            self.assertIn("read result", json.dumps(model.inputs[1]))
+            self.assertIn("private plan", json.dumps(model.inputs[2]))
+            self.assertIn("write result", json.dumps(model.inputs[2]))
+            self.assertNotIn("invented", json.dumps(model.inputs[3]))
+            self.assertEqual(result["evidence_count"], 2)
+            for i, messages in enumerate(model.inputs):
+                boards = [json.loads(m["content"]) for m in messages[2:] if m["role"] == "user"]
+                self.assertEqual(len(boards), 1)
+                self.assertEqual(boards[0]["calls_left"], 4 - i)
+
+    def test_closed_world_ends_work_even_when_the_goal_failed(self):
+        model = SequenceModel([reply("terminal", command="act")])
+        with tempfile.TemporaryDirectory() as temporary:
+            result = run_colony("Task", model, lambda cmd: {"exit": 0, "output": "done"},
+                                lambda: [dict(name="world", status="fail", closed=True)],
+                                temporary, quantum=1, coordination="adaptive")
+            self.assertEqual(result["status"], "environment_closed")
+            self.assertEqual(result["calls"], 1)
+            self.assertEqual(result["handoffs"], 0)
+            self.assertEqual(result["final_public_checks"][0]["status"], "fail")
+
+    def test_failed_delivery_uses_one_checkpoint_and_a_new_worker(self):
+        state = {"fixed": False}
+
+        def execute(command):
+            state["fixed"] = True
+            return {"exit": 0, "output": "fixed"}
+
+        def check():
+            return [dict(name="semantics", status="pass" if state["fixed"] else "fail")]
+
+        model = SequenceModel([reply("finish"), reply("terminal", command="fix"), reply("finish")])
+        with tempfile.TemporaryDirectory() as temporary:
+            result = run_colony("Task", model, execute, check, temporary, max_calls=3, coordination="adaptive")
+            self.assertEqual(result["public_check_runs"], 2)
+            self.assertEqual(result["calls_by_worker"], {1: 1, 2: 2, 3: 0})
+            self.assertEqual(result["handoffs"], 1)
+            job = json.loads(model.inputs[1][-1]["content"])
+            self.assertEqual(job["claimed_work"]["signal"], "check:semantics")
+            self.assertEqual(job["shared_world"]["evidence"][0]["status"], "fail")
+
+    def test_renewal_is_bounded_and_failures_rotate(self):
+        commands = ["a", "b", "c", "d", "e", "f", "g", "h", "i"]
+        model = SequenceModel([reply("terminal", command=c) for c in commands])
+        with tempfile.TemporaryDirectory() as temporary:
+            result = run_colony("Task", model, lambda c: {"exit": int(c == "f"), "output": c},
+                                lambda: [], temporary, max_calls=9, quantum=2, coordination="adaptive")
+            events = [json.loads(line) for line in (Path(temporary) / "events.jsonl").read_text().splitlines()]
+            self.assertEqual([e["worker"] for e in events if e["event"] == "model_replied"],
+                             [1, 1, 1, 1, 2, 2, 3, 3, 3])
+            self.assertEqual(result["handoffs"], 2)
+            self.assertEqual(result["status"], "call_budget_exhausted")
+            self.assertEqual(result["calls"], 9)
+            self.assertIn("terminal-error", model.inputs[6][-1]["content"])
+            self.assertNotIn("terminal-error", model.inputs[8][-1]["content"])
+
+    def test_truncated_external_action_is_retrievable_and_retains_error_tail(self):
+        output = "prefix" + "x" * 500 + "middle" + "x" * 500 + "tail"
+        model = SequenceModel([reply("terminal", command="run"), reply("get_evidence", ids=[1]),
+                               reply("terminal", command="continue"), reply("finish")])
+        with tempfile.TemporaryDirectory() as temporary:
+            run_colony("Task", model, lambda c: {"exit": 1, "output": output}, lambda: [],
+                       temporary, quantum=1, workers=2, coordination="traces")
+            preview = json.loads(model.inputs[1][-1]["content"])["shared_world"]["evidence"][0]
+            self.assertTrue(preview["truncated"])
+            self.assertTrue(preview["output"].endswith("tail"))
+            self.assertNotIn("middle", preview["output"])
+            actual = json.loads(model.inputs[3][-2]["content"])["evidence"][0]
+            self.assertEqual(actual["payload"]["output"], output)
 
 
 if __name__ == "__main__":

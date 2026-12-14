@@ -6,6 +6,7 @@ import importlib.util
 import json
 import secrets
 import shutil
+import subprocess
 import sys
 import time
 import zipfile
@@ -117,7 +118,7 @@ def prepare():
     print({name: (x["benchmark"], x["task_id"]) for name, x in catalog.items()})
 
 
-def start(arm, name, *, oracle=False, case=None):
+def start(arm, name, *, oracle=False, case=None, isolated=False):
     if case is None:
         case = cases()[name]
     image = case["image"]
@@ -128,7 +129,11 @@ def start(arm, name, *, oracle=False, case=None):
     container = "antswarm-cross-" + secrets.token_hex(6)
     state = {"arm": arm, "case": name, "container": container, "image": image,
              "image_id": docker("image", "inspect", "--format", "{{.Id}}", image).stdout.decode().strip()}
+    if isolated and case["benchmark"] == "alfworld":
+        state["network"] = container + "-net"
+        docker("network", "create", "--internal", "--label", "org.antswarm.eval=cross-domain", state["network"])
     docker("run", "-d", "--pull=never", "--name", container, "--label", "org.antswarm.eval=cross-domain",
+           *(["--network", state.get("network", "none")] if isolated else []),
            "--cpus=2", "--memory=3072m", "--entrypoint", "sleep", image, "infinity")
     if case["benchmark"] != "alfworld":
         docker("cp", case["visible_dir"] + "/.", f"{container}:/app")
@@ -136,18 +141,24 @@ def start(arm, name, *, oracle=False, case=None):
         backend = container + "-environment"
         token = secrets.token_hex(24)
         docker("run", "-d", "--pull=never", "--name", backend, "--label", "org.antswarm.eval=cross-domain",
-               "--cpus=1", "--memory=1024m", "-p", "127.0.0.1::8090", "-v",
+               "--cpus=1", "--memory=1024m",
+               *(["--network", state["network"]] if isolated else ["-p", "127.0.0.1::8090"]), "-v",
                f"{Path(case['game_file']).as_posix()}:/games/game.tw-pddl:ro", "-e", f"EVAL_ADMIN_TOKEN={token}",
                "-e", f"ORACLE={int(oracle)}", "-e", f"SHOW_ACTION_MENU={int(case.get('action_menu', True))}",
                image, "python", "/opt/alfworld_service.py")
-        port = docker("port", backend, "8090/tcp").stdout.decode().strip().rsplit(":", 1)[1]
-        state.update(backend=backend, backend_url=f"http://127.0.0.1:{port}", admin_token=token)
+        state.update(backend=backend, admin_token=token)
+        if isolated:
+            bridge_url = f"http://{backend}:8090"
+        else:
+            port = docker("port", backend, "8090/tcp").stdout.decode().strip().rsplit(":", 1)[1]
+            state["backend_url"] = f"http://127.0.0.1:{port}"
+            bridge_url = f"http://host.docker.internal:{port}"
         deadline = time.monotonic() + 90
         while True:
             try:
-                initial = api(state["backend_url"] + "/observe")
+                initial = simulator_api(state, "/observe")
                 break
-            except (URLError, RemoteDisconnected):
+            except (URLError, RemoteDisconnected, subprocess.CalledProcessError):
                 if time.monotonic() > deadline:
                     logs = docker("logs", backend, check=False)
                     raise RuntimeError((logs.stdout + logs.stderr).decode())
@@ -155,12 +166,31 @@ def start(arm, name, *, oracle=False, case=None):
         bridge = directory / "visible"
         bridge.mkdir()
         shutil.copyfile(ROOT / "benchmarks/cross_domain_runtime/environment.py", bridge / "environment.py")
-        write_json(bridge / "environment.json", {"url": f"http://host.docker.internal:{port}"})
+        write_json(bridge / "environment.json", {"url": bridge_url})
         write_json(directory / "initial-observation.json", initial)
         docker("cp", str(bridge) + "/.", f"{container}:/app")
     write_json(directory / "environment.json", state)
     (directory / "instruction.txt").write_text(case["instruction"], encoding="utf-8")
     return state
+
+
+def simulator_api(state, path, data=None):
+    if "network" in state:
+        return backend_api(state, path, data, timeout=30)
+    return api(state["backend_url"] + path, data)
+
+
+def backend_api(state, path, data=None, timeout=180):
+    """Read an isolated simulator via Docker, without publishing a host port."""
+    body = b"" if data is None else json.dumps(data).encode()
+    script = ("import sys,json;from urllib.request import Request,urlopen;n=int(sys.argv[2]);body=sys.stdin.buffer.read(n) if n else b'';"
+              "r=Request('http://127.0.0.1:8090'+sys.argv[1],body or None,{'Content-Type':'application/json'});"
+              "response=urlopen(r,timeout=int(sys.argv[3]));print(response.read().decode())")
+    command = ["docker", "exec", *(["-i"] if body else []), state["backend"], "python", "-c", script,
+               path, str(len(body)), str(timeout)]
+    result = subprocess.run(command, input=body if body else None, capture_output=True,
+                            timeout=timeout + 10, check=True)
+    return json.loads(result.stdout)
 
 
 def grade(arm, name, *, case=None):
@@ -188,7 +218,7 @@ def grade(arm, name, *, case=None):
         write_json(directory / "original-evaluator.json", judged)
         extras = {"program_exit": result["exit"], "level": case["level"]}
     else:
-        result = api(state["backend_url"] + "/admin/" + state["admin_token"])
+        result = simulator_api(state, "/admin/" + state["admin_token"])
         reward = int(result["won"])
         tests = {"tests": 1, "passed": reward, "failed": 1 - reward}
         write_json(directory / "environment-trajectory.json", result)
@@ -200,6 +230,8 @@ def grade(arm, name, *, case=None):
               "resolved": bool(reward), "tests": tests, **extras}
     write_json(directory / "grade.json", report)
     docker("rm", "-f", state["container"])
+    if "network" in state:
+        docker("network", "rm", state["network"])
     print(arm, name, report, flush=True)
     return report
 

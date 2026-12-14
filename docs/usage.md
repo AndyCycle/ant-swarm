@@ -13,6 +13,16 @@ python -m ant_swarm compare --out runs/json-demo
 
 核心库和这两个示例只使用标准库。`examples.colony_demo` 模拟工具调用，演示同一任务中 schema 变更后产生检查失败、领取修复、共享证据和交付。`ant_swarm compare` 演示 JSON 产物的固定分派与开放领取。
 
+同题示例默认使用 `traces`。下列命令可以对照旧版和允许续做的版本。
+
+```bash
+python -m examples.colony_demo --coordination legacy --out runs/demo-legacy
+python -m examples.colony_demo --coordination adaptive --out runs/demo-adaptive
+python -m ant_swarm logs runs/demo-adaptive --event routing
+```
+
+排行榜模拟模型会在旧版的每次操作后主动写一份交接说明，因此旧版用 9 次调用，新版用 5 次。为让每次字段变化都能触发领取，新版示例将 `quantum` 设为 1。这个演示只说明接口行为，真实模型的效果需看同预算对照。
+
 每次选择新的输出目录；同题执行器会新建 SQLite 表，已有数据库会使创建操作报错。
 
 ## 运行完整的 LLM 示例
@@ -45,7 +55,7 @@ printf '\n'
 运行真实模型：
 
 ```bash
-python -m examples.llm_colony --container ant-task --instruction examples/task/instruction.txt --check 'python -m unittest discover -s tests' --out runs/llm-task --model deepseek-flash --no-thinking --workers 3 --max-calls 36
+python -m examples.llm_colony --container ant-task --instruction examples/task/instruction.txt --check 'python -m unittest discover -s tests' --out runs/llm-task --model deepseek-flash --no-thinking --workers 3 --max-calls 36 --coordination traces
 ```
 
 示例会把模型生成的命令交给指定容器，公共检查在该容器当前状态上执行。任务、数据和检查由调用者控制，建议使用专用任务容器。检查应可重复执行；业务正确性取决于测试覆盖。
@@ -85,7 +95,7 @@ environment = LeaderboardEnvironment()
 report = run_colony(
     "Migrate the leaderboard to points.", MockColonyModel(),
     environment.execute, environment.check, Path("runs/my-colony-api"),
-    workers=3, max_calls=36, quantum=4, wall_seconds=900,
+    workers=3, max_calls=36, quantum=1, wall_seconds=900, coordination="traces",
 )
 print(report)
 ```
@@ -98,11 +108,14 @@ print(report)
 | `check()` | 返回含 `name`、`status` 的记录列表；状态为 pass、fail、unknown |
 | `output_dir` | 保存 SQLite 和事件的新目录 |
 | `workers` | 1 至 3；每个 worker 保留独立历史 |
+| `coordination` | `legacy` 保持旧接口行为，`traces` 共享行动记录，`adaptive` 额外允许一次续做 |
 | `max_calls` | 整题全部 worker 的共享请求上限，默认 36 |
 | `quantum` | 单个工作段最多请求数，默认 4 |
 | `wall_seconds` | 请求前检查的主动运行时间上限，默认 900 |
 
-检查记录还可包含 `command`、`exit`、`output`，帮助后续 worker 定位问题。隐藏答案留在独立验收端。模型自己的 `finding` 与检查命令执行结果分别保存。
+检查记录还可包含字符串 `command`、整数 `exit`、字符串 `output`，帮助后续 worker 定位问题。隐藏答案留在独立验收端。只有旧版允许模型发布 `finding`，原有的 `resume` 参数也只适用于旧版历史。
+
+对一次性环境，若公开状态表明后续操作已经无法改变结果，调用方可返回类似 `{"name": "episode", "status": "unknown", "closed": true}` 的检查记录。使用 Python 字典时布尔值写作 `True`。在 `traces` 和 `adaptive` 中，框架在下一次执行该检查时停止，不再分配调用。请仅由可信检查设置这个字段。一次普通的命令失败或测试通过都不足以表明环境已关闭。
 
 ## 日志与结果状态
 
@@ -111,6 +124,7 @@ python -m ant_swarm logs runs/colony-demo
 python -m ant_swarm logs runs/colony-demo --event claimed
 python -m ant_swarm logs runs/colony-demo --event evidence
 python -m ant_swarm logs runs/colony-demo --event handoff
+python -m ant_swarm logs runs/colony-demo --event routing
 python -m ant_swarm logs runs/colony-demo --event run_finished
 ```
 
@@ -120,7 +134,7 @@ python -m ant_swarm logs runs/colony-demo --event run_finished
 | `colony.sqlite3` | state、evidence、signals、claims 四张表 |
 | `colony-summary.json` | 总调用、各 worker 调用、交接次数、最终检查、时间 |
 
-`candidate_delivered` 表示当前没有公开失败并完成候选交付；`call_budget_exhausted` 或 `wall_time_exhausted` 表示相应上限到达；`model_error` 表示提供方请求失败。无论状态如何，最终业务正确性由单独验收确定。
+`candidate_delivered` 表示当前没有公开失败并完成候选交付。`environment_closed` 表示可信检查报告了不可逆终局，可包含失败、成功或尚待判定的结果。`call_budget_exhausted` 和 `wall_time_exhausted` 表示相应上限到达。`model_error` 表示提供方请求失败。最终业务正确性由单独验收确定。
 
 数据库证据的 revision 表示环境操作顺序。同题日志使用写入顺序，并未对每个事件附加 UTC 字段；JSON 原型的 `world.sqlite3` 事件另有 UTC 时间戳。
 

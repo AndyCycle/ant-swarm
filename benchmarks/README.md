@@ -4,7 +4,11 @@
 
 公开结果和说明位于 [docs/evaluation](../docs/evaluation/README.md)，模型接入与日志用法位于 [docs/usage.md](../docs/usage.md)。本仓库发布了汇总、逐题指标、协议与审计摘要，原始轨迹和数据缓存位于本地被 Git 忽略的 `runs/`。
 
-## 最近一轮的代码入口
+## 环境证据与交接实验
+
+见[实验方案](../docs/evaluation/coordination/plan.md)。`replay_coordination.py` 只回放已保存的动作顺序。`coordination_fixtures.py` 准备独立复测题，`run_coordination.py` 冻结配置、调度六组策略并独立评分。`coordination_models.py` 实现仅供实验使用的沟通对照。`audit_coordination.py` 校验本地记录并导出指标，`coordination_stats.py` 只需逐题 CSV 即可重算统计结果。
+
+## 2026-12-05 的代码入口
 
 | 文件 | 作用 |
 | --- | --- |

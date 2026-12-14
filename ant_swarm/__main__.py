@@ -30,7 +30,7 @@ def _arguments() -> argparse.ArgumentParser:
         mode.add_argument("--no-thinking", action="store_true", help="Send DeepSeek's thinking=disabled option")
 
     logs = commands.add_parser("logs", help="Print stored events as JSON Lines")
-    logs.add_argument("run_dir", type=Path, help="Directory containing world.sqlite3")
+    logs.add_argument("run_dir", type=Path, help="Run directory containing world.sqlite3 or colony.sqlite3")
     logs.add_argument("--event", help="Filter by exact event name")
     return parser
 

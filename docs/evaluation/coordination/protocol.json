@@ -1,0 +1,4099 @@
+{
+  "arms": [
+    "legacy",
+    "solo",
+    "checks",
+    "notes",
+    "traces",
+    "adaptive"
+  ],
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "max_output_tokens": 3072,
+  "max_requests": 36,
+  "quantum": 4,
+  "concurrency": 3,
+  "wall_seconds": 900,
+  "source": {
+    "ant_swarm/colony.py": "c1686907b63e3e128fbca295db96f85d497e007325b43082828a8b54484369e6",
+    "ant_swarm/models.py": "fb0d00bc03c2e7de640c9796e3a7a4630485af8ff6c1b981da77a0f9d23387da",
+    "ant_swarm/traces.py": "9cdaec18a31ded03b8344c70ea732d3da938d4929e78df6d1b88be53c49617dd",
+    "benchmarks/coordination_models.py": "030a9a2bec9732e8b961f8f967c2671b6fb1e61a0b390be64ce456778f334315",
+    "benchmarks/coordination_fixtures.py": "77bb102462ef784cfdd5936bcd6d0bf0e927da640106a06005bc752823936899",
+    "benchmarks/coordination_science.py": "1d83e870bc5132447e671a838d791f7bb30e71ea3d7f3a27258d21182ab9620e",
+    "benchmarks/coordination_terminal.py": "19363ad23133e881bf3e4dcd9127213a69f1dc0eabe303f063f6a1ca4360f773",
+    "benchmarks/run_coordination.py": "c1f1382a4f0ee9e5e95c0ceaf0f7994faec30b23397ae4bbecfdf5fa4b99b478",
+    "benchmarks/colony_public_checks.py": "15f7a6ca42bc61e1a5aaab56afdb3ef0c03361eead749618c5736a81f6e9c133",
+    "benchmarks/usable_agents.py": "7445730f65cc2324017eb7961e6ac294e6f22e721951eb15c7a58acf5187c545",
+    "benchmarks/colony_suite.py": "898c39665f820edf2c2679bffcc69f26f2f0c366475c73a2c09a83e1bee59db7",
+    "benchmarks/expanded_suite.py": "4c45f5f09337fb1ba36fe9fa2be9903f4964a7bf7a136bc4f90f618a1f877782",
+    "benchmarks/expanded_static.py": "3ecab05f3e22d99d4adba40d002914d50b5216e6a780a8d4ab13c5a2c3980a8e",
+    "benchmarks/expanded_sql.py": "af5a13082e1a56ffbbd0606a6e050cde28e2053f60d2396c3dd54f7ece17477f",
+    "benchmarks/further_suite.py": "ed51184e75516122d6fbbe442c8a06c25a3f62e0e0555c073f230b673ff7da92",
+    "benchmarks/cross_domain.py": "2973891aea81f3cefbe0336a1d59602b02978244042b98e18faad87b6709180e",
+    "benchmarks/dec05_suite.py": "b7fa0c5f5200e6502c0e4be4f10ea45b3865704eadedb2e585d1338a8359a058",
+    "benchmarks/dec05_swe_grade.py": "2c1c38011a62fb737bb7044e71c5313d499d78fb0dcfdfae87b6bf031018e244"
+  },
+  "panels": {
+    "development": {
+      "expanded-dabench-70": {
+        "benchmark": "infiagent-dabench",
+        "task_id": 70,
+        "revision": "3d6c4a70198e0a41fadf539f5b43c88b8c1a2d9c",
+        "instruction_sha256": "04945097357fa65610c6f0763acfc0d0fb3c502b54925aec0c16bea4188dffbb",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-dabench-77": {
+        "benchmark": "infiagent-dabench",
+        "task_id": 77,
+        "revision": "3d6c4a70198e0a41fadf539f5b43c88b8c1a2d9c",
+        "instruction_sha256": "5598ad006c1e100aefc0d0e47d82671060d98b4b0f24de2baff2904d4d46bfff",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-dabench-109": {
+        "benchmark": "infiagent-dabench",
+        "task_id": 109,
+        "revision": "3d6c4a70198e0a41fadf539f5b43c88b8c1a2d9c",
+        "instruction_sha256": "f7a76b773f0da0f8ee7bdb71ff18b798254a13cc0430266bc1c32dd0dc5b8427",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-dabench-118": {
+        "benchmark": "infiagent-dabench",
+        "task_id": 118,
+        "revision": "3d6c4a70198e0a41fadf539f5b43c88b8c1a2d9c",
+        "instruction_sha256": "ec37aea34bdae27a557a78dea9647cad3a08c93da603eccd2f767c86896d6631",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-dabench-142": {
+        "benchmark": "infiagent-dabench",
+        "task_id": 142,
+        "revision": "3d6c4a70198e0a41fadf539f5b43c88b8c1a2d9c",
+        "instruction_sha256": "bb6196f735c3affe60ccfa1b5ed96b1f40ed0296239a91ab7b486262fb3c0cb6",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-dabench-177": {
+        "benchmark": "infiagent-dabench",
+        "task_id": 177,
+        "revision": "3d6c4a70198e0a41fadf539f5b43c88b8c1a2d9c",
+        "instruction_sha256": "0b5e4ea00a5e401c78fff7fa24b1cc11661cc0c26c379d2675ae9cb730029a60",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-bigcode-108": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/108",
+        "revision": "v0.1.4",
+        "instruction_sha256": "8fc2b579bbad9d90db10e74c81ae4bf9a06328a5dfefc407862527233527b3f9",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-bigcode-302": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/302",
+        "revision": "v0.1.4",
+        "instruction_sha256": "e2150997c21b4c46eeb752df73b68ccbcd2797658e1fef5b0a245f528b5695b2",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-bigcode-486": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/486",
+        "revision": "v0.1.4",
+        "instruction_sha256": "d778c5538ce776944c1e7099a24c6a5151c6650182dfbf3145f9a0bb643a8b52",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-bigcode-618": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/618",
+        "revision": "v0.1.4",
+        "instruction_sha256": "2c7b3e14fb6122effe852f54b1f821ddc64ab49b4bdd26271e2594f18e216e9f",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-bigcode-897": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/897",
+        "revision": "v0.1.4",
+        "instruction_sha256": "8a806e9977294dc169e884e0f3bcde06d2aaaf9880a81738f57904ed637521ad",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-bigcode-1013": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/1013",
+        "revision": "v0.1.4",
+        "instruction_sha256": "73c422f14ee994f38c64dca18414ef8e72fde3acc63a71a1ee49e6b66b100613",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "bird-333": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 333,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "4dbf8f381042799a293d9ab74b61417b20adb3a861259a12491a21c45859c1a3",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "bird-334": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 334,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "f12f1f5164cfc2d908dd642c98e7f344b859d7e154e8d19b8eec40373a25b407",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "bird-295": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 295,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "856576d74ceb87b65d1e35ac2bfe3906e13c315f9210b9b98348e317a5736c44",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "bird-298": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 298,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "08d6d49984e075f461ec2afa2ca3b1fcbb6d58d09d9dc8527de8dc7b1574ce05",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "bird-469": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 469,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "663e5c2a28553be8bf6704ec0c4745c630425e1b8a023e0448a7a1fd4e2a1a56",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "bird-470": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 470,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "083e63d97eb25056f3d4230a7730d9fc7b5fa8422f9f980580b84b13c72ceb4b",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-alfworld-1": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205246_776817/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-alfworld-2": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-alfworld-3": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120554_888709/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-alfworld-4": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-alfworld-5": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_174807_646433/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "expanded-alfworld-6": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_012027_782483/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "scienceworld-use-thermometer-270": {
+        "benchmark": "scienceworld",
+        "task_id": "use-thermometer/270",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "fa7770c2148a724073737a7c04d05fc9e48b2bb3b0b93214771f18d81e5bc3db",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      },
+      "scienceworld-power-component-10": {
+        "benchmark": "scienceworld",
+        "task_id": "power-component/10",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "5268d38bced5126367a8746b6da0243ea23ce030021364e8f3d931302592b7ae",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      },
+      "scienceworld-test-conductivity-450": {
+        "benchmark": "scienceworld",
+        "task_id": "test-conductivity/450",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "6361129aa9ab9a61fd12e40b3e20e26dfbbf1dbd0580ecdf5a508c6564d36e21",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      },
+      "scienceworld-chemistry-mix-paint-secondary-color-18": {
+        "benchmark": "scienceworld",
+        "task_id": "chemistry-mix-paint-secondary-color/18",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "1d49f741cb566c3c3cde97a6fa68205c4c325a837ad57a3430747855ca74e7ff",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      },
+      "scienceworld-grow-plant-62": {
+        "benchmark": "scienceworld",
+        "task_id": "grow-plant/62",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "36a0180cff21e5eca2dd9ae4e361ddb56477a8a09fa598a6cec7399ec92bbad0",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      },
+      "scienceworld-mendelian-genetics-known-plant-60": {
+        "benchmark": "scienceworld",
+        "task_id": "mendelian-genetics-known-plant/60",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "ed6e889e7746f01f066ed271ab10081edd96aa80421d7546e17d4e232e21d7bb",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      },
+      "appworld-0d8a4ee_1": {
+        "benchmark": "appworld",
+        "task_id": "0d8a4ee_1",
+        "revision": "0.1.3.post1/data-0.1.0",
+        "instruction_sha256": "29c648e2eab378b9d61f04826528972d06aa2991f9d07dcc5a05c6181dd1c786",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:9a545c01c950233dfafe003fb262f137e0ebd74dd8cbe7c62c45bd63e38b03bd"
+      },
+      "appworld-23cf851_1": {
+        "benchmark": "appworld",
+        "task_id": "23cf851_1",
+        "revision": "0.1.3.post1/data-0.1.0",
+        "instruction_sha256": "4943b1ca339cf41fe6ca028a305944136ed5228d71543536c5a0114ee0d588a6",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:9a545c01c950233dfafe003fb262f137e0ebd74dd8cbe7c62c45bd63e38b03bd"
+      },
+      "appworld-37a8675_1": {
+        "benchmark": "appworld",
+        "task_id": "37a8675_1",
+        "revision": "0.1.3.post1/data-0.1.0",
+        "instruction_sha256": "8c28201b06010983c339be2d5eb19bbe98c007f622205e6d27e9f62db58c937e",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:9a545c01c950233dfafe003fb262f137e0ebd74dd8cbe7c62c45bd63e38b03bd"
+      },
+      "appworld-383cbac_1": {
+        "benchmark": "appworld",
+        "task_id": "383cbac_1",
+        "revision": "0.1.3.post1/data-0.1.0",
+        "instruction_sha256": "ee571bb8f79f4c20437d8789087f2a6c0d38d4908c7d1f0476e2899c102256d5",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:9a545c01c950233dfafe003fb262f137e0ebd74dd8cbe7c62c45bd63e38b03bd"
+      },
+      "appworld-396c5a2_1": {
+        "benchmark": "appworld",
+        "task_id": "396c5a2_1",
+        "revision": "0.1.3.post1/data-0.1.0",
+        "instruction_sha256": "6c9cef00a0d085fe7261ead0c61ea905ffc7c2e967264d69a6cce4ad44da3473",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:9a545c01c950233dfafe003fb262f137e0ebd74dd8cbe7c62c45bd63e38b03bd"
+      },
+      "appworld-3ab5b8b_1": {
+        "benchmark": "appworld",
+        "task_id": "3ab5b8b_1",
+        "revision": "0.1.3.post1/data-0.1.0",
+        "instruction_sha256": "76db839cb9bd7ed6a72afc48b4f318ce644445dd6f52bedde276440aeac06a37",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:9a545c01c950233dfafe003fb262f137e0ebd74dd8cbe7c62c45bd63e38b03bd"
+      },
+      "swe-multilingual-jqlang__jq-2839": {
+        "benchmark": "swe-bench-multilingual",
+        "task_id": "jqlang__jq-2839",
+        "revision": "846e647b9f33c0b51b739d005d13d85493c9af09",
+        "instruction_sha256": "6f31c3542206a73cfe0dadfc31ccf094b3cc568267bf90e191f6cf334f36fb2b",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:c515ce90978786b829d86252569fb1709193c076f113dcfbbcaa0c29619ef2ed",
+        "backend_image_id": null
+      },
+      "swe-multilingual-fmtlib__fmt-3272": {
+        "benchmark": "swe-bench-multilingual",
+        "task_id": "fmtlib__fmt-3272",
+        "revision": "846e647b9f33c0b51b739d005d13d85493c9af09",
+        "instruction_sha256": "cd165d68b3eb8d7e58eb75a01275a57f75b4b97a6b30463be7b8cefe1ffec37a",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:21d2d6f643656f0c923a177fe0413f5ae1c9a21096689853d4dc634297e6b50b",
+        "backend_image_id": null
+      },
+      "swe-multilingual-caddyserver__caddy-5870": {
+        "benchmark": "swe-bench-multilingual",
+        "task_id": "caddyserver__caddy-5870",
+        "revision": "846e647b9f33c0b51b739d005d13d85493c9af09",
+        "instruction_sha256": "02a35d9f4a3d38a9451cd18ad33bdbb4cb805569550896ef17d3d067baa56ecd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:7b9cb65eafddb5b53ee4fc0ec69e9a20bf71b7a1fdb9a8cb8ee4f44284f84411",
+        "backend_image_id": null
+      },
+      "swe-multilingual-javaparser__javaparser-4561": {
+        "benchmark": "swe-bench-multilingual",
+        "task_id": "javaparser__javaparser-4561",
+        "revision": "846e647b9f33c0b51b739d005d13d85493c9af09",
+        "instruction_sha256": "a4cbb9e83d97cae03da2fbab21b8f96cc1241d7d1942dd07c71a01e86eaee326",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b3d7a9784c7b781c8471d800b389e2046133345c12f248f7ae2dfd19ed035109",
+        "backend_image_id": null
+      },
+      "swe-multilingual-burntsushi__ripgrep-2209": {
+        "benchmark": "swe-bench-multilingual",
+        "task_id": "burntsushi__ripgrep-2209",
+        "revision": "846e647b9f33c0b51b739d005d13d85493c9af09",
+        "instruction_sha256": "8d19642fa89baef1dc4164f348137b127b8bd16de7d028c3e9f857dec78dee6a",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:17f696be80bf6a7a3632de84fa598e9f78484fa353cd3b2da6bca557ae5dc3c7",
+        "backend_image_id": null
+      },
+      "swe-multilingual-laravel__framework-52684": {
+        "benchmark": "swe-bench-multilingual",
+        "task_id": "laravel__framework-52684",
+        "revision": "846e647b9f33c0b51b739d005d13d85493c9af09",
+        "instruction_sha256": "3d4d5733f1f71bb1166a6774240f78accdea179775991ff8d1970abc5496c528",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:d22f6b7f0fcd61453ce1ff154209de53e52ccfec8aae29422285c2a873c08317",
+        "backend_image_id": null
+      }
+    },
+    "holdout": {
+      "holdout-bigcode-985": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/985",
+        "revision": "v0.1.4",
+        "instruction_sha256": "ee8f576f5e05030e47c0ebfa5d966a583b5db77e71be1651b9d9f06fd0842747",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bigcode-916": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/916",
+        "revision": "v0.1.4",
+        "instruction_sha256": "3ab2649cfb0a3ef06d41a77a521721833efdef1bafff02edf13604ef9d65c9c4",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bigcode-184": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/184",
+        "revision": "v0.1.4",
+        "instruction_sha256": "c9afd45253681b894ebe5465516ad2f9ba966fcc4997c8744b79c96946c0b316",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bigcode-454": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/454",
+        "revision": "v0.1.4",
+        "instruction_sha256": "bbe3b13c897a470b18f7dc81db6f9be54b3e5568c56e2e4fed80d2f0cf5df3f7",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bigcode-854": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/854",
+        "revision": "v0.1.4",
+        "instruction_sha256": "cbd4fe479f276d21aa25f9c6a4c20ccc1763f9aac8d9289a6c6a2a35ab2f1888",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bigcode-93": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/93",
+        "revision": "v0.1.4",
+        "instruction_sha256": "01bd899f5fd34e51e453771ffd33e05f674128f09a3f4120a1043fec7a88d65e",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bigcode-346": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/346",
+        "revision": "v0.1.4",
+        "instruction_sha256": "0c123d8475a901290fdf3ebe96ffd9626fd7ef9ffc306234ce4909db2eab0f32",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bigcode-139": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/139",
+        "revision": "v0.1.4",
+        "instruction_sha256": "7b5f70d6724f45aae0a224848596158d5fb448e4491c410ce6a55f9b11fb9dac",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bigcode-988": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/988",
+        "revision": "v0.1.4",
+        "instruction_sha256": "e910a42e71fc06a2ca19e4a2b614cff98097b30fa29e70dc8be032d8f32919c7",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bigcode-914": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/914",
+        "revision": "v0.1.4",
+        "instruction_sha256": "3b3e36c03e1f55b702242e036f7826d9e7f499cc28ac19fc745b8ea23e681fd7",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bigcode-124": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/124",
+        "revision": "v0.1.4",
+        "instruction_sha256": "20161c24de9878562ad0996bc1cac0e88d6bf25faa127048e460dd364a9e1acc",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bigcode-720": {
+        "benchmark": "bigcodebench-hard",
+        "task_id": "BigCodeBench/720",
+        "revision": "v0.1.4",
+        "instruction_sha256": "24ae6fb7f2609f34dd48a920edfa4eaa604ee2ad9172415309853bf6018ecaa4",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-304": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 304,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "72fdacef29326e8d8f9ace6bcd5c6a5ccffd2faee33bee3fe9fe726feea354dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-313": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 313,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "589fe160d5342b384ed56ac42e13afcf45e656c54246f0d9e090d8bd19442c8d",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-312": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 312,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "a93d9a6a3848868f52bc4c33d94ecdac78d4075e6f598b05b3781763cf008d5d",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-318": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 318,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "aa6b3e2f3eb0b25d18237f12de40945dba7f0e599bfdbf028c2498c1598b8ede",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-376": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 376,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "7fedee0503cd22547077567b00c9186d877a5f542ccacb1558946ff899c600c4",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-367": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 367,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "ef4edaf204208fb1f62e87969f8f9146b0f5c4e7e360b1d9c13c5391dafd7d9a",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-362": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 362,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "cef648a49077dcc8f99ce76ff600f41281878102f42bd7e7df9ec87425ab7dce",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-379": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 379,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "05689060b46487eb04ab465b0b9945e0e4d2d3860759b7cac8067064b1ff8711",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-487": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 487,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "13b3c9be40a374d185910b8e40f29c47bf9491065c53383291f20472c39edc69",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-471": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 471,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "99c9da004c020f71cc6811678759524911d421a5748c574be41087efcd621357",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-481": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 481,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "761196257bea768db99ec5f50315300735d49463c8d0a4c0a7757490f5ac087d",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-bird-480": {
+        "benchmark": "bird-sql-mini-dev",
+        "task_id": 480,
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "instruction_sha256": "3491171688069d7c40560cf426606d56ba3aa9474d578467c89576b542d18301",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-11756b3e257e": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_and_place_simple-Mug-None-Desk-308/trial_T20190909_210238_431966/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-1cb43d9ad82a": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_and_place_simple-SaltShaker-None-Drawer-10/trial_T20190909_021728_339782/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-1a82adc40ce8": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/look_at_obj_in_light-Bowl-None-DeskLamp-308/trial_T20190907_133935_066606/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-204a5ff41024": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220656_510400/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-058464bb148a": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120632_691361/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-29782725abf1": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214926_337906/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-118a37c7f5b5": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225359_617900/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-17d90fd85f35": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083507_594820/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-03e822006862": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102608_318800/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-0d5fe154dd00": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121559_082363/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-03ab1485403a": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-alfworld-06b4163a61be": {
+        "benchmark": "alfworld",
+        "task_id": "json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064053_839817/game.tw-pddl",
+        "revision": "0.4.2",
+        "instruction_sha256": "76a548d988c99d9a32021449646723bff569041a5b467e098334779368eac7dd",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": null
+      },
+      "holdout-science-use-thermometer-271": {
+        "benchmark": "scienceworld",
+        "task_id": "use-thermometer/271",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "3c7a805db1873757fedabe9f7c6b131faf9e04586bb911984f93f4cdd35969ee",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      },
+      "holdout-science-power-component-11": {
+        "benchmark": "scienceworld",
+        "task_id": "power-component/11",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "5268d38bced5126367a8746b6da0243ea23ce030021364e8f3d931302592b7ae",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      },
+      "holdout-science-test-conductivity-451": {
+        "benchmark": "scienceworld",
+        "task_id": "test-conductivity/451",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "829b5b72d98cadad827ca1aa0786e83fda897a2603d77ec9392935783fed2874",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      },
+      "holdout-science-chemistry-mix-paint-secondary-color-19": {
+        "benchmark": "scienceworld",
+        "task_id": "chemistry-mix-paint-secondary-color/19",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "1d49f741cb566c3c3cde97a6fa68205c4c325a837ad57a3430747855ca74e7ff",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      },
+      "holdout-science-grow-plant-63": {
+        "benchmark": "scienceworld",
+        "task_id": "grow-plant/63",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "eae99a6bf487b504a50f2a1e020ebe12baa546258f515cf7486cdac0f39b4ad2",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      },
+      "holdout-science-mendelian-genetics-known-plant-61": {
+        "benchmark": "scienceworld",
+        "task_id": "mendelian-genetics-known-plant/61",
+        "revision": "e8216d6044e8e39be9fcb185e3b2dfb602584b52",
+        "instruction_sha256": "b42554bf5b04d82cf434ba46d67d6081597e06e40a83708812bca527fb6107e5",
+        "system_sha256": "601f95796e8d0b8ae2039f2e01e8254e96b839b6bd7d1c97ae30d4ee3446204c",
+        "image_id": "sha256:b1c2cf4d4b83bff0335b07d3d3633b5f6d87a6fd5eeb33b6d3640f3a2a72df75",
+        "backend_image_id": "sha256:c88e655b5d56d7ce11992948ccf49ff57124fef9fb9ef0035e3dbb3a918a3786"
+      }
+    }
+  },
+  "order": {
+    "development-1": [
+      [
+        [
+          "legacy",
+          "scienceworld-use-thermometer-270"
+        ],
+        [
+          "solo",
+          "scienceworld-power-component-10"
+        ],
+        [
+          "checks",
+          "scienceworld-grow-plant-62"
+        ],
+        [
+          "notes",
+          "scienceworld-mendelian-genetics-known-plant-60"
+        ],
+        [
+          "traces",
+          "scienceworld-chemistry-mix-paint-secondary-color-18"
+        ],
+        [
+          "adaptive",
+          "scienceworld-test-conductivity-450"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "scienceworld-use-thermometer-270"
+        ],
+        [
+          "checks",
+          "scienceworld-power-component-10"
+        ],
+        [
+          "notes",
+          "scienceworld-grow-plant-62"
+        ],
+        [
+          "traces",
+          "scienceworld-mendelian-genetics-known-plant-60"
+        ],
+        [
+          "adaptive",
+          "scienceworld-chemistry-mix-paint-secondary-color-18"
+        ],
+        [
+          "legacy",
+          "scienceworld-test-conductivity-450"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "scienceworld-use-thermometer-270"
+        ],
+        [
+          "notes",
+          "scienceworld-power-component-10"
+        ],
+        [
+          "traces",
+          "scienceworld-grow-plant-62"
+        ],
+        [
+          "adaptive",
+          "scienceworld-mendelian-genetics-known-plant-60"
+        ],
+        [
+          "legacy",
+          "scienceworld-chemistry-mix-paint-secondary-color-18"
+        ],
+        [
+          "solo",
+          "scienceworld-test-conductivity-450"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "scienceworld-use-thermometer-270"
+        ],
+        [
+          "traces",
+          "scienceworld-power-component-10"
+        ],
+        [
+          "adaptive",
+          "scienceworld-grow-plant-62"
+        ],
+        [
+          "legacy",
+          "scienceworld-mendelian-genetics-known-plant-60"
+        ],
+        [
+          "solo",
+          "scienceworld-chemistry-mix-paint-secondary-color-18"
+        ],
+        [
+          "checks",
+          "scienceworld-test-conductivity-450"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "scienceworld-use-thermometer-270"
+        ],
+        [
+          "adaptive",
+          "scienceworld-power-component-10"
+        ],
+        [
+          "legacy",
+          "scienceworld-grow-plant-62"
+        ],
+        [
+          "solo",
+          "scienceworld-mendelian-genetics-known-plant-60"
+        ],
+        [
+          "checks",
+          "scienceworld-chemistry-mix-paint-secondary-color-18"
+        ],
+        [
+          "notes",
+          "scienceworld-test-conductivity-450"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "scienceworld-use-thermometer-270"
+        ],
+        [
+          "legacy",
+          "scienceworld-power-component-10"
+        ],
+        [
+          "solo",
+          "scienceworld-grow-plant-62"
+        ],
+        [
+          "checks",
+          "scienceworld-mendelian-genetics-known-plant-60"
+        ],
+        [
+          "notes",
+          "scienceworld-chemistry-mix-paint-secondary-color-18"
+        ],
+        [
+          "traces",
+          "scienceworld-test-conductivity-450"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "appworld-396c5a2_1"
+        ],
+        [
+          "solo",
+          "appworld-23cf851_1"
+        ],
+        [
+          "checks",
+          "appworld-0d8a4ee_1"
+        ],
+        [
+          "notes",
+          "appworld-37a8675_1"
+        ],
+        [
+          "traces",
+          "appworld-3ab5b8b_1"
+        ],
+        [
+          "adaptive",
+          "appworld-383cbac_1"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "appworld-396c5a2_1"
+        ],
+        [
+          "checks",
+          "appworld-23cf851_1"
+        ],
+        [
+          "notes",
+          "appworld-0d8a4ee_1"
+        ],
+        [
+          "traces",
+          "appworld-37a8675_1"
+        ],
+        [
+          "adaptive",
+          "appworld-3ab5b8b_1"
+        ],
+        [
+          "legacy",
+          "appworld-383cbac_1"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "appworld-396c5a2_1"
+        ],
+        [
+          "notes",
+          "appworld-23cf851_1"
+        ],
+        [
+          "traces",
+          "appworld-0d8a4ee_1"
+        ],
+        [
+          "adaptive",
+          "appworld-37a8675_1"
+        ],
+        [
+          "legacy",
+          "appworld-3ab5b8b_1"
+        ],
+        [
+          "solo",
+          "appworld-383cbac_1"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "appworld-396c5a2_1"
+        ],
+        [
+          "traces",
+          "appworld-23cf851_1"
+        ],
+        [
+          "adaptive",
+          "appworld-0d8a4ee_1"
+        ],
+        [
+          "legacy",
+          "appworld-37a8675_1"
+        ],
+        [
+          "solo",
+          "appworld-3ab5b8b_1"
+        ],
+        [
+          "checks",
+          "appworld-383cbac_1"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "appworld-396c5a2_1"
+        ],
+        [
+          "adaptive",
+          "appworld-23cf851_1"
+        ],
+        [
+          "legacy",
+          "appworld-0d8a4ee_1"
+        ],
+        [
+          "solo",
+          "appworld-37a8675_1"
+        ],
+        [
+          "checks",
+          "appworld-3ab5b8b_1"
+        ],
+        [
+          "notes",
+          "appworld-383cbac_1"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "appworld-396c5a2_1"
+        ],
+        [
+          "legacy",
+          "appworld-23cf851_1"
+        ],
+        [
+          "solo",
+          "appworld-0d8a4ee_1"
+        ],
+        [
+          "checks",
+          "appworld-37a8675_1"
+        ],
+        [
+          "notes",
+          "appworld-3ab5b8b_1"
+        ],
+        [
+          "traces",
+          "appworld-383cbac_1"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "expanded-dabench-118"
+        ],
+        [
+          "solo",
+          "expanded-dabench-70"
+        ],
+        [
+          "checks",
+          "expanded-dabench-77"
+        ],
+        [
+          "notes",
+          "expanded-dabench-177"
+        ],
+        [
+          "traces",
+          "expanded-dabench-142"
+        ],
+        [
+          "adaptive",
+          "expanded-dabench-109"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "expanded-dabench-118"
+        ],
+        [
+          "checks",
+          "expanded-dabench-70"
+        ],
+        [
+          "notes",
+          "expanded-dabench-77"
+        ],
+        [
+          "traces",
+          "expanded-dabench-177"
+        ],
+        [
+          "adaptive",
+          "expanded-dabench-142"
+        ],
+        [
+          "legacy",
+          "expanded-dabench-109"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "expanded-dabench-118"
+        ],
+        [
+          "notes",
+          "expanded-dabench-70"
+        ],
+        [
+          "traces",
+          "expanded-dabench-77"
+        ],
+        [
+          "adaptive",
+          "expanded-dabench-177"
+        ],
+        [
+          "legacy",
+          "expanded-dabench-142"
+        ],
+        [
+          "solo",
+          "expanded-dabench-109"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "expanded-dabench-118"
+        ],
+        [
+          "traces",
+          "expanded-dabench-70"
+        ],
+        [
+          "adaptive",
+          "expanded-dabench-77"
+        ],
+        [
+          "legacy",
+          "expanded-dabench-177"
+        ],
+        [
+          "solo",
+          "expanded-dabench-142"
+        ],
+        [
+          "checks",
+          "expanded-dabench-109"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "expanded-dabench-118"
+        ],
+        [
+          "adaptive",
+          "expanded-dabench-70"
+        ],
+        [
+          "legacy",
+          "expanded-dabench-77"
+        ],
+        [
+          "solo",
+          "expanded-dabench-177"
+        ],
+        [
+          "checks",
+          "expanded-dabench-142"
+        ],
+        [
+          "notes",
+          "expanded-dabench-109"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "expanded-dabench-118"
+        ],
+        [
+          "legacy",
+          "expanded-dabench-70"
+        ],
+        [
+          "solo",
+          "expanded-dabench-77"
+        ],
+        [
+          "checks",
+          "expanded-dabench-177"
+        ],
+        [
+          "notes",
+          "expanded-dabench-142"
+        ],
+        [
+          "traces",
+          "expanded-dabench-109"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "bird-333"
+        ],
+        [
+          "solo",
+          "bird-470"
+        ],
+        [
+          "checks",
+          "bird-469"
+        ],
+        [
+          "notes",
+          "bird-295"
+        ],
+        [
+          "traces",
+          "bird-298"
+        ],
+        [
+          "adaptive",
+          "bird-334"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "bird-333"
+        ],
+        [
+          "checks",
+          "bird-470"
+        ],
+        [
+          "notes",
+          "bird-469"
+        ],
+        [
+          "traces",
+          "bird-295"
+        ],
+        [
+          "adaptive",
+          "bird-298"
+        ],
+        [
+          "legacy",
+          "bird-334"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "bird-333"
+        ],
+        [
+          "notes",
+          "bird-470"
+        ],
+        [
+          "traces",
+          "bird-469"
+        ],
+        [
+          "adaptive",
+          "bird-295"
+        ],
+        [
+          "legacy",
+          "bird-298"
+        ],
+        [
+          "solo",
+          "bird-334"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "bird-333"
+        ],
+        [
+          "traces",
+          "bird-470"
+        ],
+        [
+          "adaptive",
+          "bird-469"
+        ],
+        [
+          "legacy",
+          "bird-295"
+        ],
+        [
+          "solo",
+          "bird-298"
+        ],
+        [
+          "checks",
+          "bird-334"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "bird-333"
+        ],
+        [
+          "adaptive",
+          "bird-470"
+        ],
+        [
+          "legacy",
+          "bird-469"
+        ],
+        [
+          "solo",
+          "bird-295"
+        ],
+        [
+          "checks",
+          "bird-298"
+        ],
+        [
+          "notes",
+          "bird-334"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "bird-333"
+        ],
+        [
+          "legacy",
+          "bird-470"
+        ],
+        [
+          "solo",
+          "bird-469"
+        ],
+        [
+          "checks",
+          "bird-295"
+        ],
+        [
+          "notes",
+          "bird-298"
+        ],
+        [
+          "traces",
+          "bird-334"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "expanded-alfworld-6"
+        ],
+        [
+          "solo",
+          "expanded-alfworld-4"
+        ],
+        [
+          "checks",
+          "expanded-alfworld-1"
+        ],
+        [
+          "notes",
+          "expanded-alfworld-5"
+        ],
+        [
+          "traces",
+          "expanded-alfworld-3"
+        ],
+        [
+          "adaptive",
+          "expanded-alfworld-2"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "expanded-alfworld-6"
+        ],
+        [
+          "checks",
+          "expanded-alfworld-4"
+        ],
+        [
+          "notes",
+          "expanded-alfworld-1"
+        ],
+        [
+          "traces",
+          "expanded-alfworld-5"
+        ],
+        [
+          "adaptive",
+          "expanded-alfworld-3"
+        ],
+        [
+          "legacy",
+          "expanded-alfworld-2"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "expanded-alfworld-6"
+        ],
+        [
+          "notes",
+          "expanded-alfworld-4"
+        ],
+        [
+          "traces",
+          "expanded-alfworld-1"
+        ],
+        [
+          "adaptive",
+          "expanded-alfworld-5"
+        ],
+        [
+          "legacy",
+          "expanded-alfworld-3"
+        ],
+        [
+          "solo",
+          "expanded-alfworld-2"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "expanded-alfworld-6"
+        ],
+        [
+          "traces",
+          "expanded-alfworld-4"
+        ],
+        [
+          "adaptive",
+          "expanded-alfworld-1"
+        ],
+        [
+          "legacy",
+          "expanded-alfworld-5"
+        ],
+        [
+          "solo",
+          "expanded-alfworld-3"
+        ],
+        [
+          "checks",
+          "expanded-alfworld-2"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "expanded-alfworld-6"
+        ],
+        [
+          "adaptive",
+          "expanded-alfworld-4"
+        ],
+        [
+          "legacy",
+          "expanded-alfworld-1"
+        ],
+        [
+          "solo",
+          "expanded-alfworld-5"
+        ],
+        [
+          "checks",
+          "expanded-alfworld-3"
+        ],
+        [
+          "notes",
+          "expanded-alfworld-2"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "expanded-alfworld-6"
+        ],
+        [
+          "legacy",
+          "expanded-alfworld-4"
+        ],
+        [
+          "solo",
+          "expanded-alfworld-1"
+        ],
+        [
+          "checks",
+          "expanded-alfworld-5"
+        ],
+        [
+          "notes",
+          "expanded-alfworld-3"
+        ],
+        [
+          "traces",
+          "expanded-alfworld-2"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "expanded-bigcode-618"
+        ],
+        [
+          "solo",
+          "expanded-bigcode-302"
+        ],
+        [
+          "checks",
+          "expanded-bigcode-108"
+        ],
+        [
+          "notes",
+          "expanded-bigcode-486"
+        ],
+        [
+          "traces",
+          "expanded-bigcode-897"
+        ],
+        [
+          "adaptive",
+          "expanded-bigcode-1013"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "expanded-bigcode-618"
+        ],
+        [
+          "checks",
+          "expanded-bigcode-302"
+        ],
+        [
+          "notes",
+          "expanded-bigcode-108"
+        ],
+        [
+          "traces",
+          "expanded-bigcode-486"
+        ],
+        [
+          "adaptive",
+          "expanded-bigcode-897"
+        ],
+        [
+          "legacy",
+          "expanded-bigcode-1013"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "expanded-bigcode-618"
+        ],
+        [
+          "notes",
+          "expanded-bigcode-302"
+        ],
+        [
+          "traces",
+          "expanded-bigcode-108"
+        ],
+        [
+          "adaptive",
+          "expanded-bigcode-486"
+        ],
+        [
+          "legacy",
+          "expanded-bigcode-897"
+        ],
+        [
+          "solo",
+          "expanded-bigcode-1013"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "expanded-bigcode-618"
+        ],
+        [
+          "traces",
+          "expanded-bigcode-302"
+        ],
+        [
+          "adaptive",
+          "expanded-bigcode-108"
+        ],
+        [
+          "legacy",
+          "expanded-bigcode-486"
+        ],
+        [
+          "solo",
+          "expanded-bigcode-897"
+        ],
+        [
+          "checks",
+          "expanded-bigcode-1013"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "expanded-bigcode-618"
+        ],
+        [
+          "adaptive",
+          "expanded-bigcode-302"
+        ],
+        [
+          "legacy",
+          "expanded-bigcode-108"
+        ],
+        [
+          "solo",
+          "expanded-bigcode-486"
+        ],
+        [
+          "checks",
+          "expanded-bigcode-897"
+        ],
+        [
+          "notes",
+          "expanded-bigcode-1013"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "expanded-bigcode-618"
+        ],
+        [
+          "legacy",
+          "expanded-bigcode-302"
+        ],
+        [
+          "solo",
+          "expanded-bigcode-108"
+        ],
+        [
+          "checks",
+          "expanded-bigcode-486"
+        ],
+        [
+          "notes",
+          "expanded-bigcode-897"
+        ],
+        [
+          "traces",
+          "expanded-bigcode-1013"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "swe-multilingual-javaparser__javaparser-4561"
+        ],
+        [
+          "solo",
+          "swe-multilingual-caddyserver__caddy-5870"
+        ],
+        [
+          "checks",
+          "swe-multilingual-laravel__framework-52684"
+        ],
+        [
+          "notes",
+          "swe-multilingual-jqlang__jq-2839"
+        ],
+        [
+          "traces",
+          "swe-multilingual-burntsushi__ripgrep-2209"
+        ],
+        [
+          "adaptive",
+          "swe-multilingual-fmtlib__fmt-3272"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "swe-multilingual-javaparser__javaparser-4561"
+        ],
+        [
+          "checks",
+          "swe-multilingual-caddyserver__caddy-5870"
+        ],
+        [
+          "notes",
+          "swe-multilingual-laravel__framework-52684"
+        ],
+        [
+          "traces",
+          "swe-multilingual-jqlang__jq-2839"
+        ],
+        [
+          "adaptive",
+          "swe-multilingual-burntsushi__ripgrep-2209"
+        ],
+        [
+          "legacy",
+          "swe-multilingual-fmtlib__fmt-3272"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "swe-multilingual-javaparser__javaparser-4561"
+        ],
+        [
+          "notes",
+          "swe-multilingual-caddyserver__caddy-5870"
+        ],
+        [
+          "traces",
+          "swe-multilingual-laravel__framework-52684"
+        ],
+        [
+          "adaptive",
+          "swe-multilingual-jqlang__jq-2839"
+        ],
+        [
+          "legacy",
+          "swe-multilingual-burntsushi__ripgrep-2209"
+        ],
+        [
+          "solo",
+          "swe-multilingual-fmtlib__fmt-3272"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "swe-multilingual-javaparser__javaparser-4561"
+        ],
+        [
+          "traces",
+          "swe-multilingual-caddyserver__caddy-5870"
+        ],
+        [
+          "adaptive",
+          "swe-multilingual-laravel__framework-52684"
+        ],
+        [
+          "legacy",
+          "swe-multilingual-jqlang__jq-2839"
+        ],
+        [
+          "solo",
+          "swe-multilingual-burntsushi__ripgrep-2209"
+        ],
+        [
+          "checks",
+          "swe-multilingual-fmtlib__fmt-3272"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "swe-multilingual-javaparser__javaparser-4561"
+        ],
+        [
+          "adaptive",
+          "swe-multilingual-caddyserver__caddy-5870"
+        ],
+        [
+          "legacy",
+          "swe-multilingual-laravel__framework-52684"
+        ],
+        [
+          "solo",
+          "swe-multilingual-jqlang__jq-2839"
+        ],
+        [
+          "checks",
+          "swe-multilingual-burntsushi__ripgrep-2209"
+        ],
+        [
+          "notes",
+          "swe-multilingual-fmtlib__fmt-3272"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "swe-multilingual-javaparser__javaparser-4561"
+        ],
+        [
+          "legacy",
+          "swe-multilingual-caddyserver__caddy-5870"
+        ],
+        [
+          "solo",
+          "swe-multilingual-laravel__framework-52684"
+        ],
+        [
+          "checks",
+          "swe-multilingual-jqlang__jq-2839"
+        ],
+        [
+          "notes",
+          "swe-multilingual-burntsushi__ripgrep-2209"
+        ],
+        [
+          "traces",
+          "swe-multilingual-fmtlib__fmt-3272"
+        ]
+      ]
+    ],
+    "holdout-1": [
+      [
+        [
+          "legacy",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "solo",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "checks",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "notes",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "traces",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "adaptive",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "checks",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "notes",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "traces",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "adaptive",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "legacy",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "notes",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "traces",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "adaptive",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "legacy",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "solo",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "traces",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "adaptive",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "legacy",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "solo",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "checks",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "adaptive",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "legacy",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "solo",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "checks",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "notes",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "legacy",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "solo",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "checks",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "notes",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "traces",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-bird-471"
+        ],
+        [
+          "solo",
+          "holdout-bird-379"
+        ],
+        [
+          "checks",
+          "holdout-bird-487"
+        ],
+        [
+          "notes",
+          "holdout-bird-362"
+        ],
+        [
+          "traces",
+          "holdout-bird-480"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-bird-471"
+        ],
+        [
+          "checks",
+          "holdout-bird-379"
+        ],
+        [
+          "notes",
+          "holdout-bird-487"
+        ],
+        [
+          "traces",
+          "holdout-bird-362"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-480"
+        ],
+        [
+          "legacy",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-bird-471"
+        ],
+        [
+          "notes",
+          "holdout-bird-379"
+        ],
+        [
+          "traces",
+          "holdout-bird-487"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-362"
+        ],
+        [
+          "legacy",
+          "holdout-bird-480"
+        ],
+        [
+          "solo",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-bird-471"
+        ],
+        [
+          "traces",
+          "holdout-bird-379"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-487"
+        ],
+        [
+          "legacy",
+          "holdout-bird-362"
+        ],
+        [
+          "solo",
+          "holdout-bird-480"
+        ],
+        [
+          "checks",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-bird-471"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-379"
+        ],
+        [
+          "legacy",
+          "holdout-bird-487"
+        ],
+        [
+          "solo",
+          "holdout-bird-362"
+        ],
+        [
+          "checks",
+          "holdout-bird-480"
+        ],
+        [
+          "notes",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-bird-471"
+        ],
+        [
+          "legacy",
+          "holdout-bird-379"
+        ],
+        [
+          "solo",
+          "holdout-bird-487"
+        ],
+        [
+          "checks",
+          "holdout-bird-362"
+        ],
+        [
+          "notes",
+          "holdout-bird-480"
+        ],
+        [
+          "traces",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-bird-376"
+        ],
+        [
+          "solo",
+          "holdout-bird-367"
+        ],
+        [
+          "checks",
+          "holdout-bird-481"
+        ],
+        [
+          "notes",
+          "holdout-bird-318"
+        ],
+        [
+          "traces",
+          "holdout-bird-312"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-bird-376"
+        ],
+        [
+          "checks",
+          "holdout-bird-367"
+        ],
+        [
+          "notes",
+          "holdout-bird-481"
+        ],
+        [
+          "traces",
+          "holdout-bird-318"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-312"
+        ],
+        [
+          "legacy",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-bird-376"
+        ],
+        [
+          "notes",
+          "holdout-bird-367"
+        ],
+        [
+          "traces",
+          "holdout-bird-481"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-318"
+        ],
+        [
+          "legacy",
+          "holdout-bird-312"
+        ],
+        [
+          "solo",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-bird-376"
+        ],
+        [
+          "traces",
+          "holdout-bird-367"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-481"
+        ],
+        [
+          "legacy",
+          "holdout-bird-318"
+        ],
+        [
+          "solo",
+          "holdout-bird-312"
+        ],
+        [
+          "checks",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-bird-376"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-367"
+        ],
+        [
+          "legacy",
+          "holdout-bird-481"
+        ],
+        [
+          "solo",
+          "holdout-bird-318"
+        ],
+        [
+          "checks",
+          "holdout-bird-312"
+        ],
+        [
+          "notes",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-bird-376"
+        ],
+        [
+          "legacy",
+          "holdout-bird-367"
+        ],
+        [
+          "solo",
+          "holdout-bird-481"
+        ],
+        [
+          "checks",
+          "holdout-bird-318"
+        ],
+        [
+          "notes",
+          "holdout-bird-312"
+        ],
+        [
+          "traces",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-bigcode-985"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-988"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-854"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-720"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-139"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-bigcode-985"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-988"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-854"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-720"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-139"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-bigcode-985"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-988"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-854"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-720"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-139"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-bigcode-985"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-988"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-854"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-720"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-139"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-bigcode-985"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-988"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-854"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-720"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-139"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-bigcode-985"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-988"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-854"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-720"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-139"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-bigcode-914"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-346"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-916"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-93"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-124"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-454"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-bigcode-914"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-346"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-916"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-93"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-124"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-454"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-bigcode-914"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-346"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-916"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-93"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-124"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-454"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-bigcode-914"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-346"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-916"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-93"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-124"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-454"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-bigcode-914"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-346"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-916"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-93"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-124"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-454"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-bigcode-914"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-346"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-916"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-93"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-124"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-454"
+        ]
+      ]
+    ],
+    "holdout-2": [
+      [
+        [
+          "adaptive",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "legacy",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "solo",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "checks",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "notes",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "traces",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "adaptive",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "legacy",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "solo",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "checks",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "notes",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "traces",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "adaptive",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "legacy",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "solo",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "checks",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "notes",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "traces",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "adaptive",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "legacy",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "solo",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "checks",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "notes",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "traces",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "adaptive",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "legacy",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-science-grow-plant-63"
+        ],
+        [
+          "solo",
+          "holdout-science-test-conductivity-451"
+        ],
+        [
+          "checks",
+          "holdout-science-power-component-11"
+        ],
+        [
+          "notes",
+          "holdout-science-use-thermometer-271"
+        ],
+        [
+          "traces",
+          "holdout-science-mendelian-genetics-known-plant-61"
+        ],
+        [
+          "adaptive",
+          "holdout-science-chemistry-mix-paint-secondary-color-19"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-bird-471"
+        ],
+        [
+          "legacy",
+          "holdout-bird-379"
+        ],
+        [
+          "solo",
+          "holdout-bird-487"
+        ],
+        [
+          "checks",
+          "holdout-bird-362"
+        ],
+        [
+          "notes",
+          "holdout-bird-480"
+        ],
+        [
+          "traces",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-bird-471"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-379"
+        ],
+        [
+          "legacy",
+          "holdout-bird-487"
+        ],
+        [
+          "solo",
+          "holdout-bird-362"
+        ],
+        [
+          "checks",
+          "holdout-bird-480"
+        ],
+        [
+          "notes",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-bird-471"
+        ],
+        [
+          "traces",
+          "holdout-bird-379"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-487"
+        ],
+        [
+          "legacy",
+          "holdout-bird-362"
+        ],
+        [
+          "solo",
+          "holdout-bird-480"
+        ],
+        [
+          "checks",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-bird-471"
+        ],
+        [
+          "notes",
+          "holdout-bird-379"
+        ],
+        [
+          "traces",
+          "holdout-bird-487"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-362"
+        ],
+        [
+          "legacy",
+          "holdout-bird-480"
+        ],
+        [
+          "solo",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-bird-471"
+        ],
+        [
+          "checks",
+          "holdout-bird-379"
+        ],
+        [
+          "notes",
+          "holdout-bird-487"
+        ],
+        [
+          "traces",
+          "holdout-bird-362"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-480"
+        ],
+        [
+          "legacy",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-bird-471"
+        ],
+        [
+          "solo",
+          "holdout-bird-379"
+        ],
+        [
+          "checks",
+          "holdout-bird-487"
+        ],
+        [
+          "notes",
+          "holdout-bird-362"
+        ],
+        [
+          "traces",
+          "holdout-bird-480"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-313"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-bird-376"
+        ],
+        [
+          "legacy",
+          "holdout-bird-367"
+        ],
+        [
+          "solo",
+          "holdout-bird-481"
+        ],
+        [
+          "checks",
+          "holdout-bird-318"
+        ],
+        [
+          "notes",
+          "holdout-bird-312"
+        ],
+        [
+          "traces",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-bird-376"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-367"
+        ],
+        [
+          "legacy",
+          "holdout-bird-481"
+        ],
+        [
+          "solo",
+          "holdout-bird-318"
+        ],
+        [
+          "checks",
+          "holdout-bird-312"
+        ],
+        [
+          "notes",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-bird-376"
+        ],
+        [
+          "traces",
+          "holdout-bird-367"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-481"
+        ],
+        [
+          "legacy",
+          "holdout-bird-318"
+        ],
+        [
+          "solo",
+          "holdout-bird-312"
+        ],
+        [
+          "checks",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-bird-376"
+        ],
+        [
+          "notes",
+          "holdout-bird-367"
+        ],
+        [
+          "traces",
+          "holdout-bird-481"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-318"
+        ],
+        [
+          "legacy",
+          "holdout-bird-312"
+        ],
+        [
+          "solo",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-bird-376"
+        ],
+        [
+          "checks",
+          "holdout-bird-367"
+        ],
+        [
+          "notes",
+          "holdout-bird-481"
+        ],
+        [
+          "traces",
+          "holdout-bird-318"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-312"
+        ],
+        [
+          "legacy",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-bird-376"
+        ],
+        [
+          "solo",
+          "holdout-bird-367"
+        ],
+        [
+          "checks",
+          "holdout-bird-481"
+        ],
+        [
+          "notes",
+          "holdout-bird-318"
+        ],
+        [
+          "traces",
+          "holdout-bird-312"
+        ],
+        [
+          "adaptive",
+          "holdout-bird-304"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-alfworld-11756b3e257e"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-1cb43d9ad82a"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-0d5fe154dd00"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-204a5ff41024"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-03ab1485403a"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-118a37c7f5b5"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "legacy",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-alfworld-29782725abf1"
+        ],
+        [
+          "solo",
+          "holdout-alfworld-058464bb148a"
+        ],
+        [
+          "checks",
+          "holdout-alfworld-17d90fd85f35"
+        ],
+        [
+          "notes",
+          "holdout-alfworld-03e822006862"
+        ],
+        [
+          "traces",
+          "holdout-alfworld-1a82adc40ce8"
+        ],
+        [
+          "adaptive",
+          "holdout-alfworld-06b4163a61be"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-bigcode-985"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-988"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-854"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-720"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-139"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-bigcode-985"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-988"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-854"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-720"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-139"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-bigcode-985"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-988"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-854"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-720"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-139"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-bigcode-985"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-988"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-854"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-720"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-139"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-bigcode-985"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-988"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-854"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-720"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-139"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-bigcode-985"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-988"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-854"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-720"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-139"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-184"
+        ]
+      ],
+      [
+        [
+          "adaptive",
+          "holdout-bigcode-914"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-346"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-916"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-93"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-124"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-454"
+        ]
+      ],
+      [
+        [
+          "traces",
+          "holdout-bigcode-914"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-346"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-916"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-93"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-124"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-454"
+        ]
+      ],
+      [
+        [
+          "notes",
+          "holdout-bigcode-914"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-346"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-916"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-93"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-124"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-454"
+        ]
+      ],
+      [
+        [
+          "checks",
+          "holdout-bigcode-914"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-346"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-916"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-93"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-124"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-454"
+        ]
+      ],
+      [
+        [
+          "solo",
+          "holdout-bigcode-914"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-346"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-916"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-93"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-124"
+        ],
+        [
+          "legacy",
+          "holdout-bigcode-454"
+        ]
+      ],
+      [
+        [
+          "legacy",
+          "holdout-bigcode-914"
+        ],
+        [
+          "solo",
+          "holdout-bigcode-346"
+        ],
+        [
+          "checks",
+          "holdout-bigcode-916"
+        ],
+        [
+          "notes",
+          "holdout-bigcode-93"
+        ],
+        [
+          "traces",
+          "holdout-bigcode-124"
+        ],
+        [
+          "adaptive",
+          "holdout-bigcode-454"
+        ]
+      ]
+    ]
+  },
+  "reference_exclusions": {
+    "bigcode": [
+      "holdout-bigcode-409",
+      "holdout-bigcode-964",
+      "holdout-bigcode-501",
+      "holdout-bigcode-187"
+    ],
+    "bird": [],
+    "alfworld": [],
+    "science": []
+  },
+  "local_protocol_sha256": {
+    "development-1": "4eae61f7d8dd178af137292fec5454ae0eb79b371ee2b97dcf38003a62f2b85f",
+    "holdout-1": "26002ac63c19a06bc38d3714b512e727b8b81e9844d618a0f5ec8b4f54305794",
+    "holdout-2": "6c7414d5e8e6bf1793a026f2fed7d0fb43261537cc8cce8932b914853e6c68b8"
+  }
+}

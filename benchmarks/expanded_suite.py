@@ -57,8 +57,9 @@ def start(arm, name, *, oracle=False):
     return shared.start(arm, name, oracle=oracle, case=cases()[name])
 
 
-def grade(arm, name, *, oracle=False):
-    case = cases()[name]
+def grade(arm, name, *, oracle=False, case=None):
+    if case is None:
+        case = cases()[name]
     directory = OUTPUT / arm / name
     if case["benchmark"] == "alfworld":
         result = shared.grade(arm, name, case=case)

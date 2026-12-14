@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 from . import cross_domain, expanded_suite
+from .cross_domain import backend_api
 from .usable_agents import OUTPUT, ROOT, docker, execute, write_json
 
 INPUTS = ROOT / "runs/bench-inputs/further-eval"
@@ -18,18 +19,6 @@ APP_IMAGE = "antswarm-appworld:20261202"
 SCI_IMAGE = "antswarm-scienceworld:20261202"
 PUBLIC_VOLUME = "antswarm-appworld-public-probe-20261202"
 PRIVATE_VOLUME = "antswarm-appworld-reference-20261202"
-
-
-def backend_api(state, path, data=None, timeout=180):
-    body = b"" if data is None else json.dumps(data).encode()
-    script = ("import sys,json;from urllib.request import Request,urlopen;n=int(sys.argv[2]);body=sys.stdin.buffer.read(n) if n else b'';"
-              "r=Request('http://127.0.0.1:8090'+sys.argv[1],body or None,{'Content-Type':'application/json'});"
-              "response=urlopen(r,timeout=int(sys.argv[3]));print(response.read().decode())")
-    command = ["docker", "exec", *(["-i"] if body else []), state["backend"], "python", "-c", script,
-               path, str(len(body)), str(timeout)]
-    result = subprocess.run(command, input=body if body else None, capture_output=True,
-                            timeout=timeout + 10, check=True)
-    return json.loads(result.stdout)
 
 
 def cases():
@@ -87,8 +76,9 @@ def prepare():
     print("Prepared", len(catalog), "cases, including12 new tasks")
 
 
-def start(arm, name):
-    case = cases()[name]
+def start(arm, name, *, case=None):
+    if case is None:
+        case = cases()[name]
     if case["benchmark"] not in ("scienceworld", "appworld"):
         return cross_domain.start(arm, name, case=case)
     directory = OUTPUT / arm / name
@@ -128,7 +118,7 @@ def start(arm, name):
     docker("run", "-d", "--pull=never", "--name", container, "--network", network, "--label", "org.antswarm.eval=further",
            "--cpus=2", "--memory=3072m", "--entrypoint", "sleep", IMAGE, "infinity")
     visible = directory / "visible"
-    shutil.copytree(INPUTS / "visible" / name, visible)
+    shutil.copytree(case.get("visible_dir", INPUTS / "visible" / name), visible)
     write_json(visible / "environment.json", {"url": f"http://{backend}:8090"})
     write_json(directory / "initial-observation.json", initial)
     docker("cp", str(visible) + "/.", container + ":/app")
@@ -136,8 +126,9 @@ def start(arm, name):
     return state
 
 
-def grade(arm, name):
-    case = cases()[name]
+def grade(arm, name, *, case=None):
+    if case is None:
+        case = cases()[name]
     if name in expanded_suite.cases():
         return expanded_suite.grade(arm, name)
     if case["benchmark"] == "alfworld":

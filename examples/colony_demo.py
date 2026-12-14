@@ -33,19 +33,25 @@ class LeaderboardEnvironment:
 
 
 class MockColonyModel:
-    """Deterministic mock: reacts to claimed signals and cites observed evidence."""
+    """Read each new claim. Only the legacy demo spends a call writing a report."""
 
     def __init__(self):
         self.calls = 0
 
     def generate(self, messages, **kwargs):
         self.calls += 1
+        reports = any(t["function"]["name"] == "publish_evidence" for t in kwargs["tools"])
         last = messages[-1]
-        if last["role"] == "tool":
+        if last["role"] == "tool" and reports:
             result = json.loads(last["content"])
             name = "publish_evidence"
             args = {"summary": "The shared environment has changed; inspect its current public checks.",
                     "evidence_ids": [result["evidence_id"]]}
+        elif last["role"] == "tool":
+            artifacts = json.loads(json.loads(last["content"])["output"])
+            target = next((k for k in ("api", "docs", "leaderboard")
+                           if artifacts[k]["field"] != artifacts["schema"]["score_field"]), None)
+            name, args = ("terminal", {"command": "repair_" + target}) if target else ("finish", {})
         else:
             request = json.loads(last["content"])
             signal = request["claimed_work"]["signal"]
@@ -55,7 +61,8 @@ class MockColonyModel:
                 target = signal.removeprefix("check:").removesuffix("-field")
                 name, args = "terminal", {"command": "repair_" + target}
             else:
-                name, args = "finish", {"summary": "All three consumers match the current schema."}
+                name = "finish"
+                args = {"summary": "All three consumers match the current schema."} if reports else {}
         return Reply("", model="offline-mock", tool_calls=[{
             "id": f"mock-{self.calls}", "type": "function",
             "function": {"name": name, "arguments": json.dumps(args)},
@@ -66,14 +73,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--coordination", choices=("legacy", "traces", "adaptive"), default="traces")
     args = parser.parse_args()
     output = args.out or Path("runs") / ("colony-demo-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ"))
     environment = LeaderboardEnvironment()
     result = run_colony("Migrate the score field to points and update the API, documentation and leaderboard.",
                         MockColonyModel(), environment.execute, environment.check, output,
-                        workers=args.workers, max_calls=36, quantum=4)
+                        workers=args.workers, max_calls=36, quantum=4 if args.coordination == "legacy" else 1,
+                        coordination=args.coordination)
     print(json.dumps({"result": result, "artifacts": environment.artifacts, "logs": str(output.resolve())}, indent=2))
-    return 0 if result["status"] == "candidate_delivered" else 1
+    correct = (environment.artifacts["schema"]["score_field"] == "points"
+               and all(c["status"] == "pass" for c in environment.check()))
+    return 0 if result["status"] == "candidate_delivered" and correct else 1
 
 
 if __name__ == "__main__":
