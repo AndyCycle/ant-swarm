@@ -40,3 +40,5 @@ jobs:
           diff -u docs/evaluation/dependencies/summary.json runs/ci-dependencies/summary.json
           python -m benchmarks.audit_demand --metrics docs/evaluation/dependencies/demand.csv --out runs/ci-demand
           diff -u docs/evaluation/dependencies/demand-summary.json runs/ci-demand/demand-summary.json
+          python -m benchmarks.signal_stats --metrics docs/evaluation/signals/cases.csv --out runs/ci-signals
+          diff -u docs/evaluation/signals/summary.json runs/ci-signals/summary.json

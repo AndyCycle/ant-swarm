@@ -296,9 +296,19 @@ except BaseException:
     traceback.print_exc()
     report = dict(tests=expected, passed=0, failed=0, errors=expected, skipped=0, reward=0, status="candidate_import_error")
 else:
-    result = unittest.TextTestRunner(verbosity=2).run(suite)
-    report = dict(tests=result.testsRun, passed=result.testsRun-len(result.failures)-len(result.errors)-len(result.skipped),
-                  failed=len(result.failures), errors=len(result.errors), skipped=len(result.skipped),
+    class MethodResult(unittest.TextTestResult):
+        passed = 0
+        def addSuccess(self, test):
+            self.passed += 1
+            super().addSuccess(test)
+    result = unittest.TextTestRunner(verbosity=2, resultclass=MethodResult).run(suite)
+    # A method can fail and then also error during tearDown. Count each method once.
+    def methods(records):
+        return {getattr(test, 'test_case', test) for test, _ in records}
+    errors = methods(result.errors)
+    failed = methods(result.failures) - errors
+    report = dict(tests=result.testsRun, passed=result.passed, failed=len(failed), errors=len(errors),
+                  skipped=len(methods(result.skipped) - failed - errors),
                   reward=int(result.wasSuccessful() and result.testsRun == expected and expected > 0))
 open('/tmp/expanded-unittest-result.json', 'w').write(json.dumps(report))
 ''', encoding="utf-8")

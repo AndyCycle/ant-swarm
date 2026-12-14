@@ -239,3 +239,30 @@ print(report["calls"], report["stale"], report["rewrites"], report["input_bytes"
 使用 `demand` 时，`python -m ant_swarm logs 运行目录 --event demand` 会显示每次出现竞争时的选择依据。`waiting` 是每个可领取目标的下游计数，`selected` 是最终入选的目标。没有发生竞争时，不产生这类事件。实际领取顺序和轮次以 `claimed` 为准。
 
 `summary.json` 中，`stale` 是因版本过期而被拒绝的提交次数，`rewrites` 是对曾成功写入的目标再次成功写入的次数，正常的分步改进也计入其中。`input_bytes` 累加发送给模型的系统提示和请求正文 UTF-8 字节数，排除网络封装，不能当作计费 token。
+
+## 可执行检查交接
+
+单文件 Python 任务可以在 `run_colony(..., max_calls=34)` 交付后，把同一版题面和源码传给 `run_feedback`。检查会话只提交测试脚本。执行器先运行原有公开检查，再执行该脚本，两次都返回非零退出码才调用修复会话。修复者能看到题面、源码、测试以及第一次运行的退出码和输出。框架会对改动再检查一次。
+
+以下最小示例从一个已有初稿开始。需要登录 Codex CLI、安装 Docker，并预先准备本地镜像 `python:3.11-slim`。从仓库根目录运行，因为示例复用了评测目录的执行器。会产生一到两次真实模型调用。
+
+```python
+from functools import partial
+from ant_swarm.codex_model import CodexModel
+from ant_swarm.feedback import run_feedback
+from benchmarks.run_signal_feedback import execute
+
+check = partial(execute, image="python:3.11-slim",
+                checks=["python -m py_compile solution.py && python -m doctest solution.py"])
+result = run_feedback(
+    "Implement total(xs) as the sum of all integers in xs, including negatives.",
+    "def total(xs): return sum(abs(x) for x in xs)\n",
+    CodexModel(), check, remaining=2,
+)
+print(result["status"], result["calls"], result["source"])
+print(result["review"]["observations"])
+```
+
+接入时将 `remaining` 设为整题上限减去初稿实际请求数，把已注册的公开检查也加到 `checks`。预算不足两次会返回 `budget`，此时没有 `review`。检查没有连续失败返回 `no_trigger`，修复者保留初稿返回 `kept`，新代码复查失败返回 `rejected`，只有 `adopted` 会替换返回值里的源码。函数不写工作区，调用方决定如何保存 `result["source"]`，并可在本地记录 `review` 和 `repair`。这些记录含任务代码和工具输出，请勿公开。
+
+自定义 `execute(source, probe)` 应在干净、断网、限时且无凭据的隔离环境里处理不可信代码，返回 `{"exit": 整数, "output": 截断的输出}`。容器启动失败等基础设施错误应抛出异常。生成的测试本身也会出错，交付仍需独立验收。

@@ -55,6 +55,10 @@ flowchart LR
 | `Task` + `run()` | 版本化 JSON 产物与声明依赖 | 同轮模型请求并发，写回时拒绝旧版本提交 |
 | `run_colony()` | 同一任务环境、工具操作、共享证据 | worker 串行交接短工作段，共享公开检查与调用预算 |
 
+Python 单文件任务交付后，可以选用 [`run_feedback()`](docs/usage.md#可执行检查交接)。检查会话根据公开题面生成行为测试。环境在两份干净的初稿上运行测试，两次都失败才申请修复。接手者读取测试和执行结果，测试通过才采用新代码。该扩展需要从整题预算中预留两次请求，默认关闭。
+
+在 [GPT-6.1-Sol 的 23 题交接实验](docs/evaluation/signals/README.md)中，按连续失败触发修复的回放比每题修复少调用 13 次，token 减少 10.34%，交付代码相同。与直接交付初稿相比，整题通过数持平，额外检查增加了开销。
+
 ### 并行更新多个产物
 
 当任务能列出每个产物的输入时，`run(..., strategy="ready")` 会先等待上游修复，再开放下游领取。用 `Signal.reads` 指定 worker 要看的内容，用 `Signal.watches` 指定只需等待和核对版本的产物。两个独立目标可以同时动手。如果可领取的目标多于空位，`strategy="demand"` 会优先选择被更多待修复目标依赖的上游。参见[字段迁移示例](examples/field_dependencies.py)和[并发实验](docs/evaluation/dependencies/README.md)。

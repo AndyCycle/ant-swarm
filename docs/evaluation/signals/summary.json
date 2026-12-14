@@ -1,0 +1,208 @@
+{
+  "original": {
+    "n": 12,
+    "triggered": 4,
+    "triggered_solved": 2,
+    "triggered_reference_failed": 4,
+    "reference_failed": 11,
+    "arms": {
+      "initial": {
+        "solved": 3,
+        "passed": 38,
+        "tests": 74,
+        "calls": 40,
+        "tokens": 599905,
+        "inputs": 591788,
+        "signal_bytes": 0,
+        "seconds": 543.376,
+        "adopted": 0,
+        "rejected": 0
+      },
+      "blank": {
+        "solved": 3,
+        "passed": 38,
+        "tests": 74,
+        "calls": 64,
+        "tokens": 959521,
+        "inputs": 943729,
+        "signal_bytes": 24,
+        "seconds": 1149.644,
+        "adopted": 0,
+        "rejected": 0
+      },
+      "note": {
+        "solved": 3,
+        "passed": 38,
+        "tests": 74,
+        "calls": 64,
+        "tokens": 962600,
+        "inputs": 945348,
+        "signal_bytes": 3740,
+        "seconds": 1218.395,
+        "adopted": 4,
+        "rejected": 0
+      },
+      "evidence": {
+        "solved": 3,
+        "passed": 38,
+        "tests": 74,
+        "calls": 64,
+        "tokens": 968958,
+        "inputs": 951978,
+        "signal_bytes": 25945,
+        "seconds": 1224.313,
+        "adopted": 4,
+        "rejected": 0
+      },
+      "gated": {
+        "solved": 3,
+        "passed": 38,
+        "tests": 74,
+        "calls": 56,
+        "tokens": 846377,
+        "inputs": 829689,
+        "signal_bytes": 11334,
+        "seconds": 1100.331,
+        "adopted": 4,
+        "rejected": 0
+      }
+    },
+    "paired": {
+      "evidence_vs_note": {
+        "wins": [],
+        "losses": []
+      },
+      "evidence_vs_blank": {
+        "wins": [],
+        "losses": []
+      },
+      "gated_vs_evidence": {
+        "wins": [],
+        "losses": []
+      },
+      "gated_vs_initial": {
+        "wins": [],
+        "losses": []
+      },
+      "blank_vs_initial": {
+        "wins": [],
+        "losses": []
+      },
+      "note_vs_initial": {
+        "wins": [],
+        "losses": []
+      }
+    }
+  },
+  "new": {
+    "n": 11,
+    "triggered": 6,
+    "triggered_solved": 3,
+    "triggered_reference_failed": 5,
+    "reference_failed": 7,
+    "arms": {
+      "initial": {
+        "solved": 6,
+        "passed": 50,
+        "tests": 70,
+        "calls": 40,
+        "tokens": 619305,
+        "inputs": 611392,
+        "signal_bytes": 0,
+        "seconds": 673.945,
+        "adopted": 0,
+        "rejected": 0
+      },
+      "blank": {
+        "solved": 6,
+        "passed": 50,
+        "tests": 70,
+        "calls": 62,
+        "tokens": 950407,
+        "inputs": 936090,
+        "signal_bytes": 22,
+        "seconds": 1211.963,
+        "adopted": 0,
+        "rejected": 0
+      },
+      "note": {
+        "solved": 6,
+        "passed": 50,
+        "tests": 70,
+        "calls": 62,
+        "tokens": 954266,
+        "inputs": 937611,
+        "signal_bytes": 3129,
+        "seconds": 1317.164,
+        "adopted": 6,
+        "rejected": 0
+      },
+      "evidence": {
+        "solved": 6,
+        "passed": 54,
+        "tests": 70,
+        "calls": 62,
+        "tokens": 955761,
+        "inputs": 939896,
+        "signal_bytes": 18275,
+        "seconds": 1297.308,
+        "adopted": 6,
+        "rejected": 0
+      },
+      "gated": {
+        "solved": 6,
+        "passed": 54,
+        "tests": 70,
+        "calls": 57,
+        "tokens": 879336,
+        "inputs": 863681,
+        "signal_bytes": 12007,
+        "seconds": 1234.105,
+        "adopted": 6,
+        "rejected": 0
+      },
+      "live": {
+        "solved": 6,
+        "passed": 50,
+        "tests": 70,
+        "calls": 56,
+        "tokens": 859980,
+        "inputs": 844958,
+        "signal_bytes": 8455,
+        "seconds": 1090.028,
+        "adopted": 5,
+        "rejected": 0
+      }
+    },
+    "paired": {
+      "evidence_vs_note": {
+        "wins": [],
+        "losses": []
+      },
+      "evidence_vs_blank": {
+        "wins": [],
+        "losses": []
+      },
+      "gated_vs_evidence": {
+        "wins": [],
+        "losses": []
+      },
+      "gated_vs_initial": {
+        "wins": [],
+        "losses": []
+      },
+      "blank_vs_initial": {
+        "wins": [],
+        "losses": []
+      },
+      "note_vs_initial": {
+        "wins": [],
+        "losses": []
+      },
+      "live_vs_initial": {
+        "wins": [],
+        "losses": []
+      }
+    }
+  }
+}
