@@ -206,8 +206,9 @@ def benchmark(out, strategies, case=None, *, additional=False):
                         rows.append(row)
                     if case:
                         return rows
-                stream.flush()
-                print("Completed", len(rows), "runs", seed, kind, len(graph), flush=True)
+                if not case:
+                    stream.flush()
+                    print("Completed", len(rows), "runs", seed, kind, len(graph), flush=True)
     return rows
 
 

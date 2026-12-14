@@ -1,16 +1,52 @@
 from contextlib import closing
+import csv
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from threading import Barrier
 
 from ant_swarm import Signal, Task, read_events, run
 from ant_swarm.leaderboard import FakeModel, leaderboard_task
 from ant_swarm.world import World
-from benchmarks.dependency_signals import Builder, instance, measure, synthetic
+from benchmarks.dependency_signals import Builder, STRATEGIES, benchmark, instance, measure, synthetic
+from examples.field_dependencies import CopyField, field_task
 
 
 class DependencyTests(unittest.TestCase):
+    def test_independent_jobs_can_all_start_before_the_first_returns(self):
+        barrier = Barrier(3, timeout=10)
+
+        class ConcurrentBuilder(Builder):
+            def generate(self, messages):
+                barrier.wait()
+                return super().generate(messages)
+
+        task, _ = instance(synthetic("independent", 3, 0), 0, "cold")
+        with tempfile.TemporaryDirectory() as tmp:
+            report = run(task, ConcurrentBuilder(), Path(tmp) / "parallel",
+                         strategy="ready", workers=3, max_calls=3)
+        self.assertEqual((report["status"], report["rounds"], report["calls"]), ("passed", 1, 3))
+
+    def test_published_partial_chain_matches_the_current_runner(self):
+        scenario = "0-chain-18-partial"
+        path = Path(__file__).resolve().parents[1] / "docs/evaluation/dependencies/cases.csv"
+        with path.open(encoding="utf-8", newline="") as stream:
+            published = [r for r in csv.DictReader(stream) if r["case"] == scenario]
+        with tempfile.TemporaryDirectory() as tmp:
+            rows = benchmark(Path(tmp) / "rerun", STRATEGIES, case=scenario)
+        self.assertEqual([{k: str(v) for k, v in r.items()} for r in rows], published)
+
+    def test_version_watch_avoids_two_obsolete_field_updates(self):
+        with tempfile.TemporaryDirectory() as root:
+            direct, watched = [run(field_task(flag), CopyField(), Path(root) / str(flag), strategy="ready")
+                               for flag in (False, True)]
+        for report in (direct, watched):
+            self.assertEqual((report["status"], report["rounds"], report["stale"]), ("passed", 3, 0))
+        self.assertEqual((direct["calls"], direct["rewrites"]), (6, 2))
+        self.assertEqual((watched["calls"], watched["rewrites"]), (4, 0))
+        self.assertLess(watched["input_bytes"], direct["input_bytes"])
+
     def test_watch_protects_commit_without_sending_contents(self):
         task = Task({"root": {"large": "metadata"}, "input": {"field": "score"}, "view": {}},
                     ("view",), lambda state: [Signal("view", "Refresh", reads=("input",), watches=("root",))])

@@ -4,6 +4,12 @@
 
 公开结果和说明位于 [docs/evaluation](../docs/evaluation/README.md)，模型接入与日志用法位于 [docs/usage.md](../docs/usage.md)。本仓库发布了汇总、逐题指标、协议与审计摘要，原始轨迹和数据缓存位于本地被 Git 忽略的 `runs/`。
 
+## 并发依赖实验
+
+[`dependency_signals.py`](dependency_signals.py) 使用本地构建器、生成图和固定的仓库导入图。运行 `python -m benchmarks.dependency_signals --case 0-chain-18-partial --out runs/one-chain` 即可复现一组局部更新，省略 `--case` 运行全部场景。`freeze_imports.py` 从历史 Git 提交导出导入图。`audit_dependencies.py` 对分两批运行的 SQLite 数据库重查每次领取、写回和最终产物。见[逐场景结果](../docs/evaluation/dependencies/README.md)。
+
+另可使用 `--additional --strategies watch demand` 在 20 个新增入口上测试下游计数优先的选择方式。`audit_demand.py` 核对实际派工和每次竞争中的计数，或直接复算公开 CSV。见[额外入口和反例](../docs/evaluation/dependencies/demand.md)。
+
 ## 环境证据与交接实验
 
 见[实验方案](../docs/evaluation/coordination/plan.md)和[六组实测与离线回放结果](../docs/evaluation/coordination/README.md)。`replay_coordination.py` 只回放已保存的动作顺序。`coordination_fixtures.py` 准备独立复测题，`run_coordination.py` 冻结配置、调度六组策略并独立评分。`coordination_models.py` 实现仅供实验使用的沟通对照。`audit_coordination.py` 校验本地记录并导出指标，`coordination_stats.py` 只需逐题 CSV 即可重算统计结果。

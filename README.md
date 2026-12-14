@@ -55,6 +55,15 @@ flowchart LR
 | `Task` + `run()` | 版本化 JSON 产物与声明依赖 | 同轮模型请求并发，写回时拒绝旧版本提交 |
 | `run_colony()` | 同一任务环境、工具操作、共享证据 | worker 串行交接短工作段，共享公开检查与调用预算 |
 
+### 并行更新多个产物
+
+当任务能列出每个产物的输入时，`run(..., strategy="ready")` 会先等待上游修复，再开放下游领取。用 `Signal.reads` 指定 worker 要看的内容，用 `Signal.watches` 指定只需等待和核对版本的产物。两个独立目标可以同时动手。如果可领取的目标多于空位，`strategy="demand"` 会优先选择被更多待修复目标依赖的上游。参见[字段迁移示例](examples/field_dependencies.py)和[并发实验](docs/evaluation/dependencies/README.md)。
+
+```bash
+python -m examples.field_dependencies --out runs/field-dependencies
+python -m ant_swarm logs runs/field-dependencies/watch --event ready
+```
+
 ### 选择同题协作方式
 
 | `run_colony` 的 `coordination` 参数 | 跨 worker 传递什么 | 什么时候交接 |
@@ -112,6 +121,12 @@ python -m ant_swarm logs runs/colony-demo --event handoff
 同题日志包括 `events.jsonl`、`colony.sqlite3` 和 `colony-summary.json`。模型返回 usage 时，每次回复的 token 用量记入事件。JSON 原型另外生成 `world.sqlite3`、`summary.json`；两种日志格式由同一命令读取。
 
 ## 实测与限制
+
+### 2026-12-14 · 并发调度与信息量
+
+使用确定性本地程序更新依赖图，每个场景 3 个 worker、共享 36 次调用。开放领取完成 144/240，等待直接输入完成 226/240，跟踪全部上游版本完成 240/240。最后一组与传入全部上游正文的对照逐场景比较，领取顺序和最终产物一致，发送给 worker 的输入正文减少 46.3%。[五组实验和逐轮图](docs/evaluation/dependencies/README.md)展示了局部更新为何造成返工。
+
+另在 160 个场景中，[按当前下游等待数量选择工作](docs/evaluation/dependencies/demand.md)将总轮数从 1,314 降到 1,236，调用数与输入量不变。在这批样本之外，专门构造的长链与多分支竞争场景多用了一轮。两项实验只测调度，模型推理能力和真实耗时需要单独评估。
 
 ### 2026-12-14 · 交接方式实验
 

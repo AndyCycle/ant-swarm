@@ -1,13 +1,30 @@
 from contextlib import closing
 import json
 import sqlite3
+import tempfile
 import unittest
+from pathlib import Path
 
 from ant_swarm import Signal, Task
 from ant_swarm.world import World
+from benchmarks.dependency_signals import digest, measure, reference, signals
 
 
 class DemandTests(unittest.TestCase):
+    def test_a_large_fanout_can_delay_a_longer_serial_chain(self):
+        # Five shared leaves each vote for b, c and d. Four tasks wait for a0,
+        # yet that five-stage chain sets the lower bound on total rounds.
+        graph = {f"a{i}": [f"a{i - 1}"] if i else [] for i in range(5)}
+        graph.update({k: [] for k in ("b", "c", "d")})
+        graph.update({f"leaf{i}": ["b", "c", "d"] for i in range(5)})
+        data = {k: dict(inputs=deps, source=digest(k), build="0" * 64) for k, deps in graph.items()}
+        task = Task(data, tuple(data), signals)
+        with tempfile.TemporaryDirectory() as tmp:
+            results = [measure(Path(tmp) / name, task, reference(data), name) for name in ("watch", "demand")]
+        self.assertEqual([r["passed"] for r in results], [1, 1])
+        self.assertEqual([r["calls"] for r in results], [13, 13])
+        self.assertEqual([r["rounds"] for r in results], [5, 6])
+
     def test_a_waiting_target_votes_once_and_votes_expire(self):
         def check(items):
             pending = [Signal("a", "fix"), Signal("b", "fix"), Signal("z", "fix")]

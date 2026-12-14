@@ -1,0 +1,19 @@
+{
+  "additional": {
+    "audited_runs": 320,
+    "calls": 4020,
+    "demand_decisions": 179,
+    "cases_with_competition": 74,
+    "matching_finals": 160,
+    "cases": 160
+  },
+  "original": {
+    "original_controls_reproduced": 240,
+    "audited_runs": 480,
+    "calls": 7046,
+    "demand_decisions": 464,
+    "cases_with_competition": 111,
+    "matching_finals": 240,
+    "cases": 240
+  }
+}

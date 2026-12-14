@@ -177,4 +177,42 @@ python -m ant_swarm logs runs/colony-demo --event run_finished
 
 数据库证据的 revision 表示环境操作顺序。同题日志使用写入顺序，并未对每个事件附加 UTC 字段；JSON 原型的 `world.sqlite3` 事件另有 UTC 时间戳。
 
-原 JSON 接口使用 `Task(artifacts, editable, check, migration)` 与 `run()`，要求模型返回目标 JSON 的替换对象，依赖读取通过 `Signal.reads` 声明。示例源码见 [`leaderboard.py`](../ant_swarm/leaderboard.py)，版本检查见 [`world.py`](../ant_swarm/world.py)。
+## 并发处理依赖明确的 JSON 产物
+
+这个入口使用 `Task(artifacts, editable, check, migration)` 与 `run()`，每次模型调用只需要返回目标 JSON 的替换对象。初始示例见 [`leaderboard.py`](../ant_swarm/leaderboard.py)，版本检查见 [`world.py`](../ant_swarm/world.py)。
+
+```bash
+python -m examples.field_dependencies --out runs/field-dependencies
+python -m ant_swarm logs runs/field-dependencies/watch --event ready
+python -m ant_swarm logs runs/field-dependencies/watch --event claimed
+```
+
+[示例](../examples/field_dependencies.py)用同一个离线程序分别运行两次。两次都只向处理榜单的 worker 提供榜单本身和 API 的内容。第二次额外跟踪 schema 版本。两组都用 3 轮完成，调用从 6 次减到 4 次，重复写入从 2 次减到 0 次。自己的检查函数可以在发现问题时返回这样的信号。
+
+```python
+from ant_swarm import Signal
+
+signal = Signal(
+    "leaderboard",
+    "Copy the field from the API.",
+    reads=("api",),
+    watches=("schema",),
+)
+```
+
+创建任务时，目标、读取项和观察项都应是已存在的产物。模型需要读取某个产物的内容时，将它放入 `reads`。只需要等待该产物稳定，并在写入时检查其版本时，将它放入 `watches`。已知存在更远的上游时，检查函数可把相关上游编号一起列入观察项。
+
+```python
+from ant_swarm import run
+from examples.field_dependencies import CopyField, field_task
+
+report = run(field_task(watch=True), CopyField(), "runs/my-fields",
+             strategy="ready", workers=3, max_calls=36)
+print(report["calls"], report["stale"], report["rewrites"], report["input_bytes"])
+```
+
+默认 `signals` 开放所有当前缺陷。`fixed` 固定各 worker 可领取的范围。`ready` 先等待上游修复。`demand` 使用相同的等待条件，有多个目标竞争有限空位时优先选择下游等待者较多的目标。四者都检查读取和观察版本。CLI 的 `compare` 继续只运行原有两组，可单独运行 `python -m ant_swarm run --strategy ready` 或 `--strategy demand`。
+
+使用 `demand` 时，`python -m ant_swarm logs 运行目录 --event demand` 会显示每次出现竞争时的选择依据。`waiting` 是每个可领取目标的下游计数，`selected` 是最终入选的目标。没有发生竞争时，不产生这类事件。实际领取顺序和轮次以 `claimed` 为准。
+
+`summary.json` 中，`stale` 是因版本过期而被拒绝的提交次数，`rewrites` 是对曾成功写入的目标再次成功写入的次数，正常的分步改进也计入其中。`input_bytes` 累加发送给模型的系统提示和请求正文 UTF-8 字节数，排除网络封装，不能当作计费 token。

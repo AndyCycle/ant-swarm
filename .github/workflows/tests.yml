@@ -19,6 +19,7 @@ jobs:
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
       - run: python -m ant_swarm compare --out runs/ci-leaderboard
+      - run: python -m examples.field_dependencies --out runs/ci-fields
       - run: python -m examples.colony_demo --out runs/ci-colony
       - run: python -m examples.colony_demo --coordination legacy --out runs/ci-legacy
       - run: python -m examples.colony_demo --coordination adaptive --pack-evidence --out runs/ci-adaptive
@@ -28,3 +29,7 @@ jobs:
         run: |
           python -m benchmarks.coordination_stats docs/evaluation/coordination/case-metrics.csv --out runs/ci-summary.json
           diff -u docs/evaluation/coordination/summary.json runs/ci-summary.json
+          python -m benchmarks.dependency_signals --metrics docs/evaluation/dependencies/cases.csv --out runs/ci-dependencies
+          diff -u docs/evaluation/dependencies/summary.json runs/ci-dependencies/summary.json
+          python -m benchmarks.audit_demand --metrics docs/evaluation/dependencies/demand.csv --out runs/ci-demand
+          diff -u docs/evaluation/dependencies/demand-summary.json runs/ci-demand/demand-summary.json

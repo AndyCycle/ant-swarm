@@ -1,0 +1,1439 @@
+{
+  "all": {
+    "attempted": {
+      "fixed": {
+        "cases": 240,
+        "passed": 141,
+        "calls": 5739,
+        "rounds": 2351,
+        "stale": 487,
+        "rewrites": 2086,
+        "conflicts": 1040,
+        "input_bytes": 5493443,
+        "required": 3523
+      },
+      "signals": {
+        "cases": 240,
+        "passed": 144,
+        "calls": 5716,
+        "rounds": 2057,
+        "stale": 430,
+        "rewrites": 2125,
+        "conflicts": 1285,
+        "input_bytes": 5451878,
+        "required": 3523
+      },
+      "ready": {
+        "cases": 240,
+        "passed": 226,
+        "calls": 3874,
+        "rounds": 1853,
+        "stale": 0,
+        "rewrites": 370,
+        "conflicts": 0,
+        "input_bytes": 3122753,
+        "required": 3523
+      },
+      "all_inputs": {
+        "cases": 240,
+        "passed": 240,
+        "calls": 3523,
+        "rounds": 1915,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 5287317,
+        "required": 3523
+      },
+      "watch": {
+        "cases": 240,
+        "passed": 240,
+        "calls": 3523,
+        "rounds": 1915,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 2841693,
+        "required": 3523
+      }
+    },
+    "common_pass": {
+      "fixed": {
+        "cases": 139,
+        "passed": 139,
+        "calls": 2105,
+        "rounds": 998,
+        "stale": 197,
+        "rewrites": 576,
+        "conflicts": 390,
+        "input_bytes": 1938964,
+        "required": 1332
+      },
+      "signals": {
+        "cases": 139,
+        "passed": 139,
+        "calls": 2106,
+        "rounds": 831,
+        "stale": 183,
+        "rewrites": 591,
+        "conflicts": 496,
+        "input_bytes": 1901937,
+        "required": 1332
+      },
+      "ready": {
+        "cases": 139,
+        "passed": 139,
+        "calls": 1414,
+        "rounds": 693,
+        "stale": 0,
+        "rewrites": 82,
+        "conflicts": 0,
+        "input_bytes": 1077604,
+        "required": 1332
+      },
+      "all_inputs": {
+        "cases": 139,
+        "passed": 139,
+        "calls": 1332,
+        "rounds": 689,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 1275689,
+        "required": 1332
+      },
+      "watch": {
+        "cases": 139,
+        "passed": 139,
+        "calls": 1332,
+        "rounds": 689,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 1009893,
+        "required": 1332
+      }
+    }
+  },
+  "generated": {
+    "attempted": {
+      "fixed": {
+        "cases": 180,
+        "passed": 103,
+        "calls": 4453,
+        "rounds": 1784,
+        "stale": 301,
+        "rewrites": 1609,
+        "conflicts": 631,
+        "input_bytes": 3997435,
+        "required": 2838
+      },
+      "signals": {
+        "cases": 180,
+        "passed": 106,
+        "calls": 4420,
+        "rounds": 1578,
+        "stale": 234,
+        "rewrites": 1647,
+        "conflicts": 717,
+        "input_bytes": 3927117,
+        "required": 2838
+      },
+      "ready": {
+        "cases": 180,
+        "passed": 166,
+        "calls": 3175,
+        "rounds": 1490,
+        "stale": 0,
+        "rewrites": 356,
+        "conflicts": 0,
+        "input_bytes": 2471077,
+        "required": 2838
+      },
+      "all_inputs": {
+        "cases": 180,
+        "passed": 180,
+        "calls": 2838,
+        "rounds": 1552,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 4427731,
+        "required": 2838
+      },
+      "watch": {
+        "cases": 180,
+        "passed": 180,
+        "calls": 2838,
+        "rounds": 1552,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 2203639,
+        "required": 2838
+      }
+    },
+    "common_pass": {
+      "fixed": {
+        "cases": 102,
+        "passed": 102,
+        "calls": 1647,
+        "rounds": 760,
+        "stale": 123,
+        "rewrites": 447,
+        "conflicts": 236,
+        "input_bytes": 1418301,
+        "required": 1077
+      },
+      "signals": {
+        "cases": 102,
+        "passed": 102,
+        "calls": 1636,
+        "rounds": 628,
+        "stale": 98,
+        "rewrites": 461,
+        "conflicts": 290,
+        "input_bytes": 1364999,
+        "required": 1077
+      },
+      "ready": {
+        "cases": 102,
+        "passed": 102,
+        "calls": 1147,
+        "rounds": 532,
+        "stale": 0,
+        "rewrites": 70,
+        "conflicts": 0,
+        "input_bytes": 818991,
+        "required": 1077
+      },
+      "all_inputs": {
+        "cases": 102,
+        "passed": 102,
+        "calls": 1077,
+        "rounds": 528,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 943469,
+        "required": 1077
+      },
+      "watch": {
+        "cases": 102,
+        "passed": 102,
+        "calls": 1077,
+        "rounds": 528,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 763068,
+        "required": 1077
+      }
+    }
+  },
+  "imports": {
+    "attempted": {
+      "fixed": {
+        "cases": 60,
+        "passed": 38,
+        "calls": 1286,
+        "rounds": 567,
+        "stale": 186,
+        "rewrites": 477,
+        "conflicts": 409,
+        "input_bytes": 1496008,
+        "required": 685
+      },
+      "signals": {
+        "cases": 60,
+        "passed": 38,
+        "calls": 1296,
+        "rounds": 479,
+        "stale": 196,
+        "rewrites": 478,
+        "conflicts": 568,
+        "input_bytes": 1524761,
+        "required": 685
+      },
+      "ready": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 699,
+        "rounds": 363,
+        "stale": 0,
+        "rewrites": 14,
+        "conflicts": 0,
+        "input_bytes": 651676,
+        "required": 685
+      },
+      "all_inputs": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 685,
+        "rounds": 363,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 859586,
+        "required": 685
+      },
+      "watch": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 685,
+        "rounds": 363,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 638054,
+        "required": 685
+      }
+    },
+    "common_pass": {
+      "fixed": {
+        "cases": 37,
+        "passed": 37,
+        "calls": 458,
+        "rounds": 238,
+        "stale": 74,
+        "rewrites": 129,
+        "conflicts": 154,
+        "input_bytes": 520663,
+        "required": 255
+      },
+      "signals": {
+        "cases": 37,
+        "passed": 37,
+        "calls": 470,
+        "rounds": 203,
+        "stale": 85,
+        "rewrites": 130,
+        "conflicts": 206,
+        "input_bytes": 536938,
+        "required": 255
+      },
+      "ready": {
+        "cases": 37,
+        "passed": 37,
+        "calls": 267,
+        "rounds": 161,
+        "stale": 0,
+        "rewrites": 12,
+        "conflicts": 0,
+        "input_bytes": 258613,
+        "required": 255
+      },
+      "all_inputs": {
+        "cases": 37,
+        "passed": 37,
+        "calls": 255,
+        "rounds": 161,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 332220,
+        "required": 255
+      },
+      "watch": {
+        "cases": 37,
+        "passed": 37,
+        "calls": 255,
+        "rounds": 161,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 246825,
+        "required": 255
+      }
+    }
+  },
+  "change": {
+    "cold": {
+      "fixed": {
+        "cases": 120,
+        "passed": 58,
+        "calls": 3331,
+        "rounds": 1238,
+        "stale": 291,
+        "rewrites": 1249,
+        "conflicts": 631,
+        "input_bytes": 3053125,
+        "required": 2046
+      },
+      "signals": {
+        "cases": 120,
+        "passed": 57,
+        "calls": 3338,
+        "rounds": 1160,
+        "stale": 252,
+        "rewrites": 1302,
+        "conflicts": 751,
+        "input_bytes": 3071613,
+        "required": 2046
+      },
+      "ready": {
+        "cases": 120,
+        "passed": 120,
+        "calls": 2046,
+        "rounds": 1051,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 1592031,
+        "required": 2046
+      },
+      "all_inputs": {
+        "cases": 120,
+        "passed": 120,
+        "calls": 2046,
+        "rounds": 1051,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 2821071,
+        "required": 2046
+      },
+      "watch": {
+        "cases": 120,
+        "passed": 120,
+        "calls": 2046,
+        "rounds": 1051,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 1592031,
+        "required": 2046
+      }
+    },
+    "partial": {
+      "fixed": {
+        "cases": 120,
+        "passed": 83,
+        "calls": 2408,
+        "rounds": 1113,
+        "stale": 196,
+        "rewrites": 837,
+        "conflicts": 409,
+        "input_bytes": 2440318,
+        "required": 1477
+      },
+      "signals": {
+        "cases": 120,
+        "passed": 87,
+        "calls": 2378,
+        "rounds": 897,
+        "stale": 178,
+        "rewrites": 823,
+        "conflicts": 534,
+        "input_bytes": 2380265,
+        "required": 1477
+      },
+      "ready": {
+        "cases": 120,
+        "passed": 106,
+        "calls": 1828,
+        "rounds": 802,
+        "stale": 0,
+        "rewrites": 370,
+        "conflicts": 0,
+        "input_bytes": 1530722,
+        "required": 1477
+      },
+      "all_inputs": {
+        "cases": 120,
+        "passed": 120,
+        "calls": 1477,
+        "rounds": 864,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 2466246,
+        "required": 1477
+      },
+      "watch": {
+        "cases": 120,
+        "passed": 120,
+        "calls": 1477,
+        "rounds": 864,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 1249662,
+        "required": 1477
+      }
+    }
+  },
+  "graph": {
+    "ant_swarm.__main__": {
+      "fixed": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 87,
+        "rounds": 43,
+        "stale": 18,
+        "rewrites": 17,
+        "conflicts": 42,
+        "input_bytes": 83434,
+        "required": 52
+      },
+      "signals": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 88,
+        "rounds": 40,
+        "stale": 20,
+        "rewrites": 16,
+        "conflicts": 50,
+        "input_bytes": 84714,
+        "required": 52
+      },
+      "ready": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 52,
+        "rounds": 34,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 44544,
+        "required": 52
+      },
+      "all_inputs": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 52,
+        "rounds": 34,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 44544,
+        "required": 52
+      },
+      "watch": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 52,
+        "rounds": 34,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 44544,
+        "required": 52
+      }
+    },
+    "benchmarks.audit_coordination": {
+      "fixed": {
+        "cases": 12,
+        "passed": 4,
+        "calls": 366,
+        "rounds": 149,
+        "stale": 41,
+        "rewrites": 162,
+        "conflicts": 118,
+        "input_bytes": 437665,
+        "required": 185
+      },
+      "signals": {
+        "cases": 12,
+        "passed": 5,
+        "calls": 366,
+        "rounds": 129,
+        "stale": 46,
+        "rewrites": 145,
+        "conflicts": 136,
+        "input_bytes": 430874,
+        "required": 185
+      },
+      "ready": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 189,
+        "rounds": 90,
+        "stale": 0,
+        "rewrites": 4,
+        "conflicts": 0,
+        "input_bytes": 177365,
+        "required": 185
+      },
+      "all_inputs": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 185,
+        "rounds": 90,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 234856,
+        "required": 185
+      },
+      "watch": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 185,
+        "rounds": 90,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 173512,
+        "required": 185
+      }
+    },
+    "benchmarks.run_coordination": {
+      "fixed": {
+        "cases": 12,
+        "passed": 6,
+        "calls": 350,
+        "rounds": 154,
+        "stale": 45,
+        "rewrites": 135,
+        "conflicts": 103,
+        "input_bytes": 425082,
+        "required": 189
+      },
+      "signals": {
+        "cases": 12,
+        "passed": 5,
+        "calls": 356,
+        "rounds": 125,
+        "stale": 61,
+        "rewrites": 130,
+        "conflicts": 166,
+        "input_bytes": 445892,
+        "required": 189
+      },
+      "ready": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 193,
+        "rounds": 92,
+        "stale": 0,
+        "rewrites": 4,
+        "conflicts": 0,
+        "input_bytes": 182346,
+        "required": 189
+      },
+      "all_inputs": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 189,
+        "rounds": 92,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 237389,
+        "required": 189
+      },
+      "watch": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 189,
+        "rounds": 92,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 178493,
+        "required": 189
+      }
+    },
+    "benchmarks.verify_closed_prefix": {
+      "fixed": {
+        "cases": 12,
+        "passed": 4,
+        "calls": 372,
+        "rounds": 160,
+        "stale": 64,
+        "rewrites": 137,
+        "conflicts": 112,
+        "input_bytes": 451554,
+        "required": 192
+      },
+      "signals": {
+        "cases": 12,
+        "passed": 4,
+        "calls": 371,
+        "rounds": 129,
+        "stale": 53,
+        "rewrites": 155,
+        "conflicts": 168,
+        "input_bytes": 461229,
+        "required": 192
+      },
+      "ready": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 196,
+        "rounds": 101,
+        "stale": 0,
+        "rewrites": 4,
+        "conflicts": 0,
+        "input_bytes": 192249,
+        "required": 192
+      },
+      "all_inputs": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 192,
+        "rounds": 101,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 275975,
+        "required": 192
+      },
+      "watch": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 192,
+        "rounds": 101,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 187787,
+        "required": 192
+      }
+    },
+    "chain": {
+      "fixed": {
+        "cases": 36,
+        "passed": 14,
+        "calls": 1097,
+        "rounds": 477,
+        "stale": 27,
+        "rewrites": 489,
+        "conflicts": 56,
+        "input_bytes": 768632,
+        "required": 629
+      },
+      "signals": {
+        "cases": 36,
+        "passed": 13,
+        "calls": 1093,
+        "rounds": 423,
+        "stale": 28,
+        "rewrites": 480,
+        "conflicts": 50,
+        "input_bytes": 766550,
+        "required": 629
+      },
+      "ready": {
+        "cases": 36,
+        "passed": 26,
+        "calls": 808,
+        "rounds": 540,
+        "stale": 0,
+        "rewrites": 186,
+        "conflicts": 0,
+        "input_bytes": 564841,
+        "required": 629
+      },
+      "all_inputs": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 629,
+        "rounds": 629,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 1505989,
+        "required": 629
+      },
+      "watch": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 629,
+        "rounds": 629,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 438274,
+        "required": 629
+      }
+    },
+    "diamond": {
+      "fixed": {
+        "cases": 36,
+        "passed": 24,
+        "calls": 872,
+        "rounds": 375,
+        "stale": 86,
+        "rewrites": 262,
+        "conflicts": 237,
+        "input_bytes": 1163042,
+        "required": 576
+      },
+      "signals": {
+        "cases": 36,
+        "passed": 25,
+        "calls": 854,
+        "rounds": 308,
+        "stale": 45,
+        "rewrites": 276,
+        "conflicts": 288,
+        "input_bytes": 1105859,
+        "required": 576
+      },
+      "ready": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 576,
+        "rounds": 258,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 501066,
+        "required": 576
+      },
+      "all_inputs": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 576,
+        "rounds": 258,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 507474,
+        "required": 576
+      },
+      "watch": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 576,
+        "rounds": 258,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 501066,
+        "required": 576
+      }
+    },
+    "examples.llm_colony": {
+      "fixed": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 111,
+        "rounds": 61,
+        "stale": 18,
+        "rewrites": 26,
+        "conflicts": 34,
+        "input_bytes": 98273,
+        "required": 67
+      },
+      "signals": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 115,
+        "rounds": 56,
+        "stale": 16,
+        "rewrites": 32,
+        "conflicts": 48,
+        "input_bytes": 102052,
+        "required": 67
+      },
+      "ready": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 69,
+        "rounds": 46,
+        "stale": 0,
+        "rewrites": 2,
+        "conflicts": 0,
+        "input_bytes": 55172,
+        "required": 67
+      },
+      "all_inputs": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 67,
+        "rounds": 46,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 66822,
+        "required": 67
+      },
+      "watch": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 67,
+        "rounds": 46,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 53718,
+        "required": 67
+      }
+    },
+    "independent": {
+      "fixed": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 414,
+        "rounds": 163,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 214452,
+        "required": 414
+      },
+      "signals": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 414,
+        "rounds": 144,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 214452,
+        "required": 414
+      },
+      "ready": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 414,
+        "rounds": 144,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 214452,
+        "required": 414
+      },
+      "all_inputs": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 414,
+        "rounds": 144,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 214452,
+        "required": 414
+      },
+      "watch": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 414,
+        "rounds": 144,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 214452,
+        "required": 414
+      }
+    },
+    "irregular": {
+      "fixed": {
+        "cases": 36,
+        "passed": 16,
+        "calls": 1049,
+        "rounds": 397,
+        "stale": 88,
+        "rewrites": 440,
+        "conflicts": 165,
+        "input_bytes": 951359,
+        "required": 611
+      },
+      "signals": {
+        "cases": 36,
+        "passed": 16,
+        "calls": 1058,
+        "rounds": 366,
+        "stale": 87,
+        "rewrites": 465,
+        "conflicts": 207,
+        "input_bytes": 958434,
+        "required": 611
+      },
+      "ready": {
+        "cases": 36,
+        "passed": 34,
+        "calls": 692,
+        "rounds": 312,
+        "stale": 0,
+        "rewrites": 93,
+        "conflicts": 0,
+        "input_bytes": 600712,
+        "required": 611
+      },
+      "all_inputs": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 611,
+        "rounds": 308,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 896220,
+        "required": 611
+      },
+      "watch": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 611,
+        "rounds": 308,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 529911,
+        "required": 611
+      }
+    },
+    "layers": {
+      "fixed": {
+        "cases": 36,
+        "passed": 13,
+        "calls": 1021,
+        "rounds": 372,
+        "stale": 100,
+        "rewrites": 418,
+        "conflicts": 173,
+        "input_bytes": 899950,
+        "required": 608
+      },
+      "signals": {
+        "cases": 36,
+        "passed": 16,
+        "calls": 1001,
+        "rounds": 337,
+        "stale": 74,
+        "rewrites": 426,
+        "conflicts": 172,
+        "input_bytes": 881822,
+        "required": 608
+      },
+      "ready": {
+        "cases": 36,
+        "passed": 34,
+        "calls": 685,
+        "rounds": 236,
+        "stale": 0,
+        "rewrites": 77,
+        "conflicts": 0,
+        "input_bytes": 590006,
+        "required": 608
+      },
+      "all_inputs": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 608,
+        "rounds": 213,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 1303596,
+        "required": 608
+      },
+      "watch": {
+        "cases": 36,
+        "passed": 36,
+        "calls": 608,
+        "rounds": 213,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 519936,
+        "required": 608
+      }
+    }
+  },
+  "size": {
+    "18": {
+      "fixed": {
+        "cases": 60,
+        "passed": 26,
+        "calls": 1720,
+        "rounds": 696,
+        "stale": 133,
+        "rewrites": 691,
+        "conflicts": 283,
+        "input_bytes": 1597148,
+        "required": 949
+      },
+      "signals": {
+        "cases": 60,
+        "passed": 28,
+        "calls": 1689,
+        "rounds": 600,
+        "stale": 87,
+        "rewrites": 704,
+        "conflicts": 283,
+        "input_bytes": 1528338,
+        "required": 949
+      },
+      "ready": {
+        "cases": 60,
+        "passed": 56,
+        "calls": 1099,
+        "rounds": 523,
+        "stale": 0,
+        "rewrites": 150,
+        "conflicts": 0,
+        "input_bytes": 851279,
+        "required": 949
+      },
+      "all_inputs": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 949,
+        "rounds": 523,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 1345887,
+        "required": 949
+      },
+      "watch": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 949,
+        "rounds": 523,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 736508,
+        "required": 949
+      }
+    },
+    "19": {
+      "fixed": {
+        "cases": 12,
+        "passed": 4,
+        "calls": 366,
+        "rounds": 149,
+        "stale": 41,
+        "rewrites": 162,
+        "conflicts": 118,
+        "input_bytes": 437665,
+        "required": 185
+      },
+      "signals": {
+        "cases": 12,
+        "passed": 5,
+        "calls": 366,
+        "rounds": 129,
+        "stale": 46,
+        "rewrites": 145,
+        "conflicts": 136,
+        "input_bytes": 430874,
+        "required": 185
+      },
+      "ready": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 189,
+        "rounds": 90,
+        "stale": 0,
+        "rewrites": 4,
+        "conflicts": 0,
+        "input_bytes": 177365,
+        "required": 185
+      },
+      "all_inputs": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 185,
+        "rounds": 90,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 234856,
+        "required": 185
+      },
+      "watch": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 185,
+        "rounds": 90,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 173512,
+        "required": 185
+      }
+    },
+    "20": {
+      "fixed": {
+        "cases": 24,
+        "passed": 10,
+        "calls": 722,
+        "rounds": 314,
+        "stale": 109,
+        "rewrites": 272,
+        "conflicts": 215,
+        "input_bytes": 876636,
+        "required": 381
+      },
+      "signals": {
+        "cases": 24,
+        "passed": 9,
+        "calls": 727,
+        "rounds": 254,
+        "stale": 114,
+        "rewrites": 285,
+        "conflicts": 334,
+        "input_bytes": 907121,
+        "required": 381
+      },
+      "ready": {
+        "cases": 24,
+        "passed": 24,
+        "calls": 389,
+        "rounds": 193,
+        "stale": 0,
+        "rewrites": 8,
+        "conflicts": 0,
+        "input_bytes": 374595,
+        "required": 381
+      },
+      "all_inputs": {
+        "cases": 24,
+        "passed": 24,
+        "calls": 381,
+        "rounds": 193,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 513364,
+        "required": 381
+      },
+      "watch": {
+        "cases": 24,
+        "passed": 24,
+        "calls": 381,
+        "rounds": 193,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 366280,
+        "required": 381
+      }
+    },
+    "27": {
+      "fixed": {
+        "cases": 60,
+        "passed": 17,
+        "calls": 1850,
+        "rounds": 671,
+        "stale": 83,
+        "rewrites": 589,
+        "conflicts": 187,
+        "input_bytes": 1682016,
+        "required": 1420
+      },
+      "signals": {
+        "cases": 60,
+        "passed": 18,
+        "calls": 1849,
+        "rounds": 626,
+        "stale": 67,
+        "rewrites": 610,
+        "conflicts": 238,
+        "input_bytes": 1688386,
+        "required": 1420
+      },
+      "ready": {
+        "cases": 60,
+        "passed": 50,
+        "calls": 1569,
+        "rounds": 686,
+        "stale": 0,
+        "rewrites": 168,
+        "conflicts": 0,
+        "input_bytes": 1242824,
+        "required": 1420
+      },
+      "all_inputs": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 1420,
+        "rounds": 748,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 2629181,
+        "required": 1420
+      },
+      "watch": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 1420,
+        "rounds": 748,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 1120297,
+        "required": 1420
+      }
+    },
+    "5": {
+      "fixed": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 87,
+        "rounds": 43,
+        "stale": 18,
+        "rewrites": 17,
+        "conflicts": 42,
+        "input_bytes": 83434,
+        "required": 52
+      },
+      "signals": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 88,
+        "rounds": 40,
+        "stale": 20,
+        "rewrites": 16,
+        "conflicts": 50,
+        "input_bytes": 84714,
+        "required": 52
+      },
+      "ready": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 52,
+        "rounds": 34,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 44544,
+        "required": 52
+      },
+      "all_inputs": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 52,
+        "rounds": 34,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 44544,
+        "required": 52
+      },
+      "watch": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 52,
+        "rounds": 34,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 44544,
+        "required": 52
+      }
+    },
+    "7": {
+      "fixed": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 111,
+        "rounds": 61,
+        "stale": 18,
+        "rewrites": 26,
+        "conflicts": 34,
+        "input_bytes": 98273,
+        "required": 67
+      },
+      "signals": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 115,
+        "rounds": 56,
+        "stale": 16,
+        "rewrites": 32,
+        "conflicts": 48,
+        "input_bytes": 102052,
+        "required": 67
+      },
+      "ready": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 69,
+        "rounds": 46,
+        "stale": 0,
+        "rewrites": 2,
+        "conflicts": 0,
+        "input_bytes": 55172,
+        "required": 67
+      },
+      "all_inputs": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 67,
+        "rounds": 46,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 66822,
+        "required": 67
+      },
+      "watch": {
+        "cases": 12,
+        "passed": 12,
+        "calls": 67,
+        "rounds": 46,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 53718,
+        "required": 67
+      }
+    },
+    "9": {
+      "fixed": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 883,
+        "rounds": 417,
+        "stale": 85,
+        "rewrites": 329,
+        "conflicts": 161,
+        "input_bytes": 718271,
+        "required": 469
+      },
+      "signals": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 882,
+        "rounds": 352,
+        "stale": 80,
+        "rewrites": 333,
+        "conflicts": 196,
+        "input_bytes": 710393,
+        "required": 469
+      },
+      "ready": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 507,
+        "rounds": 281,
+        "stale": 0,
+        "rewrites": 38,
+        "conflicts": 0,
+        "input_bytes": 376974,
+        "required": 469
+      },
+      "all_inputs": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 469,
+        "rounds": 281,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 452663,
+        "required": 469
+      },
+      "watch": {
+        "cases": 60,
+        "passed": 60,
+        "calls": 469,
+        "rounds": 281,
+        "stale": 0,
+        "rewrites": 0,
+        "conflicts": 0,
+        "input_bytes": 346834,
+        "required": 469
+      }
+    }
+  }
+}

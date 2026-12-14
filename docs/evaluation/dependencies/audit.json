@@ -1,0 +1,7 @@
+{
+  "runs": 1200,
+  "worker_requests": 22375,
+  "matching_schedules": 240,
+  "matching_artifacts": 240,
+  "cases": 240
+}
