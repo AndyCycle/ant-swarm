@@ -266,3 +266,29 @@ print(result["review"]["observations"])
 接入时将 `remaining` 设为整题上限减去初稿实际请求数，把已注册的公开检查也加到 `checks`。预算不足两次会返回 `budget`，此时没有 `review`。检查没有连续失败返回 `no_trigger`，修复者保留初稿返回 `kept`，新代码复查失败返回 `rejected`，只有 `adopted` 会替换返回值里的源码。函数不写工作区，调用方决定如何保存 `result["source"]`，并可在本地记录 `review` 和 `repair`。这些记录含任务代码和工具输出，请勿公开。
 
 自定义 `execute(source, probe)` 应在干净、断网、限时且无凭据的隔离环境里处理不可信代码，返回 `{"exit": 整数, "output": 截断的输出}`。容器启动失败等基础设施错误应抛出异常。生成的测试本身也会出错，交付仍需独立验收。
+
+## 两份证据与版本记录
+
+实验接口 `run_trust` 适用于已有 Python 初稿、完整公开规格和隔离执行器的场景。沿用上面的 `check` 和 `CodexModel`。规格中应包括函数签名、输入约定和可核对的行为。执行器每次都要检查代码并运行传入的脚本。入口会保留四次调用预算，少于四次时直接返回初稿。
+
+```python
+from ant_swarm.trust import Policy, run_trust
+
+result = run_trust(
+    "def task_func(xs): Return the sum of all integers, including negatives. Return 0 for an empty list.",
+    "def task_func(xs): return sum(abs(x) for x in xs)\n",
+    CodexModel(), check, remaining=4,
+    policy=Policy(trust=True, cross=True, trail=True),
+    skip_clear=True,
+)
+print(result["calls"], result["status"], result["strength"], result["source"])
+```
+
+首轮修订后，检查者 A 对常规和边界行为各写一份脚本，B 只根据规格和原文片段独立生成对应脚本。默认比较两个版本上的结果。第三个逻辑 worker 负责首轮和最终修订。各次调用应由无状态模型接口处理，框架显式提供需要的上下文。执行顺序为串行。单体对照 `solo=True` 始终能读取自身先前产物。
+
+- `trust` 检查引文来源及错误位置。引文可定位只代表文字存在，不能保证断言的语义。
+- `cross` 要求两个脚本具有不同的 Python 语法树，并在相同检查项上都失败。这会漏掉只有一个脚本覆盖的错误。
+- `trail` 对每个检查项计算 `0.5 × 原强度 + 当前有效失败`，从 0 开始。两个不同版本连续出现失败才达到 1.5。关闭时允许一次失败发布信号。状态仅限本题本次修订，跨题不继承。
+- `skip_clear=True` 时无信号直接交付首轮结果，省去末次模型请求。严格的筛选会漏报，建议在有独立验收时使用。固定预算对照保留默认的 `False`。
+
+`signals` 记录发布给最终修复者的脚本和执行结果，`strength` 是最终版本上各项强度，`usage` 按调用列出用量。返回的 `status` 描述末次处理，例如 `kept` 表示保留首轮修订，`rejected` 表示末次候选引入新的有效失败。详见[消融实验](evaluation/trust/README.md)。

@@ -42,3 +42,7 @@ jobs:
           diff -u docs/evaluation/dependencies/demand-summary.json runs/ci-demand/demand-summary.json
           python -m benchmarks.signal_stats --metrics docs/evaluation/signals/cases.csv --out runs/ci-signals
           diff -u docs/evaluation/signals/summary.json runs/ci-signals/summary.json
+          python -m benchmarks.trust_stats --metrics docs/evaluation/trust/cases.csv --out runs/ci-trust
+          diff -u docs/evaluation/trust/summary.json runs/ci-trust/summary.json
+          python -m benchmarks.trust_stress > runs/ci-trust/stress.json
+          diff -u docs/evaluation/trust/stress.json runs/ci-trust/stress.json

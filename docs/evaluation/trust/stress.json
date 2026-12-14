@@ -1,0 +1,112 @@
+{
+  "ungrounded": {
+    "expected": false,
+    "raw": true,
+    "P": true,
+    "X": true,
+    "XP": true,
+    "T": false,
+    "TP": false,
+    "TX": false,
+    "TXP": false
+  },
+  "broken_fixture": {
+    "expected": false,
+    "raw": true,
+    "P": true,
+    "X": true,
+    "XP": true,
+    "T": false,
+    "TP": false,
+    "TX": false,
+    "TXP": false
+  },
+  "one_false": {
+    "expected": false,
+    "raw": true,
+    "P": true,
+    "X": false,
+    "XP": false,
+    "T": true,
+    "TP": true,
+    "TX": false,
+    "TXP": false
+  },
+  "copied": {
+    "expected": false,
+    "raw": true,
+    "P": true,
+    "X": false,
+    "XP": false,
+    "T": true,
+    "TP": true,
+    "TX": false,
+    "TXP": false
+  },
+  "resolved": {
+    "expected": false,
+    "raw": false,
+    "P": false,
+    "X": false,
+    "XP": false,
+    "T": false,
+    "TP": false,
+    "TX": false,
+    "TXP": false
+  },
+  "transient": {
+    "expected": false,
+    "raw": true,
+    "P": false,
+    "X": true,
+    "XP": false,
+    "T": true,
+    "TP": false,
+    "TX": true,
+    "TXP": false
+  },
+  "persistent_bug": {
+    "expected": true,
+    "raw": true,
+    "P": true,
+    "X": true,
+    "XP": true,
+    "T": true,
+    "TP": true,
+    "TX": true,
+    "TXP": true
+  },
+  "regression": {
+    "expected": true,
+    "raw": true,
+    "P": false,
+    "X": true,
+    "XP": false,
+    "T": true,
+    "TP": false,
+    "TX": true,
+    "TXP": false
+  },
+  "narrow_bug": {
+    "expected": true,
+    "raw": true,
+    "P": true,
+    "X": false,
+    "XP": false,
+    "T": true,
+    "TP": true,
+    "TX": false,
+    "TXP": false
+  },
+  "different_slot": {
+    "expected": true,
+    "raw": true,
+    "P": false,
+    "X": true,
+    "XP": false,
+    "T": true,
+    "TP": false,
+    "TX": true,
+    "TXP": false
+  }
+}
