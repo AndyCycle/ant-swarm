@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
 import csv
+from dataclasses import replace
 from graphlib import TopologicalSorter
 from hashlib import sha256
 import json
@@ -13,7 +14,7 @@ import sqlite3
 from ant_swarm import Reply, Signal, Task, read_events, run
 
 IMPORTS = Path(__file__).resolve().parents[1] / "docs/evaluation/dependencies/imports.json"
-STRATEGIES = ("fixed", "signals", "ready")
+STRATEGIES = ("fixed", "signals", "ready", "all_inputs", "watch")
 
 
 def digest(text):
@@ -105,8 +106,32 @@ def instance(graph, seed, change):
             item["source"] = digest("changed-" + item["source"])
     return Task(data, tuple(sorted(data)), signals), reference(data)
 
+def with_ancestors(task, *, send_contents):
+    """Compare full reads with version-only observations on the same static graph."""
+    graph = {name: a["inputs"] for name, a in task.artifacts.items()}
+    upstream = {}
+    for name in TopologicalSorter(graph).static_order():
+        upstream[name] = set(graph[name]).union(*(upstream[dep] for dep in graph[name]))
+
+    def check(artifacts):
+        result = []
+        for signal in task.check(artifacts):
+            extra = tuple(sorted(upstream[signal.target].difference(signal.reads)))
+            if send_contents:
+                result.append(replace(signal, reads=signal.reads + extra))
+            else:
+                result.append(replace(signal, watches=extra))
+        return result
+
+    return replace(task, check=check)
+
+
 def measure(directory, task, expected, strategy):
-    summary = run(task, Builder(), directory, strategy=strategy, workers=3, max_calls=36)
+    scheduling = strategy
+    if strategy in ("all_inputs", "watch"):
+        task = with_ancestors(task, send_contents=strategy == "all_inputs")
+        scheduling = "ready"
+    summary = run(task, Builder(), directory, strategy=scheduling, workers=3, max_calls=36)
     database = directory / "world.sqlite3"
     with closing(sqlite3.connect(database)) as db:
         actual = {k: json.loads(v) for k, v in db.execute("SELECT name, content FROM artifacts")}
@@ -128,9 +153,10 @@ def summarize(rows):
     groups = defaultdict(list)
     for row in rows:
         groups[row["case"]].append(row)
+    strategies = list(dict.fromkeys(r["strategy"] for r in rows))
 
     def totals(items):
-        by_arm = {key: Counter() for key in STRATEGIES}
+        by_arm = {key: Counter() for key in strategies}
         for item in items:
             target = by_arm[item["strategy"]]
             target["cases"] += 1
@@ -139,7 +165,7 @@ def summarize(rows):
         return by_arm
 
     for group in groups.values():
-        assert sorted(r["strategy"] for r in group) == sorted(STRATEGIES)
+        assert sorted(r["strategy"] for r in group) == sorted(strategies)
     paired = [r for group in groups.values() if all(int(r["passed"]) for r in group) for r in group]
     report = {}
     for source in ("all", "generated", "imports"):
@@ -152,7 +178,7 @@ def summarize(rows):
     return report
 
 
-def benchmark(out):
+def benchmark(out, strategies):
     out.mkdir(parents=True)
     rows = []
     with (out / "cases.csv").open("w", encoding="utf-8", newline="") as stream:
@@ -161,7 +187,7 @@ def benchmark(out):
                 for change in ("cold", "partial"):
                     task, expected = instance(graph, seed, change)
                     name = f"{seed}-{kind}-{len(graph)}-{change}"
-                    for strategy in STRATEGIES:
+                    for strategy in strategies:
                         result = measure(out / name / strategy, task, expected, strategy)
                         row = dict(case=name, source=source, graph=kind, size=len(graph), seed=seed, change=change,
                                    required=sum(expected[k] != task.artifacts[k] for k in expected), **result)
@@ -179,13 +205,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--metrics", type=Path, help="Only recompute the summary from an existing CSV")
+    parser.add_argument("--strategies", nargs="+", choices=STRATEGIES, default=STRATEGIES)
     args = parser.parse_args()
     if args.metrics:
         with args.metrics.open(encoding="utf-8", newline="") as stream:
             cases = list(csv.DictReader(stream))
         args.out.mkdir(parents=True, exist_ok=True)
     else:
-        cases = benchmark(args.out)
+        cases = benchmark(args.out, args.strategies)
     stats = summarize(cases)
     print(json.dumps(stats["all"], indent=2))
     (args.out / "summary.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")

@@ -9,9 +9,11 @@ from typing import Callable
 
 @dataclass(frozen=True)
 class Signal:
+    """Receive contents for reads, but only check versions for watches."""
     target: str
     evidence: str
     reads: tuple[str, ...] = ()
+    watches: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -37,7 +39,7 @@ class World:
         self.task = task
         db.executescript("""
             CREATE TABLE artifacts (name TEXT PRIMARY KEY, version INTEGER, content TEXT);
-            CREATE TABLE signals (target TEXT PRIMARY KEY, evidence TEXT, reads TEXT);
+            CREATE TABLE signals (target TEXT PRIMARY KEY, evidence TEXT, reads TEXT, watches TEXT);
             CREATE TABLE claims (target TEXT PRIMARY KEY, worker INTEGER);
             CREATE TABLE events (seq INTEGER PRIMARY KEY, utc TEXT, event TEXT, details TEXT);
         """)
@@ -66,8 +68,8 @@ class World:
         signals = self.task.check(contents)
         self.db.execute("DELETE FROM signals")
         self.db.executemany(
-            "INSERT INTO signals VALUES (?, ?, ?)",
-            [(signal.target, signal.evidence, json.dumps(signal.reads)) for signal in signals],
+            "INSERT INTO signals VALUES (?, ?, ?, ?)",
+            [(s.target, s.evidence, json.dumps(s.reads), json.dumps(s.watches)) for s in signals],
         )
         self._event("checked", signals={signal.target: signal.evidence for signal in signals})
 
@@ -76,26 +78,26 @@ class World:
 
     def ready_targets(self) -> frozenset[str]:
         """Defer a repair while any of its editable inputs also needs repair."""
-        reads = {target: set(json.loads(inputs)) - {target}
-                 for target, inputs in self.db.execute("SELECT target, reads FROM signals")
-                 if target in self.task.editable}
-        ready = frozenset(t for t, deps in reads.items() if deps.isdisjoint(reads))
-        if ready or not reads:
+        dependencies = {target: (set(json.loads(inputs)) | set(json.loads(watches))) - {target}
+                        for target, inputs, watches in self.db.execute("SELECT target, reads, watches FROM signals")
+                        if target in self.task.editable}
+        ready = frozenset(t for t, deps in dependencies.items() if deps.isdisjoint(dependencies))
+        if ready or not dependencies:
             return ready
         # Every pending target is blocked. Follow dependencies into a cycle and
         # permit one member to write, then check the new state before proceeding.
-        target = min(reads)
+        target = min(dependencies)
         seen = set()
         while target not in seen:
             seen.add(target)
-            target = min(reads[target] & reads.keys())
+            target = min(dependencies[target] & dependencies.keys())
         return frozenset([target])
 
     def claim(self, worker: int, eligible: frozenset[str], round_number: int) -> Job | None:
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             candidates = self.db.execute("""
-                SELECT signals.target, evidence, reads FROM signals
+                SELECT signals.target, evidence, reads, watches FROM signals
                 LEFT JOIN claims USING (target) WHERE claims.target IS NULL
                 ORDER BY signals.target
             """)
@@ -103,7 +105,7 @@ class World:
             candidates.close()
             if candidate is None:
                 return None
-            target, evidence, reads = candidate
+            target, evidence, reads, watches = candidate
             contents = {}
             versions = {}
             for name in dict.fromkeys([target, *json.loads(reads)]):
@@ -112,6 +114,9 @@ class World:
                 ).fetchone()
                 versions[name] = version
                 contents[name] = json.loads(content)
+            for name in json.loads(watches):
+                if name not in versions:
+                    versions[name] = self._version(name)
             self.db.execute("INSERT INTO claims VALUES (?, ?)", (target, worker))
             self._event("claimed", round=round_number, worker=worker, target=target,
                         versions=versions, evidence=evidence)
