@@ -17,7 +17,7 @@ def _arguments() -> argparse.ArgumentParser:
     for command in ("run", "compare"):
         mode = commands.add_parser(command, help="Run one strategy" if command == "run" else "Run both strategies")
         if command == "run":
-            mode.add_argument("--strategy", choices=("fixed", "signals"), default="signals")
+            mode.add_argument("--strategy", choices=("fixed", "signals", "ready"), default="signals")
         mode.add_argument("--workers", type=int, default=3)
         mode.add_argument("--max-calls", type=int, default=12, help="Model call budget per run")
         mode.add_argument("--out", type=Path, help="New run directory (default: under runs/)")

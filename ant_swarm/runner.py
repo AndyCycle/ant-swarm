@@ -38,8 +38,8 @@ def _action(reply: Reply) -> tuple[dict | None, str | None]:
 def run(task: Task, model: Model, output_dir: Path, *, strategy: str = "signals",
         workers: int = 3, max_calls: int = 12) -> dict:
     """Run a task into a new directory and return its summary."""
-    if strategy not in {"fixed", "signals"}:
-        raise ValueError("strategy must be fixed or signals")
+    if strategy not in {"fixed", "signals", "ready"}:
+        raise ValueError("strategy must be fixed, signals or ready")
     if workers < 1 or max_calls < 1:
         raise ValueError("workers and max_calls must be positive")
 
@@ -68,6 +68,10 @@ def run(task: Task, model: Model, output_dir: Path, *, strategy: str = "signals"
 
             round_number += 1
             jobs = []
+            if strategy == "ready":
+                targets = world.ready_targets()
+                world.record("ready", round=round_number, targets=sorted(targets))
+                eligibility = [targets] * workers
             for worker, eligible in enumerate(eligibility, 1):
                 job = world.claim(worker, eligible, round_number)
                 if job is not None:

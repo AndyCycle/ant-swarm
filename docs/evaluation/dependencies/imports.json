@@ -1,0 +1,198 @@
+{
+  "revision": "be85048ca264433d901409a085c0397a9936450a",
+  "entries": [
+    "ant_swarm.__main__",
+    "examples.llm_colony",
+    "benchmarks.audit_coordination",
+    "benchmarks.run_coordination",
+    "benchmarks.verify_closed_prefix"
+  ],
+  "modules": {
+    "ant_swarm.__main__": {
+      "inputs": [
+        "ant_swarm.leaderboard",
+        "ant_swarm.models",
+        "ant_swarm.runner",
+        "ant_swarm.world"
+      ],
+      "source": "0402278f291eb7fb6bc62b056faabacd21151d06396341649983451de815a9f7"
+    },
+    "ant_swarm.leaderboard": {
+      "inputs": [
+        "ant_swarm.models",
+        "ant_swarm.world"
+      ],
+      "source": "610d3b3cc7e4c69802f624a39cfe1cf83ce6b2c216f07d8c402149ab9cba57ec"
+    },
+    "ant_swarm.models": {
+      "inputs": [],
+      "source": "fb0d00bc03c2e7de640c9796e3a7a4630485af8ff6c1b981da77a0f9d23387da"
+    },
+    "ant_swarm.world": {
+      "inputs": [],
+      "source": "524c04e99b614a7331c2b15ca4a80252844a8a0d910ecfc30c90f4a1e63ba51b"
+    },
+    "ant_swarm.runner": {
+      "inputs": [
+        "ant_swarm.models",
+        "ant_swarm.world"
+      ],
+      "source": "eec8137b42f8660af4d8e1638098c3d9217d37014793c76759770be673073633"
+    },
+    "examples.llm_colony": {
+      "inputs": [
+        "ant_swarm"
+      ],
+      "source": "dbe4d33ad0b1db85f1d9707c05766fa2b00dff5585db17a0cde6eff538757b24"
+    },
+    "ant_swarm": {
+      "inputs": [
+        "ant_swarm.colony",
+        "ant_swarm.models",
+        "ant_swarm.runner",
+        "ant_swarm.world"
+      ],
+      "source": "cc0bfe18d662762179034bedd9eb11c61c881194c8915b8154bbbb563f61fa63"
+    },
+    "ant_swarm.colony": {
+      "inputs": [
+        "ant_swarm.models",
+        "ant_swarm.traces"
+      ],
+      "source": "889737ed235dc9ed371b58ad39bd59653f6d38daa0e07cb281a9a3d5f9eec5d2"
+    },
+    "ant_swarm.traces": {
+      "inputs": [],
+      "source": "8234730beda6e498e8a74087a2d1ead8dcd38f6b1af60fdddc72e76d74b1825f"
+    },
+    "benchmarks.audit_coordination": {
+      "inputs": [
+        "benchmarks.coordination_fixtures",
+        "benchmarks.coordination_models",
+        "benchmarks.coordination_stats",
+        "benchmarks.usable_agents"
+      ],
+      "source": "5d7fab0ad6e9d336bf209ed1076677d689a945765dc929cc236a10c4ff0dba9e"
+    },
+    "benchmarks.coordination_fixtures": {
+      "inputs": [
+        "benchmarks.colony_suite",
+        "benchmarks.cross_domain",
+        "benchmarks.dec05_suite",
+        "benchmarks.expanded_sql",
+        "benchmarks.expanded_suite",
+        "benchmarks.further_suite",
+        "benchmarks.prepare_expanded_alfworld",
+        "benchmarks.usable_agents"
+      ],
+      "source": "77bb102462ef784cfdd5936bcd6d0bf0e927da640106a06005bc752823936899"
+    },
+    "benchmarks.colony_suite": {
+      "inputs": [
+        "benchmarks.dec05_suite",
+        "benchmarks.further_suite"
+      ],
+      "source": "898c39665f820edf2c2679bffcc69f26f2f0c366475c73a2c09a83e1bee59db7"
+    },
+    "benchmarks.dec05_suite": {
+      "inputs": [
+        "benchmarks.cross_domain",
+        "benchmarks.usable_agents"
+      ],
+      "source": "b7fa0c5f5200e6502c0e4be4f10ea45b3865704eadedb2e585d1338a8359a058"
+    },
+    "benchmarks.cross_domain": {
+      "inputs": [
+        "benchmarks.usable_agents"
+      ],
+      "source": "2973891aea81f3cefbe0336a1d59602b02978244042b98e18faad87b6709180e"
+    },
+    "benchmarks.usable_agents": {
+      "inputs": [],
+      "source": "7445730f65cc2324017eb7961e6ac294e6f22e721951eb15c7a58acf5187c545"
+    },
+    "benchmarks.further_suite": {
+      "inputs": [
+        "benchmarks.cross_domain",
+        "benchmarks.expanded_suite",
+        "benchmarks.usable_agents"
+      ],
+      "source": "ed51184e75516122d6fbbe442c8a06c25a3f62e0e0555c073f230b673ff7da92"
+    },
+    "benchmarks.expanded_suite": {
+      "inputs": [
+        "benchmarks.cross_domain",
+        "benchmarks.expanded_sql",
+        "benchmarks.expanded_static",
+        "benchmarks.usable_agents"
+      ],
+      "source": "4c45f5f09337fb1ba36fe9fa2be9903f4964a7bf7a136bc4f90f618a1f877782"
+    },
+    "benchmarks.expanded_sql": {
+      "inputs": [
+        "benchmarks.usable_agents"
+      ],
+      "source": "af5a13082e1a56ffbbd0606a6e050cde28e2053f60d2396c3dd54f7ece17477f"
+    },
+    "benchmarks.expanded_static": {
+      "inputs": [
+        "benchmarks.usable_agents"
+      ],
+      "source": "3ecab05f3e22d99d4adba40d002914d50b5216e6a780a8d4ab13c5a2c3980a8e"
+    },
+    "benchmarks.prepare_expanded_alfworld": {
+      "inputs": [
+        "benchmarks.usable_agents"
+      ],
+      "source": "b4bb00e02bec6ede5b73242b7acaae9ff8c1868fac6580f0036529ccb39e3b95"
+    },
+    "benchmarks.coordination_models": {
+      "inputs": [
+        "ant_swarm"
+      ],
+      "source": "7f0ebba0f94c45952625d39a727f45752490da9cf873ae20d0ab5fe6b9e588a4"
+    },
+    "benchmarks.coordination_stats": {
+      "inputs": [],
+      "source": "55533de7500bc2d6da335aaaf8f55aad9cca89da93eaa0eca82dc8444ec60bcd"
+    },
+    "benchmarks.run_coordination": {
+      "inputs": [
+        "ant_swarm",
+        "benchmarks.colony_public_checks",
+        "benchmarks.coordination_fixtures",
+        "benchmarks.coordination_models",
+        "benchmarks.coordination_terminal",
+        "benchmarks.usable_agents"
+      ],
+      "source": "c1f1382a4f0ee9e5e95c0ceaf0f7994faec30b23397ae4bbecfdf5fa4b99b478"
+    },
+    "benchmarks.colony_public_checks": {
+      "inputs": [],
+      "source": "15f7a6ca42bc61e1a5aaab56afdb3ef0c03361eead749618c5736a81f6e9c133"
+    },
+    "benchmarks.coordination_terminal": {
+      "inputs": [],
+      "source": "19363ad23133e881bf3e4dcd9127213a69f1dc0eabe303f063f6a1ca4360f773"
+    },
+    "benchmarks.verify_closed_prefix": {
+      "inputs": [
+        "benchmarks.coordination_fixtures",
+        "benchmarks.coordination_models",
+        "benchmarks.coordination_terminal",
+        "benchmarks.usable_agents",
+        "benchmarks.verify_legacy_coordination"
+      ],
+      "source": "0e3dd62d6ce8e14585e2362017075cff6369031f29caf5c45b5b4705d8e20050"
+    },
+    "benchmarks.verify_legacy_coordination": {
+      "inputs": [
+        "ant_swarm",
+        "ant_swarm.colony",
+        "benchmarks.coordination_fixtures",
+        "benchmarks.usable_agents"
+      ],
+      "source": "07ac1983e9f94ec8f7f5b7f001c3c15923e7fddfc90b85d6f6e372f42ecaf9f8"
+    }
+  }
+}

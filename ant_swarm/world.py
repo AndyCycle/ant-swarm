@@ -74,6 +74,23 @@ class World:
     def pending(self) -> dict[str, str]:
         return dict(self.db.execute("SELECT target, evidence FROM signals ORDER BY target"))
 
+    def ready_targets(self) -> frozenset[str]:
+        """Defer a repair while any of its editable inputs also needs repair."""
+        reads = {target: set(json.loads(inputs)) - {target}
+                 for target, inputs in self.db.execute("SELECT target, reads FROM signals")
+                 if target in self.task.editable}
+        ready = frozenset(t for t, deps in reads.items() if deps.isdisjoint(reads))
+        if ready or not reads:
+            return ready
+        # Every pending target is blocked. Follow dependencies into a cycle and
+        # permit one member to write, then check the new state before proceeding.
+        target = min(reads)
+        seen = set()
+        while target not in seen:
+            seen.add(target)
+            target = min(reads[target] & reads.keys())
+        return frozenset([target])
+
     def claim(self, worker: int, eligible: frozenset[str], round_number: int) -> Job | None:
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
