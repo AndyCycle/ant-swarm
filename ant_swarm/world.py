@@ -1,5 +1,6 @@
 import json
 import sqlite3
+from collections import Counter
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -76,12 +77,18 @@ class World:
     def pending(self) -> dict[str, str]:
         return dict(self.db.execute("SELECT target, evidence FROM signals ORDER BY target"))
 
-    def ready_targets(self) -> frozenset[str]:
+    def ready_targets(self, *, demand_slots: int | None = None) -> frozenset[str]:
         """Defer a repair while any of its editable inputs also needs repair."""
         dependencies = {target: (set(json.loads(inputs)) | set(json.loads(watches))) - {target}
                         for target, inputs, watches in self.db.execute("SELECT target, reads, watches FROM signals")
                         if target in self.task.editable}
         ready = frozenset(t for t, deps in dependencies.items() if deps.isdisjoint(dependencies))
+        if demand_slots is not None and len(ready) > demand_slots:
+            # Each open target contributes one vote per relevant upstream target.
+            votes = Counter(dep for deps in dependencies.values() for dep in deps if dep in ready)
+            selected = sorted(ready, key=lambda t: (-votes[t], t))[:demand_slots]
+            self.record("demand", waiting={t: votes[t] for t in sorted(ready)}, selected=selected)
+            return frozenset(selected)
         if ready or not dependencies:
             return ready
         # Every pending target is blocked. Follow dependencies into a cycle and

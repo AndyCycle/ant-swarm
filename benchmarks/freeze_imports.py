@@ -13,9 +13,16 @@ from zipfile import ZipFile
 REVISION = "be85048ca264433d901409a085c0397a9936450a"
 ENTRIES = ("ant_swarm.__main__", "examples.llm_colony", "benchmarks.audit_coordination",
            "benchmarks.run_coordination", "benchmarks.verify_closed_prefix")
+ADDITIONAL = tuple("benchmarks." + name for name in (
+    "summarize_colony_eval", "run_codex_dec05", "matched_executor", "run_new_domains_dec05",
+    "validate_dec05_artifacts", "compare_swepro", "run_usable_agents", "colony_executor", "run_further",
+    "validate_colony_eval", "summarize_dec05", "compare_loopx", "audit_ant_design_dec05", "audit_dec05",
+    "loopx_matched", "run_expanded", "run_colony_eval", "resume_colony_fmt", "matched_executor_dec05",
+    "run_cross_domain",
+))
 
 
-def manifest():
+def manifest(entries=ENTRIES):
     archive = subprocess.check_output(["git", "archive", "--format=zip", REVISION,
                                        "ant_swarm", "examples", "benchmarks"])
     with ZipFile(BytesIO(archive)) as source:
@@ -42,14 +49,16 @@ def manifest():
         for dep in inputs:
             visit(dep)
 
-    for entry in ENTRIES:
+    for entry in entries:
         visit(entry)
-    return dict(revision=REVISION, entries=ENTRIES, modules=modules)
+    return dict(revision=REVISION, entries=entries, modules=modules)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--additional", action="store_true", help="Use the 20 additional scheduling roots")
     args = parser.parse_args()
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(manifest(), indent=2) + "\n", encoding="utf-8")
+    inputs = manifest(ADDITIONAL if args.additional else ENTRIES)
+    args.out.write_text(json.dumps(inputs, indent=2) + "\n", encoding="utf-8")

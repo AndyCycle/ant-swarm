@@ -1,0 +1,379 @@
+{
+  "revision": "be85048ca264433d901409a085c0397a9936450a",
+  "entries": [
+    "benchmarks.summarize_colony_eval",
+    "benchmarks.run_codex_dec05",
+    "benchmarks.matched_executor",
+    "benchmarks.run_new_domains_dec05",
+    "benchmarks.validate_dec05_artifacts",
+    "benchmarks.compare_swepro",
+    "benchmarks.run_usable_agents",
+    "benchmarks.colony_executor",
+    "benchmarks.run_further",
+    "benchmarks.validate_colony_eval",
+    "benchmarks.summarize_dec05",
+    "benchmarks.compare_loopx",
+    "benchmarks.audit_ant_design_dec05",
+    "benchmarks.audit_dec05",
+    "benchmarks.loopx_matched",
+    "benchmarks.run_expanded",
+    "benchmarks.run_colony_eval",
+    "benchmarks.resume_colony_fmt",
+    "benchmarks.matched_executor_dec05",
+    "benchmarks.run_cross_domain"
+  ],
+  "modules": {
+    "benchmarks.summarize_colony_eval": {
+      "inputs": [
+        "benchmarks.colony_suite",
+        "benchmarks.summarize_further",
+        "benchmarks.usable_agents"
+      ],
+      "source": "c63d994d4371fafa900b127dd4e82ab0515041bc94d08d5653742abf5ab5a0a5"
+    },
+    "benchmarks.colony_suite": {
+      "inputs": [
+        "benchmarks.dec05_suite",
+        "benchmarks.further_suite"
+      ],
+      "source": "898c39665f820edf2c2679bffcc69f26f2f0c366475c73a2c09a83e1bee59db7"
+    },
+    "benchmarks.dec05_suite": {
+      "inputs": [
+        "benchmarks.cross_domain",
+        "benchmarks.usable_agents"
+      ],
+      "source": "b7fa0c5f5200e6502c0e4be4f10ea45b3865704eadedb2e585d1338a8359a058"
+    },
+    "benchmarks.cross_domain": {
+      "inputs": [
+        "benchmarks.usable_agents"
+      ],
+      "source": "2973891aea81f3cefbe0336a1d59602b02978244042b98e18faad87b6709180e"
+    },
+    "benchmarks.usable_agents": {
+      "inputs": [],
+      "source": "7445730f65cc2324017eb7961e6ac294e6f22e721951eb15c7a58acf5187c545"
+    },
+    "benchmarks.further_suite": {
+      "inputs": [
+        "benchmarks.cross_domain",
+        "benchmarks.expanded_suite",
+        "benchmarks.usable_agents"
+      ],
+      "source": "ed51184e75516122d6fbbe442c8a06c25a3f62e0e0555c073f230b673ff7da92"
+    },
+    "benchmarks.expanded_suite": {
+      "inputs": [
+        "benchmarks.cross_domain",
+        "benchmarks.expanded_sql",
+        "benchmarks.expanded_static",
+        "benchmarks.usable_agents"
+      ],
+      "source": "4c45f5f09337fb1ba36fe9fa2be9903f4964a7bf7a136bc4f90f618a1f877782"
+    },
+    "benchmarks.expanded_sql": {
+      "inputs": [
+        "benchmarks.usable_agents"
+      ],
+      "source": "af5a13082e1a56ffbbd0606a6e050cde28e2053f60d2396c3dd54f7ece17477f"
+    },
+    "benchmarks.expanded_static": {
+      "inputs": [
+        "benchmarks.usable_agents"
+      ],
+      "source": "3ecab05f3e22d99d4adba40d002914d50b5216e6a780a8d4ab13c5a2c3980a8e"
+    },
+    "benchmarks.summarize_further": {
+      "inputs": [
+        "benchmarks.further_suite",
+        "benchmarks.usable_agents"
+      ],
+      "source": "491a8d5a6e263cd1d347571225f2ed41ecdc1d7d113db15a6628de85ec14b6fe"
+    },
+    "benchmarks.run_codex_dec05": {
+      "inputs": [
+        "benchmarks.codex_deepseek",
+        "benchmarks.further_suite",
+        "benchmarks.usable_agents"
+      ],
+      "source": "03bd0d617f1c2f649171ec71f21e52c41b891da172a7c5033aba26b61019c87a"
+    },
+    "benchmarks.codex_deepseek": {
+      "inputs": [
+        "benchmarks.prepare_codex_deepseek",
+        "benchmarks.usable_agents"
+      ],
+      "source": "10ff82fa74653178f4dae584e4c7b7bb25e017cbe7aa17b24871bae2ad2b099e"
+    },
+    "benchmarks.prepare_codex_deepseek": {
+      "inputs": [
+        "benchmarks.usable_agents"
+      ],
+      "source": "b0e9f16faf4a2d69480b273d65c2d19d5b61a7bac1c532b8f351b2143fb0e12d"
+    },
+    "benchmarks.matched_executor": {
+      "inputs": [
+        "ant_swarm",
+        "ant_swarm.world",
+        "benchmarks.compare_swepro",
+        "benchmarks.usable_agents"
+      ],
+      "source": "5d94196e03b6014b4917efc075e330cade19c606304963926a7b9f88cd316d3a"
+    },
+    "ant_swarm": {
+      "inputs": [
+        "ant_swarm.colony",
+        "ant_swarm.models",
+        "ant_swarm.runner",
+        "ant_swarm.world"
+      ],
+      "source": "cc0bfe18d662762179034bedd9eb11c61c881194c8915b8154bbbb563f61fa63"
+    },
+    "ant_swarm.colony": {
+      "inputs": [
+        "ant_swarm.models",
+        "ant_swarm.traces"
+      ],
+      "source": "889737ed235dc9ed371b58ad39bd59653f6d38daa0e07cb281a9a3d5f9eec5d2"
+    },
+    "ant_swarm.models": {
+      "inputs": [],
+      "source": "fb0d00bc03c2e7de640c9796e3a7a4630485af8ff6c1b981da77a0f9d23387da"
+    },
+    "ant_swarm.traces": {
+      "inputs": [],
+      "source": "8234730beda6e498e8a74087a2d1ead8dcd38f6b1af60fdddc72e76d74b1825f"
+    },
+    "ant_swarm.runner": {
+      "inputs": [
+        "ant_swarm.models",
+        "ant_swarm.world"
+      ],
+      "source": "eec8137b42f8660af4d8e1638098c3d9217d37014793c76759770be673073633"
+    },
+    "ant_swarm.world": {
+      "inputs": [],
+      "source": "524c04e99b614a7331c2b15ca4a80252844a8a0d910ecfc30c90f4a1e63ba51b"
+    },
+    "benchmarks.compare_swepro": {
+      "inputs": [
+        "ant_swarm",
+        "ant_swarm.models",
+        "ant_swarm.runner",
+        "ant_swarm.world",
+        "benchmarks.compare_agentdojo",
+        "benchmarks.compare_architectures",
+        "benchmarks.compare_loopx",
+        "benchmarks.pilot"
+      ],
+      "source": "c44ce6d05b0ef0756e6352408f23a38e3bbb38b7166375a6891f9e126da311c6"
+    },
+    "benchmarks.compare_agentdojo": {
+      "inputs": [
+        "ant_swarm",
+        "ant_swarm.models",
+        "ant_swarm.runner",
+        "ant_swarm.world",
+        "benchmarks.compare_architectures",
+        "benchmarks.compare_loopx",
+        "benchmarks.pilot"
+      ],
+      "source": "3a7430b9076d4fb6b6ccadb51d0682843b9839298a1ef9fa179f9a9180743bc9"
+    },
+    "benchmarks.compare_architectures": {
+      "inputs": [
+        "ant_swarm",
+        "benchmarks.pilot"
+      ],
+      "source": "ea82b7f1e26c190ce356b699c6083843d2d7b88563fd91adc1fdf1973fdd7e49"
+    },
+    "benchmarks.pilot": {
+      "inputs": [
+        "ant_swarm"
+      ],
+      "source": "9acdaa0f60b70ada4497357cd4b45e4e77515a270cb0443b8de760b369aff19f"
+    },
+    "benchmarks.compare_loopx": {
+      "inputs": [
+        "ant_swarm",
+        "ant_swarm.runner",
+        "ant_swarm.world",
+        "benchmarks.compare_architectures",
+        "benchmarks.pilot"
+      ],
+      "source": "8b2c1b74c8fbf5006dd22adf1db2ec04eb74d0ca0c05d492336351d9ff5b2283"
+    },
+    "benchmarks.run_new_domains_dec05": {
+      "inputs": [
+        "benchmarks.aider_controller_dec05",
+        "benchmarks.codex_deepseek",
+        "benchmarks.dec05_suite",
+        "benchmarks.further_mini",
+        "benchmarks.loopx_matched",
+        "benchmarks.matched_executor_dec05",
+        "benchmarks.usable_agents"
+      ],
+      "source": "649111667b87edb657d6bfaa3cef828500e3c1c6540380aa468b8c38e366a287"
+    },
+    "benchmarks.aider_controller_dec05": {
+      "inputs": [
+        "benchmarks.usable_agents"
+      ],
+      "source": "ae9ad520e40f3eda790fbceb82db1078d6c7668344a64c51a57c9dfaebe2fdd0"
+    },
+    "benchmarks.further_mini": {
+      "inputs": [
+        "benchmarks.usable_agents"
+      ],
+      "source": "621c83b2b8384e26f5974f592aedba2429a9daaf7c9689501db3efbec287280d"
+    },
+    "benchmarks.loopx_matched": {
+      "inputs": [
+        "benchmarks.compare_loopx",
+        "benchmarks.matched_executor",
+        "benchmarks.usable_agents"
+      ],
+      "source": "2cb5c7c8836ef20f0ac897d8e9de58390c2776dc0ae148b8f11b739612107e4d"
+    },
+    "benchmarks.matched_executor_dec05": {
+      "inputs": [
+        "ant_swarm",
+        "ant_swarm.world",
+        "benchmarks.compare_swepro",
+        "benchmarks.usable_agents"
+      ],
+      "source": "c77d2939553224994b4c8f79b0b7b8e2ad9f37d3dffef21cf2af1c3c3e090d4a"
+    },
+    "benchmarks.validate_dec05_artifacts": {
+      "inputs": [
+        "benchmarks.dec05_suite",
+        "benchmarks.further_suite",
+        "benchmarks.summarize_dec05",
+        "benchmarks.usable_agents"
+      ],
+      "source": "afe6fd613854fb52cb8ecf29d60fd0c5191a9e3ecd016c954cb34577ddd5438f"
+    },
+    "benchmarks.summarize_dec05": {
+      "inputs": [
+        "benchmarks.dec05_suite",
+        "benchmarks.further_suite",
+        "benchmarks.summarize_further",
+        "benchmarks.usable_agents"
+      ],
+      "source": "4cd302a79fab8f04e277472a51b2c762c42075df5746c3e71468f505472a01db"
+    },
+    "benchmarks.run_usable_agents": {
+      "inputs": [
+        "ant_swarm",
+        "ant_swarm.models",
+        "ant_swarm.world",
+        "benchmarks.compare_swepro",
+        "benchmarks.usable_agents"
+      ],
+      "source": "542e405f5160a368e85d41562c2d1446271855150fdf5378d47086ee80d0cc2a"
+    },
+    "benchmarks.colony_executor": {
+      "inputs": [
+        "ant_swarm",
+        "ant_swarm.colony",
+        "benchmarks.colony_public_checks",
+        "benchmarks.colony_suite",
+        "benchmarks.compare_swepro",
+        "benchmarks.usable_agents"
+      ],
+      "source": "d32f94e3c0ebf38aef5eabb35ed4af5965e6245c5721f547e6070b55f8690c5a"
+    },
+    "benchmarks.colony_public_checks": {
+      "inputs": [],
+      "source": "15f7a6ca42bc61e1a5aaab56afdb3ef0c03361eead749618c5736a81f6e9c133"
+    },
+    "benchmarks.run_further": {
+      "inputs": [
+        "benchmarks.aider_controller",
+        "benchmarks.further_mini",
+        "benchmarks.further_suite",
+        "benchmarks.loopx_matched",
+        "benchmarks.matched_executor",
+        "benchmarks.usable_agents"
+      ],
+      "source": "0af37ab61455e99700de444bbd31a293657e1818f6e2b105834350e1d17e9c7a"
+    },
+    "benchmarks.aider_controller": {
+      "inputs": [
+        "benchmarks.usable_agents"
+      ],
+      "source": "c542385c1ca8848f531f666bd4e18d262d1e514b893e91e30779dbe187b55517"
+    },
+    "benchmarks.validate_colony_eval": {
+      "inputs": [
+        "benchmarks.colony_suite",
+        "benchmarks.run_colony_eval",
+        "benchmarks.summarize_further",
+        "benchmarks.usable_agents"
+      ],
+      "source": "e6d581399b75b6a2640577ced546092b4c23c75e9bf69d4b5b254c9d0f1c47a9"
+    },
+    "benchmarks.run_colony_eval": {
+      "inputs": [
+        "benchmarks.colony_executor",
+        "benchmarks.colony_suite",
+        "benchmarks.further_mini",
+        "benchmarks.loopx_matched",
+        "benchmarks.matched_executor_dec05",
+        "benchmarks.summarize_colony_eval",
+        "benchmarks.usable_agents"
+      ],
+      "source": "3df12c27f20ce18f9f03cffd4f3958fa927373373834201ac9bf0aae8ca8b70c"
+    },
+    "benchmarks.audit_ant_design_dec05": {
+      "inputs": [
+        "ant_swarm",
+        "ant_swarm.leaderboard",
+        "ant_swarm.world",
+        "benchmarks.matched_executor_dec05"
+      ],
+      "source": "d00081f76c3029b783c539302d3626da084f4e6a4f508f922f41e5ada8414fc7"
+    },
+    "ant_swarm.leaderboard": {
+      "inputs": [
+        "ant_swarm.models",
+        "ant_swarm.world"
+      ],
+      "source": "610d3b3cc7e4c69802f624a39cfe1cf83ce6b2c216f07d8c402149ab9cba57ec"
+    },
+    "benchmarks.audit_dec05": {
+      "inputs": [
+        "benchmarks.dec05_suite",
+        "benchmarks.further_suite",
+        "benchmarks.summarize_dec05",
+        "benchmarks.usable_agents"
+      ],
+      "source": "f398fdc44be395591280b0e4d7a15b38caf2fabfe96205b5680c111b902461cd"
+    },
+    "benchmarks.run_expanded": {
+      "inputs": [
+        "benchmarks.expanded_suite",
+        "benchmarks.run_usable_agents"
+      ],
+      "source": "171604b3a3c1db3a4c1682095029ab6cefc7c06af78af95f349c6d1335330d76"
+    },
+    "benchmarks.resume_colony_fmt": {
+      "inputs": [
+        "ant_swarm",
+        "ant_swarm.colony",
+        "benchmarks.colony_public_checks",
+        "benchmarks.colony_suite",
+        "benchmarks.usable_agents"
+      ],
+      "source": "3473677994f6ccd056fe36199c66ecab8a9573f4836f908f2e495f3e6ce6fdb3"
+    },
+    "benchmarks.run_cross_domain": {
+      "inputs": [
+        "benchmarks.cross_domain",
+        "benchmarks.run_usable_agents"
+      ],
+      "source": "d6349584317d38dc15174eca30b22ff6097976b687261a23dec80df1e1809d4e"
+    }
+  }
+}

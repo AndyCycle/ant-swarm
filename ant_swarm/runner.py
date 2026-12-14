@@ -38,8 +38,8 @@ def _action(reply: Reply) -> tuple[dict | None, str | None]:
 def run(task: Task, model: Model, output_dir: Path, *, strategy: str = "signals",
         workers: int = 3, max_calls: int = 12) -> dict:
     """Run a task into a new directory and return its summary."""
-    if strategy not in {"fixed", "signals", "ready"}:
-        raise ValueError("strategy must be fixed, signals or ready")
+    if strategy not in {"fixed", "signals", "ready", "demand"}:
+        raise ValueError("strategy must be fixed, signals, ready or demand")
     if workers < 1 or max_calls < 1:
         raise ValueError("workers and max_calls must be positive")
 
@@ -51,6 +51,8 @@ def run(task: Task, model: Model, output_dir: Path, *, strategy: str = "signals"
     ]
     outcomes = Counter()
     usage = Counter()
+    written = set()
+    input_bytes = 0
     calls_with_usage = calls = round_number = recovery_width = 0
     change_time = None
     change_round = None
@@ -68,8 +70,9 @@ def run(task: Task, model: Model, output_dir: Path, *, strategy: str = "signals"
 
             round_number += 1
             jobs = []
-            if strategy == "ready":
-                targets = world.ready_targets()
+            if strategy in ("ready", "demand"):
+                slots = min(workers, max_calls - calls) if strategy == "demand" else None
+                targets = world.ready_targets(demand_slots=slots)
                 world.record("ready", round=round_number, targets=sorted(targets))
                 eligibility = [targets] * workers
             for worker, eligible in enumerate(eligibility, 1):
@@ -83,8 +86,12 @@ def run(task: Task, model: Model, output_dir: Path, *, strategy: str = "signals"
                 recovery_width = max(recovery_width, len(jobs))
             attempts = []
             for job in jobs:
-                world.record("model_requested", round=round_number, worker=job.worker, target=job.target)
-                attempts.append((job, pool.submit(model.generate, _messages(job))))
+                messages = _messages(job)
+                size = sum(len(m["content"].encode("utf-8")) for m in messages)
+                input_bytes += size
+                world.record("model_requested", round=round_number, worker=job.worker, target=job.target,
+                             input_bytes=size)
+                attempts.append((job, pool.submit(model.generate, messages)))
                 calls += 1
 
             if task.migration and change_time is None:
@@ -111,7 +118,10 @@ def run(task: Task, model: Model, output_dir: Path, *, strategy: str = "signals"
                         calls_with_usage += 1
                         usage.update(reply.usage)
                     content, error = _action(reply)
-                outcomes[world.finish(job, round_number, content, error)] += 1
+                outcome = world.finish(job, round_number, content, error)
+                outcomes[outcome] += 1
+                if outcome == "committed":
+                    written.add(job.target)
 
             world.record("round_finished", round=round_number, claimed=len(jobs), pending=world.pending())
             if outcomes["model_error"] and world.pending():
@@ -124,7 +134,9 @@ def run(task: Task, model: Model, output_dir: Path, *, strategy: str = "signals"
             "status": status,
             "workers": workers,
             "calls": calls,
+            "input_bytes": input_bytes,
             "commits": outcomes["committed"],
+            "rewrites": outcomes["committed"] - len(written),
             "stale": outcomes["stale"],
             "rejected": outcomes["action_rejected"],
             "model_errors": outcomes["model_error"],

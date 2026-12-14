@@ -46,7 +46,11 @@ def graphs(seed):
     for kind in ("independent", "chain", "diamond", "layers", "irregular"):
         for size in (9, 18, 27):
             yield "generated", kind, synthetic(kind, size, seed)
-    source = json.loads(IMPORTS.read_text(encoding="utf-8"))
+    yield from module_graphs(IMPORTS)
+
+
+def module_graphs(path):
+    source = json.loads(path.read_text(encoding="utf-8"))
     modules = source["modules"]
     for entry in source["entries"]:
         members = {entry}
@@ -128,9 +132,9 @@ def with_ancestors(task, *, send_contents):
 
 def measure(directory, task, expected, strategy):
     scheduling = strategy
-    if strategy in ("all_inputs", "watch"):
+    if strategy in ("all_inputs", "watch", "demand"):
         task = with_ancestors(task, send_contents=strategy == "all_inputs")
-        scheduling = "ready"
+        scheduling = "demand" if strategy == "demand" else "ready"
     summary = run(task, Builder(), directory, strategy=scheduling, workers=3, max_calls=36)
     database = directory / "world.sqlite3"
     with closing(sqlite3.connect(database)) as db:
@@ -141,6 +145,7 @@ def measure(directory, task, expected, strategy):
         claims[event["round"]].add(event["target"])
     conflicts = sum(len(set(expected[target]["inputs"]) & group) for group in claims.values() for target in group)
     assert (actual == expected) == (summary["status"] == "passed")
+    assert rewrites == summary["rewrites"] and summary["input_bytes"] == summary["usage"]["input_bytes"]
     assert sum(map(len, claims.values())) == summary["calls"] <= 36
     assert summary["calls"] == summary["commits"] + summary["stale"]
     assert max(map(len, claims.values())) <= 3
@@ -178,15 +183,18 @@ def summarize(rows):
     return report
 
 
-def benchmark(out, strategies):
+def benchmark(out, strategies, case=None, *, additional=False):
     out.mkdir(parents=True)
     rows = []
     with (out / "cases.csv").open("w", encoding="utf-8", newline="") as stream:
-        for seed in range(6):
-            for source, kind, graph in graphs(seed):
+        for seed in (range(6, 10) if additional else range(6)):
+            selected = module_graphs(IMPORTS.with_name("additional-imports.json")) if additional else graphs(seed)
+            for source, kind, graph in selected:
                 for change in ("cold", "partial"):
-                    task, expected = instance(graph, seed, change)
                     name = f"{seed}-{kind}-{len(graph)}-{change}"
+                    if case and case != name:
+                        continue
+                    task, expected = instance(graph, seed, change)
                     for strategy in strategies:
                         result = measure(out / name / strategy, task, expected, strategy)
                         row = dict(case=name, source=source, graph=kind, size=len(graph), seed=seed, change=change,
@@ -196,6 +204,8 @@ def benchmark(out, strategies):
                             writer.writeheader()
                         writer.writerow(row)
                         rows.append(row)
+                    if case:
+                        return rows
                 stream.flush()
                 print("Completed", len(rows), "runs", seed, kind, len(graph), flush=True)
     return rows
@@ -205,14 +215,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--metrics", type=Path, help="Only recompute the summary from an existing CSV")
-    parser.add_argument("--strategies", nargs="+", choices=STRATEGIES, default=STRATEGIES)
+    parser.add_argument("--strategies", nargs="+", choices=(*STRATEGIES, "demand"), default=STRATEGIES)
+    parser.add_argument("--additional", action="store_true", help="Use the 20 additional module graphs and seeds 6 to 9")
+    parser.add_argument("--case", help="Run a single scenario, e.g. 0-chain-18-partial")
     args = parser.parse_args()
     if args.metrics:
         with args.metrics.open(encoding="utf-8", newline="") as stream:
             cases = list(csv.DictReader(stream))
         args.out.mkdir(parents=True, exist_ok=True)
     else:
-        cases = benchmark(args.out, args.strategies)
+        cases = benchmark(args.out, args.strategies, args.case, additional=args.additional)
+        if not cases:
+            parser.error(f"No scenario named {args.case}")
     stats = summarize(cases)
     print(json.dumps(stats["all"], indent=2))
     (args.out / "summary.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
