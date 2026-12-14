@@ -6,7 +6,7 @@ from copy import deepcopy
 from ant_swarm import Reply, run_colony
 from ant_swarm.colony import TRACE_TOOLS
 from benchmarks.coordination_models import Channel, frames
-from benchmarks.coordination_stats import paired
+from benchmarks.coordination_stats import FIELDS, paired, progress_summary
 from benchmarks.run_coordination import ARMS, plan
 
 
@@ -33,6 +33,22 @@ class ControlModel:
 
 
 class ExperimentalControls(unittest.TestCase):
+    def test_partial_second_round_preserves_first_round_and_excludes_unmatched_scores(self):
+        rows = [dict(dict.fromkeys(FIELDS, 0), panel="holdout", repeat=rep, case=name, arm=arm,
+                     benchmark="fixture", seconds=1, active_workers=1, status="candidate_delivered",
+                     estimated_yuan=.01, initial_wave=0)
+                for rep in (1, 2) for name in ("a", "b") for arm in ARMS
+                if (rep, name, arm) != (2, "b", "notes")]
+        result = progress_summary(rows, samples=10)
+        self.assertEqual(result["coverage"]["scored"], 23)
+        self.assertEqual(result["coverage"]["paired_episodes"], 18)
+        self.assertEqual(result["coverage"]["incomplete"][0]["case"], "b")
+        for panel, n, reps in (("holdout_1", 2, 1), ("holdout_2", 1, 1), ("holdout", 1, 2)):
+            comparison = result["panels"][panel]["contrasts"]["traces-legacy"]
+            self.assertEqual((comparison["tasks"], comparison["repeats"]), (n, reps))
+        with self.assertRaises(ValueError):
+            progress_summary(rows + rows[:1], samples=10)
+
     def test_a_note_costs_no_extra_turn_and_cannot_modify_other_arms(self):
         before = deepcopy(TRACE_TOOLS)
         models = {}

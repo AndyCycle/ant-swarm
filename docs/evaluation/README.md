@@ -1,5 +1,7 @@
 # 固定 48 题的评测结果
 
+2026-12-15 的[模型替换与续跑报告](coordination/resumed/README.md)记录了 GPT-6.1-Sol 和 DeepSeek Flash 在同一套 Ant Swarm 控制器下的配对成绩。
+
 2026-12-14 另做了[环境证据与文字交接的六组对照](coordination/README.md)和[并发领取的依赖实验](dependencies/README.md)。前者使用真实模型，后者用确定性构建程序隔离调度影响，样本和统计口径单独列出。
 
 2026-12-05，五组各运行相同的 48 道任务一次，共 240 份新评分，未复用旧对照。题集为 BIRD、DAbench、BigCodeBench Hard、ALFWorld、ScienceWorld、AppWorld、InterCode-CTF、SWE-bench Multilingual 各六题。该结果是本仓库指定接入方式下的小子集实测。

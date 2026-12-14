@@ -29,6 +29,13 @@ jobs:
         run: |
           python -m benchmarks.coordination_stats docs/evaluation/coordination/case-metrics.csv --out runs/ci-summary.json
           diff -u docs/evaluation/coordination/summary.json runs/ci-summary.json
+          panel=docs/evaluation/coordination/resumed
+          python -m benchmarks.coordination_stats "$panel/case-metrics.csv" --by-round --out runs/ci-rounds.json
+          diff -u "$panel/summary.json" runs/ci-rounds.json
+          python -m benchmarks.audit_codex_colony --metrics "$panel/models.csv" --out runs/ci-models
+          python -m benchmarks.audit_codex_colony --short --metrics "$panel/short.csv" --out runs/ci-models
+          diff -u "$panel/models.json" runs/ci-models/models.json
+          diff -u "$panel/short.json" runs/ci-models/short.json
           python -m benchmarks.dependency_signals --metrics docs/evaluation/dependencies/cases.csv --out runs/ci-dependencies
           diff -u docs/evaluation/dependencies/summary.json runs/ci-dependencies/summary.json
           python -m benchmarks.audit_demand --metrics docs/evaluation/dependencies/demand.csv --out runs/ci-demand

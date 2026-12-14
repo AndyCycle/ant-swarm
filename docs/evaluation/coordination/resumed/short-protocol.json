@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.1-sol",
+  "cli": "codex-cli 0.177.4",
+  "reasoning": "low",
+  "max_calls": 36,
+  "workers": 3,
+  "quantum": 1,
+  "case_order": [
+    "holdout-bigcode-985",
+    "holdout-bigcode-988",
+    "holdout-bigcode-854",
+    "holdout-bigcode-720",
+    "holdout-bigcode-139",
+    "holdout-bigcode-184",
+    "holdout-bigcode-914",
+    "holdout-bigcode-346",
+    "holdout-bigcode-916",
+    "holdout-bigcode-93",
+    "holdout-bigcode-124",
+    "holdout-bigcode-454"
+  ],
+  "reference_protocol": "3ccbae7c38b881ac285846c0d7e8d722e6636d283e1266308fee278dd45bfd92",
+  "adapter": "21d7db13cc5391f41a581200bbaa4f03e3f38a2e40893bbc3735967f1b7b3e19",
+  "runner": "9635741b96f9db4d0cff10e4c2d023a7fce9dc3a917b9f41fb6a897ec80eb689"
+}

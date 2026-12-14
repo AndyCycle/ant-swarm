@@ -133,12 +133,46 @@ def summarize(rows, *, samples=10000):
     return report
 
 
+def progress_summary(rows, *, samples=10000):
+    """Separate complete six-way comparisons from the cost of every attempted episode."""
+    arms = {"legacy", "solo", "checks", "notes", "traces", "adaptive"}
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r["panel"], str(r["repeat"]), r["case"]].append(r)
+    complete, excluded = {}, []
+    for key, group in groups.items():
+        actual = {r["arm"] for r in group}
+        if len(actual) != len(group) or not actual <= arms:
+            raise ValueError(f"Unexpected or duplicate arm in {key}")
+        if actual == arms:
+            complete[key] = group
+        else:
+            excluded.append(dict(panel=key[0], repeat=key[1], case=key[2], scored=sorted(actual)))
+    repeated = {name for p, rep, name in complete if p == "holdout" and rep == "1"
+                and ("holdout", "2", name) in complete}
+    matched = []
+    for (panel, rep, name), group in complete.items():
+        if panel == "holdout":
+            matched.extend(dict(r, panel="holdout_" + rep) for r in group)
+            if name in repeated:
+                matched.extend(group)
+        else:
+            matched.extend(group)
+    result = summarize(matched, samples=samples)
+    result["coverage"] = dict(scored=len(rows), paired_episodes=sum(map(len, complete.values())),
+                              repeated_holdout_cases=len(repeated), incomplete=excluded)
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("metrics", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--by-round", action="store_true",
+                        help="Report complete six-way tasks by round and joint two-round matches separately")
     args = parser.parse_args()
     with args.metrics.open(encoding="utf-8-sig", newline="") as stream:
-        result = summarize(list(csv.DictReader(stream)))
+        analyze = progress_summary if args.by_round else summarize
+        result = analyze(list(csv.DictReader(stream)))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

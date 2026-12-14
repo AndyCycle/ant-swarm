@@ -122,6 +122,12 @@ python -m ant_swarm logs runs/colony-demo --event handoff
 
 ## 实测与限制
 
+### 2026-12-15 · 用 Codex 中的 GPT-6.1-Sol 驱动 Ant Swarm
+
+在同一批 42 道新题上，`adaptive` 接 DeepSeek Flash 通过 27 题，接 GPT-6.1-Sol 通过 30 题。GPT 的平均耗时为 73.08 秒，DeepSeek 为 24.54 秒。模型与调用入口同时改变，6 胜、3 负、33 平，未能证明稳定领先。GPT 的 12 道代码题提前交接后，有 10 道实际使用多个会话，仍然只通过原来的 3 道。
+
+[完整报告与逐题数据](docs/evaluation/coordination/resumed/README.md)同时列出 DeepSeek 六组续跑后的 672 份评分。GPT 试验独立统计，没有填入 DeepSeek 缺失的第二轮结果。[Codex 接入方法](docs/usage.md#用-codex-提供下一步动作)。
+
 ### 2026-12-14 · 并发调度与信息量
 
 使用确定性本地程序更新依赖图，每个场景 3 个 worker、共享 36 次调用。开放领取完成 144/240，等待直接输入完成 226/240，跟踪全部上游版本完成 240/240。最后一组与传入全部上游正文的对照逐场景比较，领取顺序和最终产物一致，发送给 worker 的输入正文减少 46.3%。[五组实验和逐轮图](docs/evaluation/dependencies/README.md)展示了局部更新为何造成返工。

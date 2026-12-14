@@ -1,0 +1,172 @@
+{
+  "all": {
+    "cases": 42,
+    "wins": 6,
+    "losses": 3,
+    "ties": 33,
+    "exact_two_sided_p": 0.5078125,
+    "sol": {
+      "resolved": 30,
+      "calls": 297,
+      "total_tokens": 4738090,
+      "handoffs": 15,
+      "terminal_calls": 260,
+      "prompt_tokens": 4717003,
+      "completion_tokens": 21087,
+      "cache_hit": 2917120,
+      "missing_usage": 0,
+      "mean_seconds": 73.0846,
+      "multi_worker": 10
+    },
+    "ds": {
+      "resolved": 27,
+      "calls": 590,
+      "total_tokens": 2566956,
+      "handoffs": 51,
+      "terminal_calls": 540,
+      "prompt_tokens": 2483982,
+      "completion_tokens": 82974,
+      "cache_hit": 1874176,
+      "missing_usage": 0,
+      "mean_seconds": 24.5367,
+      "multi_worker": 27,
+      "estimated_yuan": 0.97918552
+    }
+  },
+  "alfworld": {
+    "cases": 12,
+    "wins": 1,
+    "losses": 0,
+    "ties": 11,
+    "exact_two_sided_p": 1.0,
+    "sol": {
+      "resolved": 12,
+      "calls": 137,
+      "total_tokens": 2147755,
+      "handoffs": 9,
+      "terminal_calls": 128,
+      "prompt_tokens": 2142986,
+      "completion_tokens": 4769,
+      "cache_hit": 1424256,
+      "missing_usage": 0,
+      "mean_seconds": 107.6165,
+      "multi_worker": 6
+    },
+    "ds": {
+      "resolved": 11,
+      "calls": 105,
+      "total_tokens": 230821,
+      "handoffs": 4,
+      "terminal_calls": 98,
+      "prompt_tokens": 224947,
+      "completion_tokens": 5874,
+      "cache_hit": 176640,
+      "missing_usage": 0,
+      "mean_seconds": 10.3485,
+      "multi_worker": 4,
+      "estimated_yuan": 0.0753358
+    }
+  },
+  "bigcodebench-hard": {
+    "cases": 12,
+    "wins": 0,
+    "losses": 1,
+    "ties": 11,
+    "exact_two_sided_p": 1.0,
+    "sol": {
+      "resolved": 3,
+      "calls": 40,
+      "total_tokens": 599905,
+      "handoffs": 0,
+      "terminal_calls": 28,
+      "prompt_tokens": 591788,
+      "completion_tokens": 8117,
+      "cache_hit": 232832,
+      "missing_usage": 0,
+      "mean_seconds": 45.2814,
+      "multi_worker": 0
+    },
+    "ds": {
+      "resolved": 4,
+      "calls": 173,
+      "total_tokens": 680021,
+      "handoffs": 15,
+      "terminal_calls": 154,
+      "prompt_tokens": 642310,
+      "completion_tokens": 37711,
+      "cache_hit": 484480,
+      "missing_usage": 0,
+      "mean_seconds": 38.7001,
+      "multi_worker": 9,
+      "estimated_yuan": 0.3183636
+    }
+  },
+  "bird-sql-mini-dev": {
+    "cases": 12,
+    "wins": 3,
+    "losses": 1,
+    "ties": 8,
+    "exact_two_sided_p": 0.625,
+    "sol": {
+      "resolved": 10,
+      "calls": 46,
+      "total_tokens": 716318,
+      "handoffs": 0,
+      "terminal_calls": 34,
+      "prompt_tokens": 710819,
+      "completion_tokens": 5499,
+      "cache_hit": 505600,
+      "missing_usage": 0,
+      "mean_seconds": 43.7593,
+      "multi_worker": 0
+    },
+    "ds": {
+      "resolved": 8,
+      "calls": 191,
+      "total_tokens": 899254,
+      "handoffs": 21,
+      "terminal_calls": 170,
+      "prompt_tokens": 868046,
+      "completion_tokens": 31208,
+      "cache_hit": 644736,
+      "missing_usage": 0,
+      "mean_seconds": 18.4166,
+      "multi_worker": 9,
+      "estimated_yuan": 0.36103672
+    }
+  },
+  "scienceworld": {
+    "cases": 6,
+    "wins": 2,
+    "losses": 1,
+    "ties": 3,
+    "exact_two_sided_p": 1.0,
+    "sol": {
+      "resolved": 5,
+      "calls": 74,
+      "total_tokens": 1274112,
+      "handoffs": 6,
+      "terminal_calls": 70,
+      "prompt_tokens": 1271410,
+      "completion_tokens": 2702,
+      "cache_hit": 754432,
+      "missing_usage": 0,
+      "mean_seconds": 118.2779,
+      "multi_worker": 4
+    },
+    "ds": {
+      "resolved": 4,
+      "calls": 121,
+      "total_tokens": 756860,
+      "handoffs": 11,
+      "terminal_calls": 118,
+      "prompt_tokens": 748679,
+      "completion_tokens": 8181,
+      "cache_hit": 568320,
+      "missing_usage": 0,
+      "mean_seconds": 36.8264,
+      "multi_worker": 5,
+      "estimated_yuan": 0.2244494
+    }
+  }
+}

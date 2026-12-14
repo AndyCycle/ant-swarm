@@ -13,7 +13,7 @@ import subprocess
 
 from .coordination_fixtures import read
 from .coordination_models import frames, peak, yuan
-from .coordination_stats import summarize
+from .coordination_stats import progress_summary, summarize
 from .usable_agents import ROOT, write_json
 
 
@@ -153,7 +153,7 @@ def episode(directory, arm, protocol, timings):
                     "board_bytes", "missing_usage", "peak_calls")})
 
 
-def audit(root, out, panels, *, complete_blocks=False, source_commit=None):
+def audit(root, out, panels, *, complete_blocks=False, source_commit=None, available=False):
     rows, timings, protocols, coverage = [], [], {}, {}
     amendment = read(root / "amendment.json") if (root / "amendment.json").exists() else None
     for identity in panels:
@@ -183,10 +183,16 @@ def audit(root, out, panels, *, complete_blocks=False, source_commit=None):
                 block = protocol["waves"][offset:offset + size]
                 if all((root / f"{identity}-{a}" / n / "grade.json").exists() for wave in block for a, n in wave):
                     names.update(n for wave in block for _, n in wave)
+        if available:
+            names = {n for n in names if any((root / f"{identity}-{a}" / n / "grade.json").exists()
+                                             for a in protocol["arms"])}
         coverage[identity] = {"planned_tasks": len(protocol["cases"]), "audited_tasks": len(names)}
+        start = len(rows)
         for name in sorted(names):
             for arm in protocol["arms"]:
                 directory = root / f"{identity}-{arm}" / name
+                if available and not (directory / "grade.json").exists():
+                    continue
                 try:
                     initial = bool(amendment and identity == "development-1" and [arm, name] in amendment["first_wave"])
                     row = episode(directory, arm, prior if initial else protocol, timings)
@@ -195,6 +201,8 @@ def audit(root, out, panels, *, complete_blocks=False, source_commit=None):
                     rows.append(row)
                 except Exception as exc:
                     raise RuntimeError(f"Audit failed at {identity}/{arm}/{name}") from exc
+        if available:
+            coverage[identity]["audited_episodes"] = len(rows) - start
         print("Audited", identity, coverage[identity], flush=True)
     active = maximum = 0
     for _, delta in sorted(timings):
@@ -207,7 +215,7 @@ def audit(root, out, panels, *, complete_blocks=False, source_commit=None):
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    write_json(out / "summary.json", summarize(rows))
+    write_json(out / "summary.json", progress_summary(rows) if available else summarize(rows))
     write_json(out / "audit.json", dict(coverage=coverage, episodes=len(rows), requests=len(timings) // 2, max_in_flight=maximum,
                peak_calls=sum(r["peak_calls"] for r in rows), missing_usage=sum(r["missing_usage"] for r in rows),
                total_tokens=sum(r["total_tokens"] for r in rows),
@@ -223,8 +231,12 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--source-commit", help="Check the frozen benchmark code from this Git revision")
-    parser.add_argument("--complete-blocks", action="store_true",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--available", action="store_true",
+                      help="Audit all graded runs. Only compare tasks completed by every arm in each round")
+    mode.add_argument("--complete-blocks", action="store_true",
                         help="For interrupted runs, include all six arms of every complete six-task block")
     parser.add_argument("--panels", nargs="+", default=["development-1", "holdout-1", "holdout-2"])
     args = parser.parse_args()
-    audit(args.root, args.out, args.panels, complete_blocks=args.complete_blocks, source_commit=args.source_commit)
+    audit(args.root, args.out, args.panels, complete_blocks=args.complete_blocks,
+          source_commit=args.source_commit, available=args.available)

@@ -1,0 +1,70 @@
+{
+  "all": {
+    "cases": 12,
+    "wins": 0,
+    "losses": 1,
+    "ties": 11,
+    "exact_two_sided_p": 1.0,
+    "sol": {
+      "resolved": 3,
+      "calls": 55,
+      "total_tokens": 833282,
+      "handoffs": 19,
+      "terminal_calls": 40,
+      "prompt_tokens": 823155,
+      "completion_tokens": 10127,
+      "cache_hit": 603904,
+      "missing_usage": 0,
+      "mean_seconds": 61.5654,
+      "multi_worker": 10
+    },
+    "ds": {
+      "resolved": 4,
+      "calls": 173,
+      "total_tokens": 680021,
+      "handoffs": 15,
+      "terminal_calls": 154,
+      "prompt_tokens": 642310,
+      "completion_tokens": 37711,
+      "cache_hit": 484480,
+      "missing_usage": 0,
+      "mean_seconds": 38.7001,
+      "multi_worker": 9,
+      "estimated_yuan": 0.3183636
+    }
+  },
+  "bigcodebench-hard": {
+    "cases": 12,
+    "wins": 0,
+    "losses": 1,
+    "ties": 11,
+    "exact_two_sided_p": 1.0,
+    "sol": {
+      "resolved": 3,
+      "calls": 55,
+      "total_tokens": 833282,
+      "handoffs": 19,
+      "terminal_calls": 40,
+      "prompt_tokens": 823155,
+      "completion_tokens": 10127,
+      "cache_hit": 603904,
+      "missing_usage": 0,
+      "mean_seconds": 61.5654,
+      "multi_worker": 10
+    },
+    "ds": {
+      "resolved": 4,
+      "calls": 173,
+      "total_tokens": 680021,
+      "handoffs": 15,
+      "terminal_calls": 154,
+      "prompt_tokens": 642310,
+      "completion_tokens": 37711,
+      "cache_hit": 484480,
+      "missing_usage": 0,
+      "mean_seconds": 38.7001,
+      "multi_worker": 9,
+      "estimated_yuan": 0.3183636
+    }
+  }
+}

@@ -12,6 +12,12 @@
 
 ## 环境证据与交接实验
 
+[续跑和 GPT-6.1-Sol 对照](../docs/evaluation/coordination/resumed/README.md)可直接从公开 CSV 复算。`audit_coordination.py --available` 保留所有已评分记录，`coordination_stats.py --by-round` 只用六组齐备的题作比较。复测第一轮、第二轮和两轮共同子集有重叠。
+
+如已准备原始环境，可将 `ANT_SWARM_EVAL_OUTPUT` 指向与 DeepSeek 分开的新目录，运行 `python -m benchmarks.run_codex_colony /path/to/holdout-1-protocol.json`。该命令会实际调用已登录的 Codex。协议文件来自原始冻结运行，包含镜像与输入哈希。先按第二轮尚缺的 14 个 adaptive 位置运行，再按冻结顺序运行余下 28 题。用 `--limit 1` 可先试第一题。以另一个新目录和 `--short-code` 运行 12 道短工作段代码题。
+
+本次使用 [26104bb](https://github.com/AndyCycle/ant-swarm/tree/26104bb95071c95a7f99056ca8a54e99d43688d6) 的冻结控制器与执行环境，只额外载入 [Codex 适配器](../ant_swarm/codex_model.py) 和 [试验入口](run_codex_colony.py)。首轮入口来自 [89f11b8](https://github.com/AndyCycle/ant-swarm/tree/89f11b825ac73821ad69057fc4c01ec27ce30645)，短工作段组增加了 `--short-code` 参数。已有原始轨迹时可运行 `python -m benchmarks.audit_codex_colony --root 运行目录 --protocol /path/to/holdout-1-protocol.json --out 导出目录`，短工作段组另加 `--short`。
+
 见[实验方案](../docs/evaluation/coordination/plan.md)和[六组实测与离线回放结果](../docs/evaluation/coordination/README.md)。`replay_coordination.py` 只回放已保存的动作顺序。`coordination_fixtures.py` 准备独立复测题，`run_coordination.py` 冻结配置、调度六组策略并独立评分。`coordination_models.py` 实现仅供实验使用的沟通对照。`audit_coordination.py` 校验本地记录并导出指标，`coordination_stats.py` 只需逐题 CSV 即可重算统计结果。
 
 `verify_closed_prefix.py` 在新环境中重放截至首次终局的动作，与原评分器核对结果。`replay_packing.py` 在固定动作和历史回读请求下比较证据预览的布局。`replay_records.py` 逐条解码检查可逆性，分别统计新增的领取正文、累计输入正文及前缀变化。三者都使用本地原始轨迹，不发起模型请求。

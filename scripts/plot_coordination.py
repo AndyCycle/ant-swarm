@@ -108,12 +108,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("summary", type=Path)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--panel", choices=("development", "holdout"), default="holdout")
+    parser.add_argument("--panel", choices=("development", "holdout", "holdout_1", "holdout_2"), default="holdout")
     parser.add_argument("--complete-only", action="store_true", help="Omit tasks with any provider interruption")
     args = parser.parse_args()
     data = json.loads(args.summary.read_text(encoding="utf-8"))
     panel = data["panels"][args.panel]
-    title = "新实例复测" if args.panel == "holdout" else "开发组对照"
+    title = {"development": "开发组对照", "holdout": "新实例复测 · 两轮均完整的题目",
+             "holdout_1": "新实例复测 · 第一轮", "holdout_2": "新实例复测 · 第二轮"}[args.panel]
     if args.complete_only:
         panel = panel["without_provider_interruptions"]
         title += " · 六组完整配对的题目"

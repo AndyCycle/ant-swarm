@@ -156,6 +156,29 @@ print(report["status"], report["calls"])
 
 这个上限只比较本次领取的两个视图，模型的私有历史、工具定义和输出仍计入请求。模型账单以服务端 usage 和计费记录为准。
 
+## 用 Codex 提供下一步动作
+
+本地 [CodexModel](../ant_swarm/codex_model.py) 适用于 `run_colony` 的工具决策接口。需要已登录的 Codex CLI。Windows 上适配器优先定位原生 `codex.exe`，可用 `executable` 传入绝对路径。本次用 0.177.4 实测。先使用 `codex login status` 确认当前身份。执行以下示例会消耗 Codex 用量，示例执行器仅修改内存中的对象。
+
+```python
+from ant_swarm import run_colony
+from ant_swarm.codex_model import CodexModel
+from examples.colony_demo import LeaderboardEnvironment
+
+env = LeaderboardEnvironment()
+report = run_colony(
+    "Run migrate first. Then use repair_api, repair_docs and repair_leaderboard "
+    "to switch all consumers from score to points. Use only these four terminal commands.",
+    CodexModel("gpt-6.1-sol"), env.execute, env.check, "runs/sol-demo",
+    workers=3, max_calls=12, quantum=1, coordination="adaptive",
+)
+print(report["status"], report["calls_by_worker"])
+```
+
+适配器通过 [Codex 非交互模式](https://developers.openai.com/codex/noninteractive/) 的临时只读会话传入工具定义、当前 worker 的历史和共享视图。每次要求一份结构化决策，CLI 禁用 shell、网络搜索和多 agent 功能。模型输出的动作交给 Ant Swarm 的执行器处理。适配器不读取 DeepSeek 密钥，子进程排除以 `API_KEY` 或 `AUTH_TOKEN` 结尾的环境变量。任务和工具输出会发给所选模型，使用前请去除敏感内容。
+
+一次 CLI 调用计入一次共享决策预算。上下文开销、推理强度及模型额度遵循实际入口。CLI 报错或超时会使任务以 `model_error` 结束，保留已用预算，不自动换模型。
+
 ## 日志与结果状态
 
 ```bash
