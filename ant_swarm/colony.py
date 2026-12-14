@@ -328,7 +328,9 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
                             else:
                                 key = args["name"]
                             custom_checks[key] = args["command"]
-                            world.add(worker, "check_registered", {"name": key, "command": args["command"]})
+                            # Legacy prompts include a JSON preview in the model's original key order.
+                            registration = {"name": key, "command": args["command"]} if measured else args
+                            world.add(worker, "check_registered", registration)
                             result = {"registered": key, "checks": public_checks()}
                             checked = True
                         elif name == "finish":

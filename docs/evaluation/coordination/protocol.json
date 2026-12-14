@@ -15,7 +15,7 @@
   "concurrency": 3,
   "wall_seconds": 900,
   "source": {
-    "ant_swarm/colony.py": "c1686907b63e3e128fbca295db96f85d497e007325b43082828a8b54484369e6",
+    "ant_swarm/colony.py": "12b84ba6ea99f5177af93698f317bed1451f3ec098a920329d5ed5b7cdd75964",
     "ant_swarm/models.py": "fb0d00bc03c2e7de640c9796e3a7a4630485af8ff6c1b981da77a0f9d23387da",
     "ant_swarm/traces.py": "9cdaec18a31ded03b8344c70ea732d3da938d4929e78df6d1b88be53c49617dd",
     "benchmarks/coordination_models.py": "030a9a2bec9732e8b961f8f967c2671b6fb1e61a0b390be64ce456778f334315",
@@ -4092,8 +4092,8 @@
     "science": []
   },
   "local_protocol_sha256": {
-    "development-1": "4eae61f7d8dd178af137292fec5454ae0eb79b371ee2b97dcf38003a62f2b85f",
-    "holdout-1": "26002ac63c19a06bc38d3714b512e727b8b81e9844d618a0f5ec8b4f54305794",
-    "holdout-2": "6c7414d5e8e6bf1793a026f2fed7d0fb43261537cc8cce8932b914853e6c68b8"
+    "development-1": "c96731032aa9101379d8e090aa2fa1914213a72d723475538107654c93f1ad64",
+    "holdout-1": "f06188e999d074e9f007bf6233b70164e90dfbc56e33a72715c569947994f622",
+    "holdout-2": "ffbc2ca403fa46880ab51e1d2f6dcda404efc15cba3375d4c61dd53c2e46b88b"
   }
 }

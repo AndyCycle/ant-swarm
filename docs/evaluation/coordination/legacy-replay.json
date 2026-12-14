@@ -1,0 +1,220 @@
+{
+  "totals": {
+    "cases": 42,
+    "requests": 813,
+    "different_requests": 0,
+    "matching_summaries": 42
+  },
+  "records": {
+    "expanded-dabench-70": {
+      "requests": 4,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-dabench-77": {
+      "requests": 9,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-dabench-109": {
+      "requests": 5,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-dabench-118": {
+      "requests": 8,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-dabench-142": {
+      "requests": 16,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-dabench-177": {
+      "requests": 6,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-bigcode-108": {
+      "requests": 12,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-bigcode-302": {
+      "requests": 18,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-bigcode-486": {
+      "requests": 13,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-bigcode-618": {
+      "requests": 17,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-bigcode-897": {
+      "requests": 11,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-bigcode-1013": {
+      "requests": 10,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "bird-333": {
+      "requests": 11,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "bird-334": {
+      "requests": 10,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "bird-295": {
+      "requests": 12,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "bird-298": {
+      "requests": 12,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "bird-469": {
+      "requests": 7,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "bird-470": {
+      "requests": 8,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-alfworld-1": {
+      "requests": 10,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-alfworld-2": {
+      "requests": 13,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-alfworld-3": {
+      "requests": 10,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-alfworld-4": {
+      "requests": 8,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-alfworld-5": {
+      "requests": 11,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "expanded-alfworld-6": {
+      "requests": 20,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "scienceworld-use-thermometer-270": {
+      "requests": 36,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "scienceworld-power-component-10": {
+      "requests": 36,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "scienceworld-test-conductivity-450": {
+      "requests": 36,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "scienceworld-chemistry-mix-paint-secondary-color-18": {
+      "requests": 36,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "scienceworld-grow-plant-62": {
+      "requests": 36,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "scienceworld-mendelian-genetics-known-plant-60": {
+      "requests": 36,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "appworld-0d8a4ee_1": {
+      "requests": 28,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "appworld-23cf851_1": {
+      "requests": 13,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "appworld-37a8675_1": {
+      "requests": 18,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "appworld-383cbac_1": {
+      "requests": 26,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "appworld-396c5a2_1": {
+      "requests": 24,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "appworld-3ab5b8b_1": {
+      "requests": 23,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "swe-multilingual-jqlang__jq-2839": {
+      "requests": 36,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "swe-multilingual-fmtlib__fmt-3272": {
+      "requests": 36,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "swe-multilingual-caddyserver__caddy-5870": {
+      "requests": 36,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "swe-multilingual-javaparser__javaparser-4561": {
+      "requests": 29,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "swe-multilingual-burntsushi__ripgrep-2209": {
+      "requests": 36,
+      "different_request_indices": [],
+      "summary_match": true
+    },
+    "swe-multilingual-laravel__framework-52684": {
+      "requests": 31,
+      "different_request_indices": [],
+      "summary_match": true
+    }
+  }
+}
