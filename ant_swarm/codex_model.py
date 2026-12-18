@@ -84,8 +84,9 @@ class CodexModel:
                        "--output-schema", str(schema), "-"]
             env = {k: v for k, v in os.environ.items() if not k.upper().endswith(("API_KEY", "AUTH_TOKEN"))}
             try:
+                options = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
                 proc = subprocess.run(command, input=prompt.encode(), capture_output=True, cwd=tmp,
-                                      timeout=self.timeout, env=env)
+                                      timeout=self.timeout, env=env, **options)
             except subprocess.TimeoutExpired:
                 raise ModelError("codex_timeout") from None
             if proc.returncode:

@@ -12,6 +12,7 @@ from uuid import uuid4
 
 from .colony import TRACE_TOOLS, run_colony
 from .models import ModelError, Reply
+from .orchestration import execute_flow, validate_flow
 from .providers import PROVIDERS, catalog, client, endpoint
 
 DEMO = dict(
@@ -74,9 +75,31 @@ class Board:
 
 
 class Offline:
+    def __init__(self, pause=None):
+        self.pause = pause
+
     def generate(self, messages, **kwargs):
+        if self.pause and self.pause.wait(0.38):
+            raise ModelError("stopped")
         header = json.loads(messages[-1]["content"].splitlines()[0])
         signal = header["claimed_work"]
+        task = messages[1]["content"]
+        if not signal["revision"] and "\nUpstream artifacts" in task:
+            index = json.loads(task.splitlines()[-1])
+            missing = [key for key, entry in index.items() if "value" not in entry]
+            if missing:
+                return Reply(
+                    "",
+                    model="Mock",
+                    tool_calls=[
+                        dict(
+                            id=f"source-{key}",
+                            type="function",
+                            function=dict(name="terminal", arguments=json.dumps(dict(command="source " + key))),
+                        )
+                        for key in missing
+                    ],
+                )
         n = signal["signal"].removeprefix("check:").partition(" ")[0] if signal["revision"] else "1"
         name, args = ("terminal", {"command": f"put {n}\npoints"}) if n.isdigit() else ("finish", {})
         return Reply(
@@ -92,7 +115,7 @@ class Offline:
         )
 
 
-def validate(config):
+def validate(config, *, stage=False):
     workers = config["workers"]
     if not isinstance(workers, list) or not 1 <= len(workers) <= 3:
         raise ValueError("请选择 1 到 3 个 worker")
@@ -100,7 +123,7 @@ def validate(config):
         type(config[k]) is int and 1 <= config[k] <= cap for k, cap in [("budget", 36), ("quantum", 6)]
     ):
         raise ValueError("预算或调度参数不正确")
-    task = DEMO if config["demo"] else config["task"]
+    task = DEMO if config["demo"] and not stage else config["task"]
     if not isinstance(task["items"], list) or not 1 <= len(task["items"]) <= 12:
         raise ValueError("请填写 1 至 12 项交付物")
     if not all(
@@ -192,6 +215,62 @@ class Studio:
             self.run(folder, cfg, clients, sample)
         else:
             Thread(target=self.run, args=(folder, cfg, clients, sample), daemon=True).start()
+        return info
+
+    def flows(self):
+        with self.lock:
+            entries = [json.loads(p.read_bytes()) for p in (self.root / "flows").glob("*/plan.json")]
+        return sorted(entries, key=lambda x: x["time"], reverse=True)
+
+    def flow_detail(self, key):
+        if len(key) != 32 or any(c not in "0123456789abcdef" for c in key):
+            raise ValueError("无效记录")
+        folder = self.root / "flows" / key
+        info = json.loads((folder / "plan.json").read_bytes())
+        with self.lock:
+            status = folder / "progress.json"
+            info.update(
+                json.loads(status.read_bytes()) if status.exists() else dict(status="running", stages={})
+            )
+            if key != self.active and info["status"] == "running":
+                info["status"] = "interrupted"
+        return info
+
+    def start_flow(self, raw):
+        plan = validate_flow(raw, validate)
+        with self.lock:
+            if self.active:
+                raise ValueError("请等当前任务结束")
+            clients = {
+                n["id"]: {
+                    i: Offline(self.stop) if w["provider"] == "demo" else self.build(w)
+                    for i, w in enumerate(n["config"]["workers"], 1)
+                }
+                for n in plan["nodes"]
+            }
+            key = uuid4().hex
+            folder = self.root / "flows" / key
+            folder.mkdir(parents=True)
+            info = dict(id=key, plan=plan, time=datetime.now().isoformat(timespec="seconds"))
+            (folder / "plan.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf8")
+            self.stop.clear()
+            self.active = key
+
+        def publish(data):
+            with self.lock:
+                (folder / "progress.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf8")
+
+        def background():
+            try:
+                execute_flow(plan, folder, clients, Board, self.stop, publish)
+            except Exception as exc:  # noqa: BLE001
+                print("Flow error", key, type(exc).__name__, flush=True)
+                publish(dict(status="internal_error", stages={}))
+            finally:
+                with self.lock:
+                    self.active = None
+
+        Thread(target=background, daemon=True).start()
         return info
 
     def run(self, folder, cfg, clients, sample):
@@ -294,17 +373,32 @@ class Handler(BaseHTTPRequestHandler):
             "/app.js": ("app.js", "text/javascript"),
             "/style.css": ("style.css", "text/css"),
             "/art.js": ("art.js", "text/javascript"),
+            "/flow.js": ("flow.js", "text/javascript"),
+            "/flow.css": ("flow.css", "text/css"),
         }
+        for p in PROVIDERS:
+            if p not in ("custom", "demo"):
+                static["/" + p + ".svg"] = (p + ".svg", "image/svg+xml")
         if self.path in static:
             file, mime = static[self.path]
             return self.send((Path(__file__).parent / "studio_ui" / file).read_bytes(), mime=mime)
         if self.path == "/api":
             return self.send(
-                dict(providers=app.providers(), history=app.history(), defaults=DEFAULT, active=app.active)
+                dict(
+                    providers=app.providers(),
+                    history=app.history(),
+                    defaults=DEFAULT,
+                    active=app.active,
+                    flows=app.flows(),
+                )
             )
-        if self.path.startswith("/run/"):
+        if self.path.startswith(("/run/", "/flow/")):
             try:
-                return self.send(app.detail(self.path[5:]))
+                return self.send(
+                    app.flow_detail(self.path[6:])
+                    if self.path.startswith("/flow/")
+                    else app.detail(self.path[5:])
+                )
             except (ValueError, FileNotFoundError):
                 pass
         self.send({}, 404)
@@ -319,7 +413,7 @@ class Handler(BaseHTTPRequestHandler):
         app = self.server.app
         try:
             size = int(self.headers["Content-Length"])
-            if not 0 < size <= 65536:
+            if not 0 < size <= (524288 if self.path == "/flow" else 65536):
                 raise ValueError("请求大小无效")
             data = json.loads(self.rfile.read(size))
             if self.path == "/stop":
@@ -327,7 +421,12 @@ class Handler(BaseHTTPRequestHandler):
                     if data["id"] == app.active:
                         app.stop.set()
                 return self.send({})
-            action = {"/start": app.start, "/configure": app.configure, "/probe": app.probe}[self.path]
+            action = {
+                "/start": app.start,
+                "/flow": app.start_flow,
+                "/configure": app.configure,
+                "/probe": app.probe,
+            }[self.path]
             self.send(action(data))
         except (ModelError, ValueError) as e:
             self.send(dict(error=str(e)), 400)

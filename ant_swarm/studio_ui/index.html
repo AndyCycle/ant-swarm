@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Ant Swarm · 编队工作台</title>
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/flow.css" />
     <script defer src="/art.js"></script>
+    <script defer src="/flow.js"></script>
     <script defer src="/app.js"></script>
   </head>
   <body>
@@ -13,7 +15,8 @@
       <div class="bar">
         <div class="brand"><span id="mark"></span>Ant Swarm</div>
         <nav>
-          <button data-page="home" class="sel"><i data-i="grid"></i>编队工作台</button
+          <button data-page="network" class="sel"><i data-i="flow"></i>群间编排</button>
+          <button data-page="home"><i data-i="grid"></i>编队工作台</button
           ><button data-page="providers"><i data-i="layers"></i>模型接入</button
           ><button data-page="history"><i data-i="clock"></i>运行记录</button>
         </nav>
@@ -22,7 +25,49 @@
       </div>
     </header>
     <main>
+      <section id="network" hidden>
+        <div class="heading">
+          <h1>群间编排</h1>
+          <button id="plans" class="preset"></button>
+          <div class="push"></div>
+          <button id="saveFlow" class="outline"><i data-i="save"></i>保存流程</button>
+          <button id="launchFlow" class="primary"></button>
+        </div>
+        <div class="columns">
+          <div class="left">
+            <div class="panel">
+              <div id="atlas">
+                <div class="flowTools">
+                  <button id="newNode">＋ 添加群</button
+                  ><button id="arrange"><i data-i="fit"></i>自动布局</button>
+                </div>
+                <div id="stage">
+                  <div id="paper">
+                    <svg id="edges"></svg>
+                    <div id="groups"></div>
+                  </div>
+                </div>
+                <div class="mapFoot"><span id="flowState"></span><span id="wireCount"></span></div>
+              </div>
+              <div id="totals"></div>
+            </div>
+            <div class="panel pad">
+              <div class="row">
+                <h2>交付与流转</h2>
+                <div class="push"></div>
+                <button class="link" id="archives"><i data-i="clock"></i>编排记录</button>
+              </div>
+              <div id="deliveries"></div>
+            </div>
+          </div>
+          <aside id="inspector"></aside>
+        </div>
+      </section>
       <section id="home">
+        <div id="returnRow" hidden>
+          <button class="link" id="backFlow">‹ 返回群间编排</button><strong id="editingTitle"></strong
+          ><button id="applyNode" class="primary">应用到此群</button>
+        </div>
         <div class="heading">
           <h1>编队工作台</h1>
           <button id="preset" class="preset"></button>

@@ -93,7 +93,13 @@ function ok(label = '保存') {
 }
 function saveAction(fn) {
   $('#cancel').onclick = close
-  $('#ok').onclick = fn
+  $('#ok').onclick = async () => {
+    try {
+      await fn()
+    } catch (e) {
+      error(e)
+    }
+  }
 }
 function lock() {
   return busy || run?.status === 'running'
@@ -104,9 +110,12 @@ function changed() {
   render()
 }
 async function page(p) {
+  if (editing && p !== 'home') exitEditor(false)
   currentPage = p
   for (const s of all('main>section')) s.hidden = s.id !== p
+  reveal($('#' + p))
   all('nav button').forEach((b) => b.classList.toggle('sel', b.dataset.page === p))
+  if (p === 'network') paintFlow()
   if (p === 'providers') catalog()
   if (p === 'history') await historyPage()
 }
@@ -183,7 +192,10 @@ function render() {
     '" style="' +
     tint(i) +
     '">' +
+    '<span class="identity">' +
     avatar(i) +
+    logo(w.provider) +
+    '</span>' +
     '<span class="membertext"><strong>' +
     num(i) +
     '</strong><small>' +
@@ -348,11 +360,11 @@ function member(i) {
   }
   modal(
     cfg.workers[i] ? num(i) : '添加成员',
-    '<label>模型供应商<select id="provider">' +
+    '<label>模型供应商<div class="selectBrand"><span id="choiceMark"></span><select id="provider">' +
       keys()
         .map((k) => opt(k, settings.providers[k].name, w.provider))
         .join('') +
-      '</select></label><label>模型 ID / 接入点 ID<input id="model" maxlength="180" value="' +
+      '</select></div></label><label>模型 ID / 接入点 ID<input id="model" maxlength="180" value="' +
       esc(w.model) +
       '"></label><div id="providerHint" class="hint"></div><button class="link" style="margin-top:14px" id="toSettings">配置连接</button>',
     (cfg.workers[i] && cfg.workers.length > 1 ? '<button id="remove" class="remove">移除成员</button>' : '') +
@@ -365,6 +377,7 @@ function member(i) {
     )
   const update = () => {
     const k = $('#provider').value
+    $('#choiceMark').innerHTML = logo(k)
     $('#model').disabled = k === 'demo'
     $('#toSettings').hidden = ['demo', 'codex'].includes(k)
     $('#providerHint').textContent =
@@ -463,7 +476,9 @@ function catalog() {
             return (
               '<button class="panel" data-p="' +
               k +
-              '"><div class="row"><h3>' +
+              '"><div class="row">' +
+              logo(k) +
+              '<h3>' +
               esc(p.name) +
               '</h3><div class="push"></div><span class="tag ' +
               (ready(k) ? '' : 'warning') +
@@ -610,6 +625,7 @@ async function poll(id) {
 }
 async function launch() {
   if (busy) return
+  if (flowBusy()) return toast('请先等待编排运行结束')
   if (run?.status === 'running') {
     await api('/stop', { id: run.id })
     toast('已请求停止，正在等待当前调用返回')
@@ -743,6 +759,10 @@ async function boot() {
   settings = await api('/api')
   const last = settings.history.find((r) => r.id === localStorage.getItem('ant-last-run'))
   const fallback = settings.history.find((r) => r.sample) || settings.history[0]
-  load(await api('/run/' + (settings.active || last?.id || fallback.id)))
+  const flowId = settings.flows.find((x) => x.id === settings.active)?.id
+  load(await api('/run/' + ((!flowId && settings.active) || last?.id || fallback.id)))
+  initFlow(flowId)
+  if (!settings.active || flowId) page('network')
+  if (location.hash === '#smoke' && all('.groupNode').length >= 2) await fetch('/rendered')
 }
 boot()
