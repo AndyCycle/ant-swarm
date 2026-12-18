@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from collections.abc import Mapping
 from functools import partial
 from pathlib import Path
 from time import perf_counter
@@ -168,6 +169,8 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
                pack_evidence=False, count_tokens=None, evidence_format="json"):
     """Run serial, leased work segments in one environment with shared evidence.
 
+    model can be a single client or a mapping from 1-based worker IDs to clients.
+
     execute(command) returns {exit, output}; check() returns public check records
     with name/status (pass, fail, unknown). Neither callback receives hidden answers.
     Workers have private histories and consume one common request budget. Environment
@@ -192,6 +195,9 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
         raise ValueError("count_tokens requires pack_evidence=True")
     if measured and resume is not None:
         raise ValueError("Saved legacy histories require coordination='legacy'")
+    clients = model if isinstance(model, Mapping) else {i: model for i in range(1, workers + 1)}
+    if set(clients) != set(range(1, workers + 1)):
+        raise ValueError("Provide one model per active worker, numbered from 1")
     tools = TRACE_TOOLS if measured else TOOLS
     protocol = (TRACE_PROTOCOL.format(max_calls=max_calls) if measured else
                 PROTOCOL.replace("36 model requests", f"{max_calls} model requests"))
@@ -271,11 +277,10 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
                     snapshot = traces.view(world.measured(check_ids), job, worker, max_calls - world.state()[1],
                                            pack=pack_evidence, count_tokens=count_tokens, encode=encode)
                     traces.present(messages, snapshot, encode=encode, retain_base=base is not None)
-                    if records_format:
-                        text = messages[-1]["content"]
-                        header = json.loads(text.partition("\n")[0])
-                        world.event("evidence_view", worker=worker, through_id=header["through_id"],
-                                    keep=header.get("keep", []), bytes=len(text.encode("utf-8")))
+                    text = messages[-1]["content"]
+                    header = json.loads(text.partition("\n")[0]) if records_format else snapshot["shared_world"]
+                    world.event("evidence_view", worker=worker, through_id=header["through_id"],
+                                keep=header.get("keep", []), bytes=len(text.encode("utf-8")))
                 else:
                     messages.append({"role": "user", "content": json.dumps({"claimed_work": job, "shared_world": world.board()}, ensure_ascii=False)})
             finished = False
@@ -290,7 +295,7 @@ def run_colony(instruction, model, execute, check, output_dir, *, system="", wor
                     break
                 participation[worker] += 1
                 began = perf_counter()
-                reply = model.generate(messages, tools=tools, tool_choice="required")
+                reply = clients[worker].generate(messages, tools=tools, tool_choice="required")
                 model_seconds += perf_counter() - began
                 world.event("model_replied", worker=worker, request=world.state()[1], text=reply.text,
                             tool_calls=reply.tool_calls, usage=reply.usage)

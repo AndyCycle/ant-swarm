@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ant Swarm · 编队工作台</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/art.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand"><span id="mark"></span>Ant Swarm</div>
+        <nav>
+          <button data-page="home" class="sel"><i data-i="grid"></i>编队工作台</button
+          ><button data-page="providers"><i data-i="layers"></i>模型接入</button
+          ><button data-page="history"><i data-i="clock"></i>运行记录</button>
+        </nav>
+        <div class="online"><b></b>本地服务</div>
+        <button class="square" id="help" title="使用指南"><i data-i="help"></i></button>
+      </div>
+    </header>
+    <main>
+      <section id="home">
+        <div class="heading">
+          <h1>编队工作台</h1>
+          <button id="preset" class="preset"></button>
+          <div class="push"></div>
+          <button class="outline" id="save"><i data-i="save"></i>保存编队</button
+          ><button class="primary" id="start"></button>
+        </div>
+        <div class="columns">
+          <div class="left">
+            <div class="panel">
+              <div class="map" id="map">
+                <div id="scene"></div>
+                <div class="maphead">
+                  <h2>协作拓扑</h2>
+                  <span id="state"></span>
+                </div>
+                <div class="zoom">
+                  <button title="放大" id="plus">+</button><button title="缩小" id="minus">−</button
+                  ><button title="适应画布" id="fit"><i data-i="fit"></i></button>
+                </div>
+                <div id="legend"><span></span>环境信号 <em></em>证据流转</div>
+              </div>
+              <div id="metrics"></div>
+            </div>
+            <div class="panel feed">
+              <div class="tabs">
+                <button data-tab="events" class="sel">活动日志</button
+                ><button data-tab="evidence">共享证据</button><button data-tab="outputs">交付物</button
+                ><button data-tab="usage">用量</button>
+                <div class="push"></div>
+                <button class="square" id="download" title="导出本次记录"><i data-i="download"></i></button>
+              </div>
+              <div id="feed"></div>
+            </div>
+          </div>
+          <aside>
+            <div class="panel pad task">
+              <div class="row">
+                <h2>当前任务</h2>
+                <button class="link" id="editTask"><i data-i="edit"></i>编辑</button>
+              </div>
+              <div id="task"></div>
+            </div>
+            <div class="panel pad squad">
+              <div class="row">
+                <h2>编队成员</h2>
+                <span id="count"></span>
+                <div class="push"></div>
+                <button id="add" class="link">＋ 添加</button>
+              </div>
+              <div id="members"></div>
+            </div>
+            <div class="panel pad strategy">
+              <h2>协作设置</h2>
+              <label
+                >调度策略<select id="strategy">
+                  <option value="traces">信号轮换</option>
+                  <option value="adaptive">自适应续领</option>
+                </select></label
+              >
+              <label
+                >共享调用预算
+                <div class="stepper">
+                  <button id="less">−</button
+                  ><input type="number" min="1" max="36" id="budget" aria-label="调用预算" /><button
+                    id="more"
+                  >
+                    +
+                  </button>
+                </div></label
+              >
+              <label id="quantumRow">每轮调用上限<select id="quantum"></select></label>
+              <label>紧凑证据传递<input type="checkbox" role="switch" id="compact" /></label>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="providers" hidden>
+        <div class="heading"><h1>模型接入</h1></div>
+        <p class="desc">在此配置连接，再到编队成员中选择模型。密钥仅存于服务进程或服务端环境变量。</p>
+        <div id="catalog"></div>
+      </section>
+      <section id="history" hidden>
+        <div class="heading"><h1>运行记录</h1></div>
+        <p class="desc">按任务核对公开检查、调用与证据开销。选择记录可在工作台中查看详情。</p>
+        <div id="runs"></div>
+      </section>
+    </main>
+    <dialog id="dlg"><div id="modal"></div></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

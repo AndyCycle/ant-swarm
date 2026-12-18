@@ -25,17 +25,19 @@ class ModelError(Exception):
 
 class CompatibleModel:
     def __init__(self, base_url: str, model: str, *, api_key: str | None = None,
-                 max_tokens: int = 192, timeout: float = 45, no_thinking: bool = False):
+                 max_tokens: int = 192, timeout: float = 45, no_thinking: bool = False,
+                 token_field: str = "max_tokens"):
         self.url = base_url.rstrip("/") + "/chat/completions"
         self.model = model
         self.api_key = api_key
         self.max_tokens = max_tokens
+        self.token_field = token_field
         self.timeout = timeout
         self.no_thinking = no_thinking
 
     def generate(self, messages: list[dict], *, tools: list[dict] | None = None,
                  tool_choice: str = "auto") -> Reply:
-        payload = {"model": self.model, "messages": messages, "max_tokens": self.max_tokens}
+        payload = {"model": self.model, "messages": messages, self.token_field: self.max_tokens}
         if self.no_thinking:
             payload["thinking"] = {"type": "disabled"}
         if tools:

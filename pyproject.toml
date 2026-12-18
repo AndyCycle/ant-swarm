@@ -19,6 +19,10 @@ Issues = "https://github.com/AndyCycle/ant-swarm/issues"
 
 [project.scripts]
 ant-swarm = "ant_swarm.__main__:main"
+ant-studio = "ant_swarm.studio:main"
+
+[tool.setuptools.package-data]
+ant_swarm = ["studio_ui/*"]
 
 [tool.setuptools.packages.find]
 include = ["ant_swarm"]
