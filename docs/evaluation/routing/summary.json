@@ -1,0 +1,392 @@
+{
+  "n": 24,
+  "unique_calls": 148,
+  "unique_tokens": 2182139,
+  "distinct_artifacts": 34,
+  "arms": {
+    "solo": {
+      "solved": 17,
+      "calls": 72,
+      "reads": 0,
+      "transfer": 0,
+      "tokens": 1058046,
+      "inputs": 1038835,
+      "cached": 599424,
+      "outputs": 19211,
+      "seconds": 890.157,
+      "early": 0,
+      "domains": {
+        "code": {
+          "solved": 4,
+          "calls": 18,
+          "tokens": 266756
+        },
+        "sql": {
+          "solved": 2,
+          "calls": 18,
+          "tokens": 262581
+        },
+        "ledger": {
+          "solved": 5,
+          "calls": 18,
+          "tokens": 270519
+        },
+        "schedule": {
+          "solved": 6,
+          "calls": 18,
+          "tokens": 258190
+        }
+      },
+      "full_wins": [
+        "ledger-2"
+      ],
+      "full_losses": [],
+      "changed_artifacts": 6,
+      "changed_routes": 10
+    },
+    "swarm": {
+      "solved": 17,
+      "calls": 72,
+      "reads": 0,
+      "transfer": 0,
+      "tokens": 1057089,
+      "inputs": 1036079,
+      "cached": 646912,
+      "outputs": 21010,
+      "seconds": 981.206,
+      "early": 0,
+      "domains": {
+        "code": {
+          "solved": 4,
+          "calls": 18,
+          "tokens": 266502
+        },
+        "sql": {
+          "solved": 2,
+          "calls": 18,
+          "tokens": 261879
+        },
+        "ledger": {
+          "solved": 5,
+          "calls": 18,
+          "tokens": 270498
+        },
+        "schedule": {
+          "solved": 6,
+          "calls": 18,
+          "tokens": 258210
+        }
+      },
+      "full_wins": [
+        "ledger-2"
+      ],
+      "full_losses": [],
+      "changed_artifacts": 2,
+      "changed_routes": 10
+    },
+    "fixed": {
+      "solved": 18,
+      "calls": 78,
+      "reads": 12,
+      "transfer": 20174,
+      "tokens": 1144384,
+      "inputs": 1123281,
+      "cached": 658816,
+      "outputs": 21103,
+      "seconds": 1017.033,
+      "early": 0,
+      "domains": {
+        "code": {
+          "solved": 4,
+          "calls": 24,
+          "tokens": 351748
+        },
+        "sql": {
+          "solved": 2,
+          "calls": 18,
+          "tokens": 262218
+        },
+        "ledger": {
+          "solved": 6,
+          "calls": 18,
+          "tokens": 271007
+        },
+        "schedule": {
+          "solved": 6,
+          "calls": 18,
+          "tokens": 259411
+        }
+      },
+      "full_wins": [],
+      "full_losses": [],
+      "changed_artifacts": 1,
+      "changed_routes": 20
+    },
+    "no_cost": {
+      "solved": 18,
+      "calls": 64,
+      "reads": 12,
+      "transfer": 16895,
+      "tokens": 937462,
+      "inputs": 919061,
+      "cached": 543616,
+      "outputs": 18401,
+      "seconds": 869.534,
+      "early": 14,
+      "domains": {
+        "code": {
+          "solved": 4,
+          "calls": 24,
+          "tokens": 351748
+        },
+        "sql": {
+          "solved": 2,
+          "calls": 15,
+          "tokens": 217952
+        },
+        "ledger": {
+          "solved": 6,
+          "calls": 13,
+          "tokens": 195082
+        },
+        "schedule": {
+          "solved": 6,
+          "calls": 12,
+          "tokens": 172680
+        }
+      },
+      "full_wins": [],
+      "full_losses": [],
+      "changed_artifacts": 1,
+      "changed_routes": 6
+    },
+    "no_trail": {
+      "solved": 18,
+      "calls": 58,
+      "reads": 0,
+      "transfer": 17512,
+      "tokens": 852198,
+      "inputs": 833519,
+      "cached": 519808,
+      "outputs": 18679,
+      "seconds": 837.479,
+      "early": 14,
+      "domains": {
+        "code": {
+          "solved": 4,
+          "calls": 18,
+          "tokens": 266484
+        },
+        "sql": {
+          "solved": 2,
+          "calls": 15,
+          "tokens": 217952
+        },
+        "ledger": {
+          "solved": 6,
+          "calls": 13,
+          "tokens": 195082
+        },
+        "schedule": {
+          "solved": 6,
+          "calls": 12,
+          "tokens": 172680
+        }
+      },
+      "full_wins": [],
+      "full_losses": [],
+      "changed_artifacts": 3,
+      "changed_routes": 5
+    },
+    "no_auto": {
+      "solved": 18,
+      "calls": 72,
+      "reads": 0,
+      "transfer": 20791,
+      "tokens": 1060057,
+      "inputs": 1038724,
+      "cached": 647808,
+      "outputs": 21333,
+      "seconds": 985.506,
+      "early": 0,
+      "domains": {
+        "code": {
+          "solved": 4,
+          "calls": 18,
+          "tokens": 267421
+        },
+        "sql": {
+          "solved": 2,
+          "calls": 18,
+          "tokens": 262218
+        },
+        "ledger": {
+          "solved": 6,
+          "calls": 18,
+          "tokens": 271007
+        },
+        "schedule": {
+          "solved": 6,
+          "calls": 18,
+          "tokens": 259411
+        }
+      },
+      "full_wins": [],
+      "full_losses": [],
+      "changed_artifacts": 0,
+      "changed_routes": 14
+    },
+    "full": {
+      "solved": 18,
+      "calls": 58,
+      "reads": 0,
+      "transfer": 17512,
+      "tokens": 853135,
+      "inputs": 834504,
+      "cached": 532608,
+      "outputs": 18631,
+      "seconds": 838.007,
+      "early": 14,
+      "domains": {
+        "code": {
+          "solved": 4,
+          "calls": 18,
+          "tokens": 267421
+        },
+        "sql": {
+          "solved": 2,
+          "calls": 15,
+          "tokens": 217952
+        },
+        "ledger": {
+          "solved": 6,
+          "calls": 13,
+          "tokens": 195082
+        },
+        "schedule": {
+          "solved": 6,
+          "calls": 12,
+          "tokens": 172680
+        }
+      },
+      "full_wins": [],
+      "full_losses": [],
+      "changed_artifacts": 0,
+      "changed_routes": 0
+    },
+    "solo_auto": {
+      "solved": 18,
+      "calls": 53,
+      "reads": 0,
+      "transfer": 0,
+      "tokens": 779044,
+      "inputs": 762756,
+      "cached": 468480,
+      "outputs": 16288,
+      "seconds": 704.702,
+      "early": 19,
+      "domains": {
+        "code": {
+          "solved": 4,
+          "calls": 17,
+          "tokens": 251832
+        },
+        "sql": {
+          "solved": 2,
+          "calls": 12,
+          "tokens": 174215
+        },
+        "ledger": {
+          "solved": 6,
+          "calls": 12,
+          "tokens": 180119
+        },
+        "schedule": {
+          "solved": 6,
+          "calls": 12,
+          "tokens": 172878
+        }
+      },
+      "full_wins": [],
+      "full_losses": [],
+      "changed_artifacts": 5,
+      "changed_routes": 10
+    },
+    "swarm_auto": {
+      "solved": 18,
+      "calls": 58,
+      "reads": 0,
+      "transfer": 0,
+      "tokens": 851973,
+      "inputs": 833727,
+      "cached": 527872,
+      "outputs": 18246,
+      "seconds": 831.584,
+      "early": 14,
+      "domains": {
+        "code": {
+          "solved": 4,
+          "calls": 18,
+          "tokens": 266502
+        },
+        "sql": {
+          "solved": 2,
+          "calls": 15,
+          "tokens": 217753
+        },
+        "ledger": {
+          "solved": 6,
+          "calls": 13,
+          "tokens": 195038
+        },
+        "schedule": {
+          "solved": 6,
+          "calls": 12,
+          "tokens": 172680
+        }
+      },
+      "full_wins": [],
+      "full_losses": [],
+      "changed_artifacts": 1,
+      "changed_routes": 10
+    },
+    "first": {
+      "solved": 18,
+      "calls": 24,
+      "reads": 0,
+      "transfer": 0,
+      "tokens": 352098,
+      "inputs": 343382,
+      "cached": 200832,
+      "outputs": 8716,
+      "seconds": 363.881,
+      "early": 0,
+      "domains": {
+        "code": {
+          "solved": 4,
+          "calls": 6,
+          "tokens": 88612
+        },
+        "sql": {
+          "solved": 2,
+          "calls": 6,
+          "tokens": 86708
+        },
+        "ledger": {
+          "solved": 6,
+          "calls": 6,
+          "tokens": 90406
+        },
+        "schedule": {
+          "solved": 6,
+          "calls": 6,
+          "tokens": 86372
+        }
+      },
+      "full_wins": [],
+      "full_losses": [],
+      "changed_artifacts": 5,
+      "changed_routes": 10
+    }
+  }
+}

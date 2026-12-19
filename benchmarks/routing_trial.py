@@ -130,17 +130,34 @@ def compare(panel):
 
 def grade(case):
     name = case["name"]
-    scores = {}
     # Post-hoc diagnostic. Reuse the shared first proposal without another model call.
     initial = fixtures.read(OUTPUT / "arms" / name / "solo.json")["requests"][0]
     sample = fixtures.read(OUTPUT / "samples" / name / (initial + ".json"))
     draft = json.loads(sample["calls"][0]["function"]["arguments"])["answer"].strip()
-    write_json(OUTPUT / "arms" / name / "first.json",
-               dict(answer=draft, calls=1, reads=0, routes={}, transfer=0, reason="draft",
-                    decision="A", requests=[initial]))
-    for arm in [*ARMS, "first"]:
-        result = fixtures.read(OUTPUT / "arms" / name / (arm + ".json"))
-        answer = result["answer"]
+    write_json(
+        OUTPUT / "arms" / name / "first.json",
+        dict(
+            answer=draft,
+            calls=1,
+            reads=0,
+            routes={},
+            transfer=0,
+            reason="draft",
+            decision="A",
+            requests=[initial],
+        ),
+    )
+    scores = score(
+        case, [fixtures.read(OUTPUT / "arms" / name / (arm + ".json"))["answer"] for arm in [*ARMS, "first"]]
+    )
+    write_json(OUTPUT / "scores" / (name + ".json"), scores)
+    print("graded", name, len(scores), flush=True)
+
+
+def score(case, answers):
+    name = case["name"]
+    scores = {}
+    for answer in answers:
         digest = sha256(answer.encode()).hexdigest()
         if digest in scores:
             continue
@@ -166,8 +183,7 @@ def grade(case):
             if grade_result["tests"].get("status") == "verifier_did_not_complete":
                 raise ValueError("Check grader failure " + name)
             scores[digest] = grade_result["resolved"]
-    write_json(OUTPUT / "scores" / (name + ".json"), scores)
-    print("graded", name, len(scores), flush=True)
+    return scores
 
 
 if __name__ == "__main__":

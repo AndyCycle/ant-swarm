@@ -48,6 +48,29 @@
 
 ## 开发者复跑
 
+### 动态路由与自主调度
+
+在右侧「全局调度」选择「动态成本」，或保留「固定阈值」做对照。动态模式根据正文估算、历史读取概率与本流程实测输入量，比较直传和再调用模型的预期开销。只剩一次调用时优先直传。展开下方运行记录可查看各路径的估算值。模型价格、缓存折扣和时延不在估算内。
+
+「路径信息素」按流程与节点配置隔离历史。按需读取、直接复用上游原文且成功交付时增强对应路径，未读取的索引或无效回读进入负反馈。直传后未观测到原文复用时不推断是否使用。统计只保存在当前应用会话，重启清除。独立的「自主调度」按就绪群能解锁的下游连线数量和历史需求分配先后，尽量给后续群各留两次决策。预算不足时仍会出现未交付。系统不新增连接，也不扩大数据访问范围。
+
+对于有明确公开检查的单个问题，可在 Python 中直接使用有界候选裁决。它按需启用第二个群，最多四次决策。调用者负责提供不含隐藏答案的检查函数，返回 `{"valid": True}` 或 `{"valid": False}`，同类任务间可以复用一份 Trails。
+
+```python
+from ant_swarm.council import run_council
+from ant_swarm.codex_model import CodexModel
+from ant_swarm.routing import Trails
+
+paths = Trails()
+clients = {role: CodexModel() for role in ("draft", "challenge", "resolve", "followup")}
+result = run_council(task, clients, public_check, architecture="multi",
+                     dynamic=True, learn=True, autonomous=True, trails=paths)
+```
+
+该接口用于[同预算消融实验](evaluation/routing/README.md)。桌面端任意流程仍按用户指定的交付关系运行，不会因文本相同自动跳过业务步骤。
+
+### 构建与旧版传递对照
+
 在相应操作系统的独立 Python 3.12 环境中，使用 `python -m pip install -r desktop/requirements.txt` 后执行 `python desktop/build.py` 即可构建。成品位于 dist 目录。启动应用时附加 `--smoke` 可用隔离的临时数据目录检查原生窗口能否渲染编排节点。使用 `python -m benchmarks.flow_exchange --out runs/my-exchange` 会调用已登录的 Codex，并复用输出目录内已完成的结果。
 
 供应商图标取自 [Lobe Icons](https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/README.md) 的 `@lobehub/icons-static-svg` 1.107.0，保留 [MIT 许可](../ant_swarm/studio_ui/LobeHub-LICENSE.txt)。品牌标识仅用于识别对应服务。LM Studio 与 vLLM 共用本机兼容接口选项和 LM Studio 图标，模拟与自定义接口使用通用图标。

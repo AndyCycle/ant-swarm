@@ -46,3 +46,7 @@ jobs:
           diff -u docs/evaluation/trust/summary.json runs/ci-trust/summary.json
           python -m benchmarks.trust_stress > runs/ci-trust/stress.json
           diff -u docs/evaluation/trust/stress.json runs/ci-trust/stress.json
+          python -m benchmarks.routing_stats --metrics docs/evaluation/routing/cases.csv --out runs/ci-routing
+          diff -u docs/evaluation/routing/summary.json runs/ci-routing/summary.json
+          python -m benchmarks.routing_replay docs/evaluation/routing --out runs/ci-routing/probe.json
+          diff -u docs/evaluation/routing/probe.json runs/ci-routing/probe.json

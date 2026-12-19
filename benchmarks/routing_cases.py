@@ -15,7 +15,7 @@ from .usable_agents import OUTPUT, write_json
 CODES = [89, 92, 161, 227, 287, 308, 341, 800, 879, 915, 942, 969, 1022, 1053, 1057]
 
 
-def external():
+def external(*, sql_limit=2):
     base = list(fixtures.development().values())
     data = expanded_suite.INPUTS / "static"
     rows = {
@@ -93,9 +93,9 @@ def external():
                 name=name, kind="sql", case=case, spec=spec + "\nReturn one SQLite SELECT or WITH query only."
             )
             n += 1
-            if n == 2:
+            if n == sql_limit:
                 break
-        assert n == 2
+        assert n == sql_limit
 
 
 def generated(i):
