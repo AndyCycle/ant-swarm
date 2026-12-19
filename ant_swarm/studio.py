@@ -4,6 +4,7 @@ import argparse
 import json
 import webbrowser
 from datetime import datetime
+from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Event, Lock, Thread
@@ -14,6 +15,7 @@ from .colony import TRACE_TOOLS, run_colony
 from .models import ModelError, Reply
 from .orchestration import execute_flow, validate_flow
 from .providers import PROVIDERS, catalog, client, endpoint
+from .routing import Trails
 
 DEMO = dict(
     title="排行榜字段迁移",
@@ -156,6 +158,7 @@ class Studio:
         self.root.mkdir(parents=True, exist_ok=True)
         self.lock, self.stop = Lock(), Event()
         self.settings = {}
+        self.paths = {}
         self.active = None
 
     def providers(self):
@@ -262,7 +265,10 @@ class Studio:
 
         def background():
             try:
-                execute_flow(plan, folder, clients, Board, self.stop, publish)
+                # Scope to this topology and its endpoints. Never share rates across unrelated plans.
+                scope = sha256(json.dumps([plan["title"], plan["nodes"]], sort_keys=True).encode()).digest()
+                trails = self.paths.setdefault(scope, Trails()) if plan["learn"] else Trails()
+                execute_flow(plan, folder, clients, Board, self.stop, publish, trails=trails)
             except Exception as exc:  # noqa: BLE001
                 print("Flow error", key, type(exc).__name__, flush=True)
                 publish(dict(status="internal_error", stages={}))

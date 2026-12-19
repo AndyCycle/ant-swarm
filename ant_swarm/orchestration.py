@@ -1,14 +1,15 @@
 """Scheduling and explicit, read-only artifact exchange between colonies."""
 
-from graphlib import CycleError, TopologicalSorter
 import json
 import re
+from graphlib import CycleError, TopologicalSorter
 from time import monotonic
 
 from .colony import run_colony
 from .models import ModelError
+from .routing import Trails, next_ready, route
 
-MODES = ("inline", "index", "auto")
+MODES = ("inline", "index", "auto", "dynamic")
 
 
 def encode(value):
@@ -47,20 +48,33 @@ def validate_flow(raw, validate):
         order = list(TopologicalSorter(dependencies).static_order())
     except CycleError:
         raise ValueError("连接形成循环，请移除循环依赖") from None
-    return dict(title=title, nodes=list(groups.values()), order=order, budget=raw["budget"], mode=raw["mode"])
+    return dict(
+        title=title,
+        nodes=list(groups.values()),
+        order=order,
+        budget=raw["budget"],
+        mode=raw["mode"],
+        learn=bool(raw.get("learn", False)),
+        autonomous=bool(raw.get("autonomous", False)),
+    )
 
 
 class Exchange:
     """One stage sees only the references explicitly wired to its inputs."""
 
-    def __init__(self, inputs, mode):
+    def __init__(self, inputs, mode, *, trails=None, learn=False, scope="", remaining=4, price=None):
         self.inputs = inputs
+        self.read_keys = set()
+        self.decisions = route(
+            inputs, mode, trails=trails, learn=learn, scope=scope, remaining=remaining, price=price
+        )
         self.reads = self.read_bytes = 0
         manifest = {}
-        for key, (label, text) in inputs.items():
+        for key, choice in self.decisions.items():
+            label, text = inputs[key]
             size = len(text.encode())
             manifest[key] = dict(item=label, bytes=size)
-            if mode == "inline" or (mode == "auto" and size <= 600):
+            if choice["inline"]:
                 manifest[key]["value"] = text
         self.manifest = encode(manifest) if inputs else ""
 
@@ -85,6 +99,7 @@ class Exchange:
         text = self.inputs[parts[1]][1]
         payload = text[start : start + 8000]
         self.reads += 1
+        self.read_keys.add(parts[1])
         self.read_bytes += len(payload.encode())
         return dict(exit=0, output=payload)
 
@@ -93,7 +108,7 @@ class Exchange:
         return len(self.manifest.encode()) + self.read_bytes
 
 
-def execute_flow(plan, folder, clients, board_factory, stop, publish):
+def execute_flow(plan, folder, clients, board_factory, stop, publish, *, trails=None):
     """Serial topological order; a failed dependency blocks only its descendants."""
     nodes = {n["id"]: n for n in plan["nodes"]}
     states = {k: dict(status="queued") for k in nodes}
@@ -112,7 +127,11 @@ def execute_flow(plan, folder, clients, board_factory, stop, publish):
         publish(report)
         return report
 
-    for key in plan["order"]:
+    pending = list(plan["order"])
+    trails = trails or Trails()
+    while pending:
+        key = next_ready(pending, nodes, states, trails) if plan["autonomous"] else pending[0]
+        pending.remove(key)
         node, state = nodes[key], states[key]
         cfg = node["config"]
         if stop.is_set():
@@ -125,11 +144,23 @@ def execute_flow(plan, folder, clients, board_factory, stop, publish):
             state["status"] = "call_budget_exhausted"
             continue
         board = board_factory(cfg["task"], cfg["demo"])
-        bridge = Exchange({k: inventory[k] for k in node["inputs"]}, plan["mode"])
-        state.update(status="running", calls=0, bytes=bridge.size)
+        available = plan["budget"] - used
+        if plan["autonomous"]:
+            reserve = sum(min(2, nodes[p]["config"]["budget"]) for p in pending)
+            available = min(available, max(2, available - reserve))
+        allowance = min(available, cfg["budget"])
+        bridge = Exchange(
+            {k: inventory[k] for k in node["inputs"]},
+            plan["mode"],
+            trails=trails,
+            scope=key + "/",
+            learn=plan["learn"],
+            remaining=allowance,
+        )
+        state.update(status="running", calls=0, bytes=bridge.size, routes=bridge.decisions, allowance=allowance)
         update("running")
 
-        def execute(command):
+        def execute(command, bridge=bridge, state=state, board=board):
             if command.startswith("source "):
                 result = bridge.read(command)
                 state.update(reads=bridge.reads, bytes=bridge.size)
@@ -141,7 +172,7 @@ def execute_flow(plan, folder, clients, board_factory, stop, publish):
             def __init__(self, worker):
                 self.worker = worker
 
-            def generate(self, *args, **kwargs):
+            def generate(self, *args, state=state, key=key, **kwargs):
                 nonlocal used
                 if stop.is_set():
                     raise ModelError("stopped")
@@ -150,6 +181,8 @@ def execute_flow(plan, folder, clients, board_factory, stop, publish):
                 state["worker"] = self.worker
                 update("running")
                 reply = clients[key][self.worker].generate(*args, **kwargs)
+                if reply.usage and plan["mode"] == "dynamic":
+                    trails.calibrate(reply.usage.get("prompt_tokens"))
                 if reply.usage and "total_tokens" in reply.usage:
                     state["tokens"] = state.get("tokens", 0) + reply.usage["total_tokens"]
                 if stop.is_set():
@@ -164,7 +197,7 @@ def execute_flow(plan, folder, clients, board_factory, stop, publish):
             board.check,
             folder / key,
             workers=len(workers),
-            max_calls=min(cfg["budget"], plan["budget"] - used),
+            max_calls=allowance,
             quantum=1 if cfg["demo"] else cfg["quantum"],
             coordination=cfg["strategy"],
             evidence_format="records" if cfg["compact"] else "json",
@@ -178,6 +211,16 @@ def execute_flow(plan, folder, clients, board_factory, stop, publish):
             reads=bridge.reads,
             seconds=result["seconds"],
         )
+        if plan["learn"] and state["status"] != "stopped":
+            for ref in bridge.inputs:
+                supplied = bridge.inputs[ref][1]
+                copied = any(supplied and supplied in text for text in board.data)
+                if copied or ref in bridge.read_keys or not bridge.decisions[ref]["inline"]:
+                    trails.observe(
+                        key + "/" + ref,
+                        used=copied or ref in bridge.read_keys,
+                        accepted=state["status"] == "candidate_delivered",
+                    )
         if state["status"] == "candidate_delivered":
             for i, (label, text) in enumerate(zip(cfg["task"]["items"], board.data), 1):
                 inventory[f"{key}:{i}"] = (label, text)

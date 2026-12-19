@@ -199,7 +199,8 @@ function inspectNode() {
     '</div><div class="row"><button class="link" id="downstream">＋ 添加下游</button><div class="push"></div><button class="remove" id="deleteNode">移除群</button></div></div>' +
     '<div class="panel pad strategy"><h2>全局调度</h2><label>跨群传递<select id="mode">' +
     [
-      ['auto', '自动选择'],
+      ['dynamic', '动态成本'],
+      ['auto', '固定阈值'],
       ['index', '按需读取'],
       ['inline', '全文传递'],
     ]
@@ -207,8 +208,18 @@ function inspectNode() {
       .join('') +
     '</select></label><p class="hint" id="modeHint"></p><label>共享调用预算<input id="flowLimit" type="number" min="1" max="36" value="' +
     flow.budget +
-    '"></label><p class="hint">按依赖顺序逐群运行，上游交付后开放下游。</p></div>'
+    '"></label><label>路径信息素<input id="learn" type="checkbox" role="switch"></label>' +
+    '<label>自主调度<input id="autonomous" type="checkbox" role="switch"></label>' +
+    '<p class="hint">信息素在本次应用会话内更新。自主调度优先执行能解锁更多下游的群，并为后续任务预留调用。不会添加未经授权的连线。</p></div>'
+  for (const key of ['learn', 'autonomous']) {
+    $('#' + key).checked = !!flow[key]
+    $('#' + key).onchange = (e) => {
+      flow[key] = e.target.checked
+      resetFlow()
+    }
+  }
   $('#modeHint').textContent = {
+    dynamic: '根据正文长度、读取概率和额外决策开销比较直传与索引。下方展开记录可查看估算。',
     auto: '不超过 600 字节的产物随任务发送，长内容按需读取。',
     index: '只发送产物索引。读取正文需要模型执行操作。',
     inline: '将所选产物的完整正文写入下游任务。',
@@ -413,6 +424,22 @@ function progress() {
         ' 次 · ' +
         (st.tokens ?? '—') +
         ' tokens</p>' +
+        Object.entries(st.routes || {})
+          .map(
+            ([ref, r]) =>
+              '<p class="hint">' +
+              esc(ref) +
+              ' · ' +
+              (r.inline ? '直传' : '索引') +
+              ' · 需求估计 ' +
+              Math.round(r.probability * 100) +
+              '% · 直传 ' +
+              r.send +
+              ' / 按需 ' +
+              r.fetch +
+              ' 估算增量 token</p>',
+          )
+          .join('') +
         n.config.task.items
           .map(
             (s, i) => '<p class="hint">' + esc(s) + '</p><pre>' + esc(st.data?.[i] || '暂无交付') + '</pre>',
